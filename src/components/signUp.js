@@ -14,6 +14,13 @@ class SignUp extends React.Component {
     };
   }
 
+  //Onsubmit
+  onSubmit = (e) => {
+    e.preventDefault();
+    console.log(this.state);
+    this.props.history.push("/");
+  };
+
   render() {
     const customStyles = {
       menu: (provided, state) => ({
