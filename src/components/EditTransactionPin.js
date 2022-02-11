@@ -1,6 +1,7 @@
 import React from "react";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import ForgotPinModal from "./ForgotPinmodal";
 
 class EditTransactionPin extends React.Component {
   constructor() {
@@ -9,17 +10,30 @@ class EditTransactionPin extends React.Component {
       someKey: "someValue",
     };
     this.onSave = this.onSave.bind(this);
+    this.handleForgot = this.handleForgot.bind(this);
+    this.onSubmitNewTransactionPin = this.onSubmitNewTransactionPin.bind(this);
   }
 
   onSave(event) {
     event.preventDefault();
     toast.success("Profile Details Saved!!!");
   }
+
+  handleForgot = () => {
+    //request forgot pin onTransactionPinChange
+    const id = toast.loading("Please wait...");
+    this.setState({});
+  };
+
+  onSubmitNewTransactionPin() {
+    toast.success("New Transaction Pin Saved!!!");
+  }
+
   render() {
     return (
       <main className="page-content">
         <ToastContainer
-          position="bottom-right"
+          position="top-center"
           autoClose={3000}
           hideProgressBar={false}
           newestOnTop={false}
@@ -29,6 +43,11 @@ class EditTransactionPin extends React.Component {
           draggable
           pauseOnHover
         />
+        <ForgotPinModal
+          title="Forgot Pin"
+          id="ForgotModal"
+          onSubmit={this.onSubmitNewTransactionPin}
+        ></ForgotPinModal>
         <div className="page-breadcrumb d-none d-sm-flex align-items-center mb-3">
           <div className="ps-3">
             <nav aria-label="breadcrumb">
@@ -69,6 +88,17 @@ class EditTransactionPin extends React.Component {
                 <input type="password" class="form-control" value="@jhon" />
               </div>
               <div class="text-start">
+                <div style={{ marginBottom: 14 + "px" }}>
+                  <a
+                    href="/"
+                    data-bs-toggle="modal"
+                    data-bs-target="#ForgotPinModal"
+                    onClick={this.handleForgot}
+                  >
+                    {" "}
+                    Forgot Transaction Pin?
+                  </a>
+                </div>
                 <button
                   onClick={(e) => {
                     this.onSave(e);

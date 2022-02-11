@@ -14,20 +14,29 @@ import EditTransactionPin from "./EditTransactionPin";
 import Vouchers from "./vouchers";
 import GenerateVoucher from "./generateVoucher";
 import CreateUser from "./CreateUser";
+import cookie from "react-cookies";
 
 class Dashboard extends React.Component {
-  constructor() {
-    super();
+  constructor(props) {
+    super(props);
     this.state = {
       someKey: "someValue",
     };
+  }
+
+  componentDidMount() {
+    const user = cookie.load("user");
+    console.log(user);
+    if (!user) {
+      this.props.history.push("/signIn");
+    }
   }
 
   render() {
     return (
       <div>
         <Header></Header>
-        <SideBar></SideBar>
+        <SideBar {...this.props}></SideBar>
         <Switch>
           <Route
             exact
@@ -105,12 +114,6 @@ class Dashboard extends React.Component {
         </Switch>
       </div>
     );
-  }
-
-  componentDidMount() {
-    this.setState({
-      someKey: "otherValue",
-    });
   }
 }
 

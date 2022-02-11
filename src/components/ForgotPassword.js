@@ -1,0 +1,171 @@
+import React from "react";
+import axios from "axios";
+import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+import cookie from "react-cookies";
+
+class ForgotPassword extends React.Component {
+  constructor(props) {
+    super(props);
+
+    this.state = {
+      history: this.props.history,
+      formEmail: "",
+      formPassword: "",
+    };
+
+    //bind all events
+    this.onSubmit = this.onSubmit.bind(this);
+    this.onChangeEmail = this.onChangeEmail.bind(this);
+    this.onChangePassword = this.onChangePassword.bind(this);
+  }
+
+  onChangeEmail = (event) => {
+    this.setState({
+      formEmail: event.target.value,
+    });
+  };
+
+  onChangePassword = (event) => {
+    this.setState({
+      formPassword: event.target.value,
+    });
+  };
+
+  onSubmit = (event) => {
+    event.preventDefault();
+    const id = toast.loading("Please wait...");
+
+    //axios post to sign in
+    axios
+      .post(
+        "http://localhost:8010/proxy/services/api/v2/u1/unicard-users-login",
+        {
+          password: this.state.formPassword,
+          userEmailAddress: this.state.formEmail,
+        }
+      )
+      .then((res) => {
+        let iflog = res.data.status == 2000 ? true : false;
+
+        if (iflog) {
+          toast.update(id, {
+            render: "Successfully Signed In",
+            type: "success",
+            isLoading: false,
+          });
+
+          cookie.save("token", res.data.data.token, {
+            path: "/",
+            expires: new Date(Date.now() + 60 * 60 * 1000),
+          });
+          cookie.save("user", res.data.data.username, {
+            path: "/",
+            expires: new Date(Date.now() + 60 * 60 * 1000),
+          });
+
+          this.props.history.push("/");
+        } else {
+          toast.update(id, {
+            render: "Invalid Credentials",
+            type: "error",
+            isLoading: false,
+          });
+          setTimeout(() => {
+            toast.dismiss(id);
+          }, 2000);
+        }
+      })
+      .catch((err) => {
+        toast.update(id, {
+          render: err,
+          type: "error",
+          isLoading: false,
+        });
+        setTimeout(() => {
+          toast.dismiss(id);
+        }, 2000);
+      });
+  };
+
+  render() {
+    return (
+      <div class="">
+        <ToastContainer
+          position="top-center"
+          autoClose={3000}
+          hideProgressBar={false}
+          newestOnTop={false}
+          closeOnClick
+          rtl={false}
+          pauseOnFocusLoss
+          draggable
+          pauseOnHover
+        />
+        <main class="authentication-content">
+          <div class="container-fluid">
+            <div class="authentication-card">
+              <div class="card shadow rounded-0 overflow-hidden">
+                <div class="row g-0">
+                  <div class="col-lg-6 bg-login d-flex align-items-center justify-content-center">
+                    <img
+                      src="assets/images/error/login-img.png"
+                      class="img-fluid"
+                      alt=""
+                    />
+                  </div>
+                  <div class="col-lg-6">
+                    <div class="card-body p-4 p-sm-5">
+                      <h5 class="card-title">Forgot your password?</h5>
+                      <p class="card-text mb-5">Enter your email address</p>
+                      <form
+                        class="form-body"
+                        onSubmit={(event) => {
+                          event.preventDefault();
+                          this.onSubmit(event);
+                        }}
+                      >
+                        <div class="row g-3">
+                          <div class="col-12">
+                            <div class="ms-auto position-relative">
+                              <div class="position-absolute top-50 translate-middle-y search-icon px-3">
+                                <i class="bi bi-envelope-fill"></i>
+                              </div>
+                              <input
+                                type="email"
+                                class="form-control radius-30 ps-5"
+                                id="inputEmailAddress"
+                                placeholder="Email Address"
+                                required={true}
+                                onChange={this.onChangeEmail}
+                              />
+                            </div>
+                          </div>
+
+                          <div class="col-12">
+                            <div class="d-grid">
+                              <button
+                                type="submit"
+                                class="btn btn-primary radius-30"
+                              >
+                                Request OTP
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                      </form>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    );
+  }
+
+  componentDidMount() {}
+}
+
+export default ForgotPassword;

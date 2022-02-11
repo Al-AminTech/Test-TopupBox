@@ -1,16 +1,107 @@
 import React from "react";
+import axios from "axios";
+import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+import cookie from "react-cookies";
 
 class SignIn extends React.Component {
   constructor(props) {
     super(props);
-    console.log(props);
+
     this.state = {
       history: this.props.history,
+      formEmail: "",
+      formPassword: "",
     };
+
+    //bind all events
+    this.onSubmit = this.onSubmit.bind(this);
+    this.onChangeEmail = this.onChangeEmail.bind(this);
+    this.onChangePassword = this.onChangePassword.bind(this);
   }
+
+  onChangeEmail = (event) => {
+    this.setState({
+      formEmail: event.target.value,
+    });
+  };
+
+  onChangePassword = (event) => {
+    this.setState({
+      formPassword: event.target.value,
+    });
+  };
+
+  onSubmit = (event) => {
+    event.preventDefault();
+    const id = toast.loading("Please wait...");
+
+    //axios post to sign in
+    axios
+      .post(
+        "http://localhost:8010/proxy/services/api/v2/u1/unicard-users-login",
+        {
+          password: this.state.formPassword,
+          userEmailAddress: this.state.formEmail,
+        }
+      )
+      .then((res) => {
+        let iflog = res.data.status == 2000 ? true : false;
+
+        if (iflog) {
+          toast.update(id, {
+            render: "Successfully Signed In",
+            type: "success",
+            isLoading: false,
+          });
+
+          cookie.save("token", res.data.data.token, {
+            path: "/",
+            expires: new Date(Date.now() + 60 * 60 * 1000),
+          });
+          cookie.save("user", res.data.data.username, {
+            path: "/",
+            expires: new Date(Date.now() + 60 * 60 * 1000),
+          });
+
+          this.props.history.push("/");
+        } else {
+          toast.update(id, {
+            render: "Invalid Credentials",
+            type: "error",
+            isLoading: false,
+          });
+          setTimeout(() => {
+            toast.dismiss(id);
+          }, 2000);
+        }
+      })
+      .catch((err) => {
+        toast.update(id, {
+          render: err,
+          type: "error",
+          isLoading: false,
+        });
+        setTimeout(() => {
+          toast.dismiss(id);
+        }, 2000);
+      });
+  };
+
   render() {
     return (
       <div class="">
+        <ToastContainer
+          position="top-center"
+          autoClose={3000}
+          hideProgressBar={false}
+          newestOnTop={false}
+          closeOnClick
+          rtl={false}
+          pauseOnFocusLoss
+          draggable
+          pauseOnHover
+        />
         <main class="authentication-content">
           <div class="container-fluid">
             <div class="authentication-card">
@@ -31,7 +122,7 @@ class SignIn extends React.Component {
                         class="form-body"
                         onSubmit={(event) => {
                           event.preventDefault();
-                          this.state.history.push("/");
+                          this.onSubmit(event);
                         }}
                       >
                         <div class="row g-3">
@@ -46,6 +137,7 @@ class SignIn extends React.Component {
                                 id="inputEmailAddress"
                                 placeholder="Email Address"
                                 required={true}
+                                onChange={this.onChangeEmail}
                               />
                             </div>
                           </div>
@@ -60,6 +152,7 @@ class SignIn extends React.Component {
                                 id="inputChoosePassword"
                                 placeholder="Enter Password"
                                 required={true}
+                                onChange={this.onChangePassword}
                               />
                             </div>
                           </div>
@@ -73,7 +166,7 @@ class SignIn extends React.Component {
                               />
                               <label
                                 class="form-check-label"
-                                for="flexSwitchCheckChecked"
+                                htmlFor="flexSwitchCheckChecked"
                               >
                                 Remember Me
                               </label>
@@ -81,7 +174,7 @@ class SignIn extends React.Component {
                           </div>
                           <div class="col-6 text-end">
                             {" "}
-                            <a href="forgot-password.html">Forgot Password ?</a>
+                            <a href="/forgot-password">Forgot Password ?</a>
                           </div>
                           <div class="col-12">
                             <div class="d-grid">

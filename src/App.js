@@ -6,18 +6,29 @@ import "./App.css";
 import SignUp from "./components/signUp";
 import SignIn from "./components/signIn";
 import Dashboard from "./components/dashboard";
-function App() {
-  return (
-    <div>
-      <Router>
-        <Switch>
-          <Route exact path="/signUp" component={SignUp} />
-          <Route exact path="/signIn" component={SignIn} />
-          <Route path="/" component={Dashboard} />
-        </Switch>
-      </Router>
-    </div>
-  );
+import VerifyEmail from "./components/verifyEmail";
+import ForgotPassword from "./components/ForgotPassword";
+
+class App extends React.Component {
+  constructor(props) {
+    super(props);
+  }
+
+  render() {
+    return (
+      <div>
+        <Router>
+          <Switch>
+            <Route exact path="/signUp" component={SignUp} />
+            <Route exact path="/signIn" component={SignIn} />
+            <Route exact path="/verifyEmail" component={VerifyEmail} />
+            <Route path="/forgot-password" component={ForgotPassword} />
+            <Route path="/" component={Dashboard} />
+          </Switch>
+        </Router>
+      </div>
+    );
+  }
 }
 
 export default App;

@@ -103,7 +103,7 @@ class CreateUser extends React.Component {
                   >
                     <option selected=""> Select Role</option>
                     <option value="1">Operator</option>
-                    <option value="2">Agent</option>
+                    <option value="2">Admin</option>
                   </select>
                 </div>
                 <div className="col-4">

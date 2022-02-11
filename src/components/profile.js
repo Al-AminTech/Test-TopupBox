@@ -1,17 +1,47 @@
+import axios from "axios";
 import React from "react";
+import cookie from "react-cookies";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
 class Profile extends React.Component {
   constructor() {
     super();
-    this.state = {};
+    this.state = {
+      token: cookie.load("token"),
+      formPassword: "hell",
+      confirmPassword: "",
+    };
     this.onSave = this.onSave.bind(this);
   }
 
   onSave(event) {
     event.preventDefault();
-    toast.success("Profile Details Saved!!!");
+    const id = toast.loading("Please wait...");
+    console.log(this.state.token);
+    axios
+      .post(
+        "http://localhost:8010/proxy/services/api/v2/u1/unicard-users-change-password",
+        {
+          newPassword: "hellohi",
+        },
+        {
+          headers: {
+            authorization: this.state.token,
+          },
+        }
+      )
+      .then((res) => {
+        console.log(res);
+        toast.update(id, {
+          render: "Profile Details Saved!!",
+          type: "success",
+          isLoading: false,
+        });
+      })
+      .catch((err) => {
+        console.log(err);
+      });
   }
 
   componentDidMount() {}
@@ -128,27 +158,15 @@ class Profile extends React.Component {
                     <form class="row g-3">
                       <div class="col-12">
                         <label class="form-label">Current Password</label>
-                        <input
-                          type="password"
-                          class="form-control"
-                          value="********"
-                        />
+                        <input type="password" class="form-control" />
                       </div>
                       <div class="col-6">
                         <label class="form-label">New Password</label>
-                        <input
-                          type="password"
-                          class="form-control"
-                          value="@jhon"
-                        />
+                        <input type="password" class="form-control" />
                       </div>
                       <div class="col-6">
                         <label class="form-label">Confirm New Password</label>
-                        <input
-                          type="password"
-                          class="form-control"
-                          value="@jhon"
-                        />
+                        <input type="password" class="form-control" />
                       </div>
                     </form>
                   </div>

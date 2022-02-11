@@ -1,24 +1,149 @@
 import React from "react";
 import Select from "react-select";
+import axios from "axios";
+import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 class SignUp extends React.Component {
   constructor(props) {
     super(props);
-    console.log(props);
+
     this.state = {
       locationOptions: [
         { value: "Merchant", label: "Merchant" },
         { value: "Agent", label: "Agent" },
       ],
+      stateOptions: [{ value: "Abia", label: "Abia" }],
       history: this.props.history,
+      // input variables
+      formEmail: "",
+      formRole: "",
+      formPassword: "",
+      formConfirmPassword: "",
+      formFirstName: "",
+      formLastName: "",
+      formPhone: "",
+      formLocation: "",
+      formMerchantName: "",
+      formDealerName: "",
     };
+
+    //bind all functions
+    this.onChangeEmail = this.onChangeEmail.bind(this);
+    this.onChangeRole = this.onChangeRole.bind(this);
+    this.onChangePassword = this.onChangePassword.bind(this);
+    this.onChangeFirst = this.onChangeFirst.bind(this);
+    this.onChangeLast = this.onChangeLast.bind(this);
+    this.onChangePhone = this.onChangePhone.bind(this);
+    this.onChangeLocation = this.onChangeLocation.bind(this);
+    this.onChangeMerchantName = this.onChangeMerchantName.bind(this);
+    this.onChangeDealerName = this.onChangeDealerName.bind(this);
+    this.onSubmit = this.onSubmit.bind(this);
   }
 
   //Onsubmit
   onSubmit = (e) => {
     e.preventDefault();
-    console.log(this.state);
-    this.props.history.push("/");
+
+    const user = this.state.formFirstName.split(" ");
+    const id = toast.loading("Please wait...");
+    axios
+      .post("https://sandbox-api.topupbox.com/api/v2/u1/unicard-users-signup", {
+        bussinessEmail: this.state.formEmail,
+        bussinessName: this.state.formMerchantName,
+        contactAddress: this.state.formLocation,
+        firstName: user[0],
+        lastName: user[1],
+        password: this.state.formPassword,
+        phoneNumber: this.state.formPhone,
+        userEmailAddress: this.state.formEmail,
+        userRole: this.state.formRole,
+      })
+      .then((res) => {
+        console.log(res.data);
+        toast.update(id, {
+          render: "Verification Email Sent",
+          type: "success",
+          isLoading: false,
+        });
+        this.props.history.push("/verifyEmail", {
+          requestId: res.data.requestId,
+          userEmailAddress: this.state.formEmail,
+        });
+      })
+      .catch((err) => {
+        toast.update(id, {
+          render: "Invalid Credentials",
+          type: "error",
+          isLoading: false,
+        });
+        setTimeout(() => {
+          toast.dismiss(id);
+        }, 2000);
+      });
+  };
+
+  //set state for formEmail
+  onChangeEmail = (e) => {
+    this.setState({
+      formEmail: e.target.value,
+    });
+  };
+
+  //set state for formRole
+  onChangeRole = (e) => {
+    this.setState({
+      formRole: e.target.value,
+    });
+  };
+
+  //set state for formPassword
+  onChangePassword = (e) => {
+    this.setState({
+      formPassword: e.target.value,
+    });
+  };
+
+  // set state for formFirst
+  onChangeFirst = (e) => {
+    this.setState({
+      formFirstName: e.target.value,
+    });
+  };
+
+  // set state for formLast
+  onChangeLast = (e) => {
+    this.setState({
+      formLastName: e.target.value,
+    });
+  };
+
+  // set state for formPhone
+  onChangePhone = (e) => {
+    this.setState({
+      formPhone: e.target.value,
+    });
+  };
+
+  //set state for formLocation
+  onChangeLocation = (e) => {
+    this.setState({
+      formLocation: e.target.value,
+    });
+  };
+
+  //set state for formMerchantName
+  onChangeMerchantName = (e) => {
+    this.setState({
+      formMerchantName: e.target.value,
+    });
+  };
+
+  //set state for formDealerName
+  onChangeDealerName = (e) => {
+    this.setState({
+      formDealerName: e.target.value,
+    });
   };
 
   render() {
@@ -32,7 +157,6 @@ class SignUp extends React.Component {
 
       control: (provided, { selectProps: { width } }) => ({
         ...provided,
-
         borderRadius: "25px",
         padding: "2px 4px",
         width: width,
@@ -41,6 +165,17 @@ class SignUp extends React.Component {
     };
     return (
       <div>
+        <ToastContainer
+          position="top-center"
+          autoClose={3000}
+          hideProgressBar={false}
+          newestOnTop={false}
+          closeOnClick
+          rtl={false}
+          pauseOnFocusLoss
+          draggable
+          pauseOnHover
+        />
         <main className="authentication-content">
           <div className="container-fluid">
             <div className="authentication-card">
@@ -61,7 +196,7 @@ class SignUp extends React.Component {
                         className="form-body"
                         onSubmit={(event) => {
                           event.preventDefault();
-                          this.state.history.push("/");
+                          this.onSubmit(event);
                         }}
                       >
                         <div className="row g-3">
@@ -75,6 +210,9 @@ class SignUp extends React.Component {
                                 className="form-control radius-30 ps-5"
                                 id="inputMerchantName"
                                 placeholder="Merchant Name"
+                                onChange={this.onChangeMerchantName}
+                                value={this.state.formMerchantName}
+                                required
                               />
                             </div>
                           </div>
@@ -87,10 +225,49 @@ class SignUp extends React.Component {
                                 type="text"
                                 className="form-control radius-30 ps-5"
                                 id="inputName"
-                                placeholder="Enter Name"
+                                placeholder="Enter First Name and Last Name"
+                                onChange={this.onChangeFirst}
+                                value={this.state.formFirstName}
+                                required
                               />
                             </div>
                           </div>
+
+                          <div className="col-12">
+                            <div className="ms-auto position-relative">
+                              <div className="position-absolute top-50 translate-middle-y search-icon px-3">
+                                <i className="bi bi-person-circle"></i>
+                              </div>
+                              <Select
+                                onChange={this.myRoleHandler}
+                                options={this.state.stateOptions}
+                                styles={customStyles}
+                                width="100%"
+                                placeholder="State..."
+                                borderRadius="17px"
+                              />
+                            </div>
+                          </div>
+
+                          <div
+                            className="col-12"
+                            styles={{ marginTop: 10 + "px" }}
+                          >
+                            <div className="ms-auto position-relative">
+                              <div className="position-absolute top-50 translate-middle-y search-icon px-3">
+                                <i className="bi bi-person-circle"></i>
+                              </div>
+                              <Select
+                                onChange={this.myRoleHandler}
+                                options={this.state.CapitalOptions}
+                                styles={customStyles}
+                                width="100%"
+                                placeholder="Cities..."
+                                borderRadius="17px"
+                              />
+                            </div>
+                          </div>
+
                           <div className="col-12">
                             <div className="ms-auto position-relative">
                               <div className="position-absolute top-50 translate-middle-y search-icon px-3">
@@ -101,9 +278,29 @@ class SignUp extends React.Component {
                                 className="form-control radius-30 ps-5"
                                 id="inputEmailAddress"
                                 placeholder="Email Address"
+                                onChange={this.onChangeEmail}
+                                value={this.state.formEmail}
+                                required
                               />
                             </div>
                           </div>
+                          <div className="col-12">
+                            <div className="ms-auto position-relative">
+                              <div className="position-absolute top-50 translate-middle-y search-icon px-3">
+                                <i className="bi bi-geo-alt-fill"></i>
+                              </div>
+                              <input
+                                type="text"
+                                className="form-control radius-30 ps-5"
+                                id="inputEmailAddress"
+                                placeholder="Contact Address"
+                                onChange={this.onChangeLocation}
+                                value={this.state.formLocation}
+                                required
+                              />
+                            </div>
+                          </div>
+
                           <div className="col-12">
                             <div className="ms-auto position-relative">
                               <div className="position-absolute top-50 translate-middle-y search-icon px-3">
@@ -129,22 +326,13 @@ class SignUp extends React.Component {
                                 className="form-control radius-30 ps-5"
                                 id="inputChoosePassword"
                                 placeholder="Enter Password"
+                                onChange={this.onChangePassword}
+                                value={this.state.formPassword}
+                                required
                               />
                             </div>
                           </div>
-                          <div className="col-12">
-                            <div className="ms-auto position-relative">
-                              <div className="position-absolute top-50 translate-middle-y search-icon px-3">
-                                <i className="bi bi-lock-fill"></i>
-                              </div>
-                              <input
-                                type="password"
-                                className="form-control radius-30 ps-5"
-                                id="inputChoosePassword"
-                                placeholder="Confirm Password"
-                              />
-                            </div>
-                          </div>
+
                           <div className="col-12">
                             <div className="form-check form-switch">
                               <input
@@ -156,7 +344,8 @@ class SignUp extends React.Component {
                                 className="form-check-label"
                                 for="flexSwitchCheckChecked"
                               >
-                                I Agree to the Trems & Conditions
+                                I Agree to the{" "}
+                                <a href="/">Terms & Conditions</a>
                               </label>
                             </div>
                           </div>
@@ -166,7 +355,7 @@ class SignUp extends React.Component {
                                 type="submit"
                                 className="btn btn-primary radius-30"
                               >
-                                Sign Up
+                                Get Started
                               </button>
                             </div>
                           </div>

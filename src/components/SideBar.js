@@ -1,12 +1,18 @@
 import React from "react";
+import cookie from "react-cookies";
 
 class SideBar extends React.Component {
-  constructor() {
-    super();
+  constructor(props) {
+    super(props);
     this.state = {
       someKey: "someValue",
     };
   }
+
+  handleSignOut = () => {
+    cookie.remove("user");
+    this.props.history.push("/signIn");
+  };
 
   render() {
     return (
@@ -107,7 +113,7 @@ class SideBar extends React.Component {
             <ul>
               <li>
                 <a href="/create-users">
-                  <i className="bi bi-circle"></i>Create User
+                  <i className="bi bi-circle"></i>Invite User
                 </a>
               </li>
               <li>
@@ -149,7 +155,13 @@ class SideBar extends React.Component {
             </a>
           </li>
           <li>
-            <a href="/signIn">
+            <a
+              href="/logout"
+              onClick={(e) => {
+                e.preventDefault();
+                this.handleSignOut();
+              }}
+            >
               <div className="parent-icon">
                 <i className="bi bi-lock-fill"></i>
               </div>
