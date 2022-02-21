@@ -64,7 +64,7 @@ class Modal extends React.Component {
                 type="button"
                 className="btn btn-primary"
               >
-                Invite User
+                {this.props.buttonText}
               </button>
             </div>
           </div>

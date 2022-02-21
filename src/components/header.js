@@ -40,12 +40,12 @@ class Header extends React.Component {
               <li className="nav-item dropdown dropdown-user-setting">
                 <a
                   className="nav-link dropdown-toggle dropdown-toggle-nocaret"
-                  href="#"
+                  href="£"
                   data-bs-toggle="dropdown"
                 >
                   <div className="user-setting d-flex align-items-center">
                     <img
-                      src="assets/images/avatars/avatar-1.png"
+                      src="assets/images/dummy.png"
                       className="user-img"
                       alt=""
                     />

@@ -9,39 +9,54 @@ class Profile extends React.Component {
     super();
     this.state = {
       token: cookie.load("token"),
-      formPassword: "hell",
+      formPassword: "",
       confirmPassword: "",
     };
     this.onSave = this.onSave.bind(this);
+    this.onChangePassword = this.onChangePassword.bind(this);
+    this.onChangeConfirmPassword = this.onChangeConfirmPassword.bind(this);
   }
+
+  onChangePassword = (event) => {
+    this.setState({
+      formPassword: event.target.value,
+    });
+  };
+
+  onChangeConfirmPassword = (event) => {
+    this.setState({
+      confirmPassword: event.target.value,
+    });
+  };
 
   onSave(event) {
     event.preventDefault();
     const id = toast.loading("Please wait...");
-    console.log(this.state.token);
-    axios
-      .post(
-        "http://localhost:8010/proxy/services/api/v2/u1/unicard-users-change-password",
-        {
-          newPassword: "hellohi",
-        },
-        {
-          headers: {
-            authorization: this.state.token,
+    if (this.state.confirmPassword === this.state.formPassword) {
+      axios
+        .post(
+          "http://localhost:8010/proxy/services/api/v2/u1/unicard-users-change-password",
+          {
+            newPassword: this.state.formPassword,
           },
-        }
-      )
-      .then((res) => {
-        console.log(res);
-        toast.update(id, {
-          render: "Profile Details Saved!!",
-          type: "success",
-          isLoading: false,
+          {
+            headers: {
+              authorization: this.state.token,
+            },
+          }
+        )
+        .then((res) => {
+          console.log(res);
+          toast.update(id, {
+            render: "Profile Details Saved!!",
+            type: "success",
+            isLoading: false,
+          });
+        })
+        .catch((err) => {
+          console.log(err);
         });
-      })
-      .catch((err) => {
-        console.log(err);
-      });
+    }
   }
 
   componentDidMount() {}
@@ -156,17 +171,21 @@ class Profile extends React.Component {
                   </div>
                   <div class="card-body">
                     <form class="row g-3">
-                      <div class="col-12">
-                        <label class="form-label">Current Password</label>
-                        <input type="password" class="form-control" />
-                      </div>
                       <div class="col-6">
                         <label class="form-label">New Password</label>
-                        <input type="password" class="form-control" />
+                        <input
+                          type="password"
+                          class="form-control"
+                          onChange={this.onChangePassword}
+                        />
                       </div>
                       <div class="col-6">
                         <label class="form-label">Confirm New Password</label>
-                        <input type="password" class="form-control" />
+                        <input
+                          type="password"
+                          class="form-control"
+                          onChange={this.onConfirmPassword}
+                        />
                       </div>
                     </form>
                   </div>
@@ -190,7 +209,7 @@ class Profile extends React.Component {
               <div class="card-body">
                 <div class="profile-avatar text-center">
                   <img
-                    src="assets/images/avatars/avatar-1.png"
+                    src="assets/images/dummy.png"
                     class="rounded-circle shadow"
                     width="120"
                     height="120"

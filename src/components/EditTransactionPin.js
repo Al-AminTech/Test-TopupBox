@@ -16,7 +16,7 @@ class EditTransactionPin extends React.Component {
 
   onSave(event) {
     event.preventDefault();
-    toast.success("Profile Details Saved!!!");
+    toast.success("New Transaction Pin Saved!!!");
   }
 
   handleForgot = () => {
@@ -58,7 +58,7 @@ class EditTransactionPin extends React.Component {
                   </a>
                 </li>
                 <li className="breadcrumb-item active" aria-current="page">
-                  Edit Transaction Pin
+                  Reset Transaction Pin
                 </li>
               </ol>
             </nav>
@@ -66,7 +66,7 @@ class EditTransactionPin extends React.Component {
           <div className="ms-auto">
             <div className="btn-group">
               <button type="button" className="btn btn-primary">
-                Wallet Balance: $200
+                Wallet Balance:
               </button>
             </div>
           </div>
@@ -75,10 +75,6 @@ class EditTransactionPin extends React.Component {
         <div className="card">
           <div className="card-body">
             <form class="row g-3">
-              <div class="col-12">
-                <label class="form-label">Current Pin</label>
-                <input type="password" class="form-control" value="********" />
-              </div>
               <div class="col-6">
                 <label class="form-label">New Pin</label>
                 <input type="password" class="form-control" value="@jhon" />
@@ -88,17 +84,6 @@ class EditTransactionPin extends React.Component {
                 <input type="password" class="form-control" value="@jhon" />
               </div>
               <div class="text-start">
-                <div style={{ marginBottom: 14 + "px" }}>
-                  <a
-                    href="/"
-                    data-bs-toggle="modal"
-                    data-bs-target="#ForgotPinModal"
-                    onClick={this.handleForgot}
-                  >
-                    {" "}
-                    Forgot Transaction Pin?
-                  </a>
-                </div>
                 <button
                   onClick={(e) => {
                     this.onSave(e);

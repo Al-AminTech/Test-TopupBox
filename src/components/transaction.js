@@ -48,7 +48,7 @@ class Transaction extends React.Component {
           <div className="ms-auto">
             <div className="btn-group">
               <button type="button" className="btn btn-primary">
-                Wallet Balance: $200
+                Wallet Balance: &#8358;200
               </button>
             </div>
           </div>
@@ -140,32 +140,41 @@ class Transaction extends React.Component {
               >
                 <thead>
                   <tr>
-                    <th>User</th>
+                    <th>ID</th>
+                    <th>Phone Number</th>
                     <th>Batch ID</th>
+                    <th>Serial Number</th>
                     <th>Transaction date</th>
+                    <th>Network</th>
                     <th>Amount</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
+                    <td>1</td>
                     <td>
                       <i
                         className="bi bi-arrow-down"
                         style={{ color: "red", marginRight: "5px" }}
                       ></i>
-                      Tiger Nixon
+                      08097565555
                     </td>
                     <td>#2345</td>
+                    <td>77567</td>
 
                     <td>2011/04/25</td>
+                    <td>MTN</td>
                     <td>$320,800</td>
                   </tr>
                 </tbody>
                 <tfoot>
                   <tr>
-                    <th>Name</th>
-                    <th>Role</th>
+                    <th>ID</th>
+                    <th>Phone Number</th>
+                    <th>Batch ID</th>
+                    <th>Serial Number</th>
                     <th>Transaction date</th>
+                    <th>Network</th>
                     <th>Amount</th>
                   </tr>
                 </tfoot>

@@ -2,42 +2,52 @@ import React from "react";
 import Modal from "./modal";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import axios from "axios";
+import cookie from "react-cookies";
 class Users extends React.Component {
   constructor() {
     super();
     this.state = {
-      formEmail: "",
-      formRole: "",
+      userEmail: cookie.load("user"),
+      users: [],
     };
     this.onInviteUser = this.onInviteUser.bind(this);
-    this.onChangeEmail = this.onChangeEmail.bind(this);
+
     this.onChangeRole = this.onChangeRole.bind(this);
   }
 
   onInviteUser(event) {
     event.preventDefault();
     if (this.state.formEmail !== "" && this.state.formRole !== "") {
-      toast.success("User Invited!!!");
+      toast.success("User Role Edited!!!");
     } else {
-      toast.error("User Not Invited!!!");
+      toast.error("User Role Edit failed!!!");
     }
   }
 
-  //set state for formEmail
-  onChangeEmail(event) {
-    this.setState({
-      formEmail: event.target.value,
-    });
+  //get all users
+  getUsers() {
+    axios
+      .get(
+        "http://localhost:8010/proxy/services/api/v2/u1/unicard-user-get-all?" +
+          this.state.userEmail
+      )
+      .then((res) => {
+        this.setState({
+          users: res.data.users,
+        });
+      })
+      .catch((err) => {
+        console.log(err);
+      });
   }
 
   //set state for formRole
-  onChangeRole(event) {
-    this.setState({
-      formRole: event.target.value,
-    });
-  }
+  onChangeRole(event) {}
 
-  componentDidMount() {}
+  componentDidMount() {
+    this.getUsers();
+  }
 
   render() {
     return (
@@ -76,7 +86,7 @@ class Users extends React.Component {
                 data-bs-toggle="modal"
                 data-bs-target="#addModal"
               >
-                Create New User
+                Invite New User
               </button>
               <button
                 type="button"
@@ -87,8 +97,9 @@ class Users extends React.Component {
                 <span className="visually-hidden">Toggle Dropdown</span>
               </button>
               <Modal
-                title="Create New User"
+                title="Invite New User"
                 id="addModal"
+                buttonText="Add User"
                 onSubmit={this.onInviteUser}
                 onChangeEmail={this.onChangeEmail}
                 onChangeRole={this.onChangeRole}
@@ -270,6 +281,7 @@ class Users extends React.Component {
               <Modal
                 title="Edit User"
                 id="editModal"
+                buttonText="Effect Role Change"
                 onSubmit={this.onInviteUser}
                 onChangeEmail={this.onChangeEmail}
                 onChangeRole={this.onChangeRole}

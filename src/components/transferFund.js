@@ -56,7 +56,7 @@ class TransferFund extends React.Component {
                 data-bs-toggle="modal"
                 data-bs-target="#addModal"
               >
-                Wallet Balance : $200 {this.props.walletBalance}
+                Wallet Balance : &#8358;200 {this.props.walletBalance}
               </button>
             </div>
           </div>

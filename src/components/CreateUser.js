@@ -1,12 +1,16 @@
+import axios from "axios";
 import React from "react";
+import cookie from "react-cookies";
 import { ToastContainer, toast } from "react-toastify";
 
 class CreateUser extends React.Component {
   constructor() {
     super();
     this.state = {
+      token: cookie.load("token"),
       formEmail: "",
       formRole: "",
+      formName: "",
     };
     this.onInviteUser = this.onInviteUser.bind(this);
 
@@ -16,8 +20,51 @@ class CreateUser extends React.Component {
 
   onInviteUser(event) {
     event.preventDefault();
-    if (this.state.formEmail !== "" && this.state.formRole !== "") {
-      toast.success("User Invited!!!");
+    if (
+      this.state.formEmail !== "" &&
+      this.state.formRole !== "" &&
+      this.state.formName !== ""
+    ) {
+      const id = toast.loading("Please wait...");
+      const user = {
+        dealer: "demiglobal",
+        emailAddress: this.state.formEmail,
+        role: this.state.formRole,
+        fullname: this.state.formName,
+      };
+      axios
+        .post(
+          "http://localhost:8010/proxy/services/api/v2/u1/unicard-invite-user",
+          user,
+          {
+            headers: {
+              authorization: this.state.token,
+            },
+          }
+        )
+        .then((res) => {
+          if (res.data.status === "success") {
+            toast.update(id, {
+              render: "Invitation sent successfully",
+              type: "success",
+              isLoading: false,
+            });
+          } else {
+            console.log(res);
+            toast.update(id, {
+              render: "Invitation failed",
+              type: "error",
+              isLoading: false,
+            });
+          }
+        })
+        .catch((err) => {
+          toast.update(id, {
+            render: err,
+            type: "error",
+            isLoading: false,
+          });
+        });
     } else {
       toast.error("User Not Invited!!!");
     }
@@ -27,6 +74,13 @@ class CreateUser extends React.Component {
   onChangeEmail(event) {
     this.setState({
       formEmail: event.target.value,
+    });
+  }
+
+  //set state for formName
+  onChangeName(event) {
+    this.setState({
+      formName: event.target.value,
     });
   }
 
@@ -61,7 +115,7 @@ class CreateUser extends React.Component {
                   </a>
                 </li>
                 <li className="breadcrumb-item active" aria-current="page">
-                  Create User
+                  Invite User
                 </li>
               </ol>
             </nav>
@@ -69,7 +123,7 @@ class CreateUser extends React.Component {
           <div className="ms-auto">
             <div className="btn-group">
               <button type="button" className="btn btn-primary">
-                Wallet Balance: $200
+                Wallet Balance: &#8358;200
               </button>
             </div>
           </div>
@@ -77,7 +131,12 @@ class CreateUser extends React.Component {
 
         <div className="card">
           <div className="card-body">
-            <form className="row">
+            <form
+              className="row"
+              onSubmit={(e) => {
+                this.onInviteUser(e);
+              }}
+            >
               <div className="row">
                 <div className="col-6">
                   <label className="form-label">Email</label>
@@ -90,7 +149,19 @@ class CreateUser extends React.Component {
                     required
                   />
                 </div>
+                <div className="col-6">
+                  <label className="form-label">Full Name</label>
+                  <input
+                    type="text"
+                    onChange={(event) => this.onChangeName(event)}
+                    value={this.state.formName}
+                    class="form-control datepicker "
+                    id="P1254294827"
+                    required
+                  />
+                </div>
               </div>
+
               <div className="row my-3">
                 <div className="col-4">
                   <label className="form-label">Role</label>

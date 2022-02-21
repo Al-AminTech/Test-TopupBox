@@ -9,12 +9,15 @@ class ResetPassword extends React.Component {
     super(props);
 
     this.state = {
+      email: props.location.state.userEmailAddress,
+      requestID: props.location.state.requestID,
       history: this.props.history,
       formOtp: "",
       formPassword: "",
       formConfirmPassword: "",
     };
 
+    console.log(this.state.email, this.state.requestID);
     //bind all events
     this.onSubmit = this.onSubmit.bind(this);
     this.onChangeOtp = this.onChangeOtp.bind(this);
@@ -51,33 +54,31 @@ class ResetPassword extends React.Component {
         {
           otp: this.state.formOtp,
           password: this.state.formPassword,
-          requestID: this.props.requestID,
-          userEmailAddress: this.props.email,
+          requestId: this.state.requestID,
+          userEmailAddress: this.state.email,
         }
       )
       .then((res) => {
+        console.log(res);
+        console.log({
+          otp: this.state.formOtp,
+          password: this.state.formPassword,
+          requestID: this.state.requestID,
+          userEmailAddress: this.state.email,
+        });
         let iflog = res.data.status == 2000 ? true : false;
 
         if (iflog) {
           toast.update(id, {
-            render: "Successfully Signed In",
+            render: "Successfully reset password",
             type: "success",
             isLoading: false,
-          });
-
-          cookie.save("token", res.data.data.token, {
-            path: "/",
-            expires: new Date(Date.now() + 60 * 60 * 1000),
-          });
-          cookie.save("user", res.data.data.username, {
-            path: "/",
-            expires: new Date(Date.now() + 60 * 60 * 1000),
           });
 
           this.props.history.push("/");
         } else {
           toast.update(id, {
-            render: "Invalid Credentials",
+            render: "Invalid OTP",
             type: "error",
             isLoading: false,
           });
@@ -126,7 +127,7 @@ class ResetPassword extends React.Component {
                   </div>
                   <div class="col-lg-6">
                     <div class="card-body p-4 p-sm-5">
-                      <h5 class="card-title">Forgot your password?</h5>
+                      <h5 class="card-title">Reset your password?</h5>
                       <p class="card-text mb-5">
                         Enter your OTP to rest password
                       </p>
@@ -149,6 +150,21 @@ class ResetPassword extends React.Component {
                                 id="inputEmailAddress"
                                 placeholder="Email OTP"
                                 required={true}
+                                onChange={this.onChangeOtp}
+                              />
+                            </div>
+                          </div>
+                          <div class="col-12">
+                            <div class="ms-auto position-relative">
+                              <div class="position-absolute top-50 translate-middle-y search-icon px-3">
+                                <i class="bi bi-envelope-fill"></i>
+                              </div>
+                              <input
+                                type="password"
+                                class="form-control radius-30 ps-5"
+                                id="inputEmailAddress"
+                                placeholder="New Password"
+                                required={true}
                                 onChange={this.onChangePassword}
                               />
                             </div>
@@ -159,22 +175,7 @@ class ResetPassword extends React.Component {
                                 <i class="bi bi-envelope-fill"></i>
                               </div>
                               <input
-                                type="text"
-                                class="form-control radius-30 ps-5"
-                                id="inputEmailAddress"
-                                placeholder="New Password"
-                                required={true}
-                                onChange={this.onChangePasswordS}
-                              />
-                            </div>
-                          </div>
-                          <div class="col-12">
-                            <div class="ms-auto position-relative">
-                              <div class="position-absolute top-50 translate-middle-y search-icon px-3">
-                                <i class="bi bi-envelope-fill"></i>
-                              </div>
-                              <input
-                                type="text"
+                                type="password"
                                 class="form-control radius-30 ps-5"
                                 id="inputEmailAddress"
                                 placeholder="Confirm Password"
@@ -210,4 +211,4 @@ class ResetPassword extends React.Component {
   componentDidMount() {}
 }
 
-export default ForgotPassword;
+export default ResetPassword;

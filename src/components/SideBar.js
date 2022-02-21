@@ -117,6 +117,11 @@ class SideBar extends React.Component {
                 </a>
               </li>
               <li>
+                <a href="/invite-agents">
+                  <i className="bi bi-circle"></i>Invite Agents
+                </a>
+              </li>
+              <li>
                 <a href="/users">
                   <i className="bi bi-circle"></i>Manage Users
                 </a>
@@ -140,7 +145,7 @@ class SideBar extends React.Component {
 
               <li>
                 <a href="/edit-transaction-pin">
-                  <i className="bi bi-circle"></i>Edit Transaction Pin
+                  <i className="bi bi-circle"></i>Reset Transaction Pin
                 </a>
               </li>
             </ul>

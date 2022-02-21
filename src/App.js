@@ -8,6 +8,7 @@ import SignIn from "./components/signIn";
 import Dashboard from "./components/dashboard";
 import VerifyEmail from "./components/verifyEmail";
 import ForgotPassword from "./components/ForgotPassword";
+import ResetPassword from "./components/ResetPassword";
 
 class App extends React.Component {
   constructor(props) {
@@ -23,6 +24,7 @@ class App extends React.Component {
             <Route exact path="/signIn" component={SignIn} />
             <Route exact path="/verifyEmail" component={VerifyEmail} />
             <Route path="/forgot-password" component={ForgotPassword} />
+            <Route path="/reset-password" component={ResetPassword} />
             <Route path="/" component={Dashboard} />
           </Switch>
         </Router>

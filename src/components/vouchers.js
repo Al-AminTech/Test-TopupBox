@@ -29,7 +29,7 @@ class Vouchers extends React.Component {
           <div className="ms-auto">
             <div className="btn-group">
               <button type="button" className="btn btn-primary">
-                Wallet Balance: $200
+                Wallet Balance: &#8358;200
               </button>
             </div>
           </div>
@@ -93,7 +93,7 @@ class Vouchers extends React.Component {
                       </div>
                     </td>
                     <td>4</td>
-                    <td>$854.00</td>
+                    <td>&#8358;854.00</td>
                     <td>
                       <span class="badge rounded-pill alert-success">
                         Not Used

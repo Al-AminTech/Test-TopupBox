@@ -1,11 +1,12 @@
 import React from "react";
 import { ToastContainer, toast } from "react-toastify";
-
+import axios from "axios";
+import cookie from "react-cookies";
 class GenerateVoucher extends React.Component {
   constructor() {
     super();
     this.state = {
-      someKey: "someValue",
+      token: cookie.load("token"),
       description: "",
       units: "",
       unitAmount: "",
@@ -20,7 +21,51 @@ class GenerateVoucher extends React.Component {
 
   onSave(event) {
     event.preventDefault();
-    toast.success("Voucher Generated");
+    const id = toast.loading("Please wait...");
+    console.log(this.state.token);
+    var today = new Date();
+    var dd = String(today.getDate()).padStart(2, "0");
+    var mm = String(today.getMonth() + 1).padStart(2, "0"); //January is 0!
+    var yyyy = today.getFullYear();
+
+    today = dd + "/" + mm + "/" + yyyy;
+    console.log(today);
+    const user = {
+      nbf: today,
+      description: this.state.description,
+      transactionPin: this.state.transactionPin,
+      unit: this.state.units,
+      value: this.state.unitAmount,
+    };
+    axios
+      .post("http://localhost:8010/proxy/services/api/v2/u1/get-pin", user, {
+        headers: {
+          authorization: this.state.token,
+        },
+      })
+      .then((res) => {
+        if (res.data.status === "success") {
+          toast.update(id, {
+            render: "Pin Generated successfully",
+            type: "success",
+            isLoading: false,
+          });
+        } else {
+          console.log(res);
+          toast.update(id, {
+            render: "Generation failed",
+            type: "error",
+            isLoading: false,
+          });
+        }
+      })
+      .catch((err) => {
+        toast.update(id, {
+          render: err,
+          type: "error",
+          isLoading: false,
+        });
+      });
   }
 
   //write setter function
@@ -44,7 +89,7 @@ class GenerateVoucher extends React.Component {
 
   setTransactionPin(transactionPin) {
     this.setState({
-      transactionPin: transactionPin.event.value,
+      transactionPin: transactionPin.target.value,
     });
   }
 
@@ -85,7 +130,7 @@ class GenerateVoucher extends React.Component {
                 data-bs-toggle="modal"
                 data-bs-target="#addModal"
               >
-                Wallet Balance : $ {this.props.walletBalance}
+                Wallet Balance : &#8358; {this.props.walletBalance}
               </button>
             </div>
           </div>
@@ -132,6 +177,7 @@ class GenerateVoucher extends React.Component {
                 <label class="form-label">Transaction Pin:</label>
                 <input
                   type="password"
+                  name="transactionPin"
                   class="form-control"
                   value={this.state.transactionPin}
                   onChange={(event) => this.setTransactionPin(event)}

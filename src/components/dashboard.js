@@ -15,6 +15,7 @@ import Vouchers from "./vouchers";
 import GenerateVoucher from "./generateVoucher";
 import CreateUser from "./CreateUser";
 import cookie from "react-cookies";
+import InviteAgent from "./InviteAgent";
 
 class Dashboard extends React.Component {
   constructor(props) {
@@ -26,7 +27,6 @@ class Dashboard extends React.Component {
 
   componentDidMount() {
     const user = cookie.load("user");
-    console.log(user);
     if (!user) {
       this.props.history.push("/signIn");
     }
@@ -61,6 +61,12 @@ class Dashboard extends React.Component {
             key={4}
             path="/users"
             render={(routerProps) => <Users></Users>}
+          />
+          <Route
+            exact
+            key={9}
+            path="/invite-agents"
+            render={(routerProps) => <InviteAgent></InviteAgent>}
           />
           <Route
             exact

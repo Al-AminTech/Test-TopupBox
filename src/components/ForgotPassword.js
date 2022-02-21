@@ -38,33 +38,24 @@ class ForgotPassword extends React.Component {
 
     //axios post to sign in
     axios
-      .post(
-        "http://localhost:8010/proxy/services/api/v2/u1/unicard-users-login",
-        {
-          password: this.state.formPassword,
-          userEmailAddress: this.state.formEmail,
-        }
+      .get(
+        "http://localhost:8010/proxy/services/api/v2/u1/unicard-users-forgot-password?email=" +
+          this.state.formEmail
       )
       .then((res) => {
         let iflog = res.data.status == 2000 ? true : false;
 
         if (iflog) {
           toast.update(id, {
-            render: "Successfully Signed In",
+            render: "OTP sent to your email",
             type: "success",
             isLoading: false,
           });
 
-          cookie.save("token", res.data.data.token, {
-            path: "/",
-            expires: new Date(Date.now() + 60 * 60 * 1000),
+          this.state.history.push("/reset-password", {
+            requestID: res.data.data.requestId,
+            userEmailAddress: this.state.formEmail,
           });
-          cookie.save("user", res.data.data.username, {
-            path: "/",
-            expires: new Date(Date.now() + 60 * 60 * 1000),
-          });
-
-          this.props.history.push("/");
         } else {
           toast.update(id, {
             render: "Invalid Credentials",
