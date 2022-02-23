@@ -3,6 +3,7 @@ import axios from "axios";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import cookie from "react-cookies";
+import { WEB_BASE_URL } from "./webbase";
 
 class ForgotPassword extends React.Component {
   constructor(props) {
@@ -39,7 +40,8 @@ class ForgotPassword extends React.Component {
     //axios post to sign in
     axios
       .get(
-        "http://localhost:8010/proxy/services/api/v2/u1/unicard-users-forgot-password?email=" +
+        WEB_BASE_URL +
+          "/api/v2/u1/unicard-users-forgot-password?email=" +
           this.state.formEmail
       )
       .then((res) => {

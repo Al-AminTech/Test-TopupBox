@@ -1,4 +1,8 @@
 import React from "react";
+import axios from "axios";
+import jsPDF from "jspdf";
+import html2canvas from "html2canvas";
+import Voucheritem from "./voucheritem";
 
 class Vouchers extends React.Component {
   constructor() {
@@ -6,6 +10,22 @@ class Vouchers extends React.Component {
     this.state = {
       someKey: "someValue",
     };
+  }
+
+  printDocument() {
+    const input = document.getElementById("pdfdiv");
+    html2canvas(input).then((canvas) => {
+      var imgWidth = 200;
+      var pageHeight = 290;
+      var imgHeight = (canvas.height * imgWidth) / canvas.width;
+      var heightLeft = imgHeight;
+      const imgData = canvas.toDataURL("image/png");
+      const pdf = new jsPDF("p", "mm", "a4");
+      var position = 0;
+      var heightLeft = imgHeight;
+      pdf.addImage(imgData, "JPEG", 0, position, imgWidth, imgHeight);
+      pdf.save("download.pdf");
+    });
   }
 
   render() {
@@ -123,6 +143,123 @@ class Vouchers extends React.Component {
                           title=""
                           data-bs-original-title="Download"
                           aria-label="Download"
+                          onClick={this.printDocument}
+                        >
+                          <i class="bi bi-cloud-arrow-down-fill"></i>
+                        </a>
+                        <a
+                          href="javascript:;"
+                          class="text-danger"
+                          data-bs-toggle="tooltip"
+                          data-bs-placement="bottom"
+                          title="Block"
+                          data-bs-original-title="Delete"
+                          aria-label="Delete"
+                        >
+                          <i class="bi bi-stop-circle-fill"></i>
+                        </a>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>#8562</td>
+                    <td>
+                      <div class="d-flex align-items-center gap-3 cursor-pointer">
+                        <div class="">
+                          <p class="mb-0">Thomas Hardy</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td>4</td>
+                    <td>&#8358;854.00</td>
+                    <td>
+                      <span class="badge rounded-pill alert-success">
+                        Not Used
+                      </span>
+                    </td>
+
+                    <td>14 Apr 2020</td>
+                    <td>
+                      <div class="d-flex align-items-center gap-3 fs-6">
+                        <a
+                          href="javascript:;"
+                          class="text-primary"
+                          data-bs-toggle="tooltip"
+                          data-bs-placement="bottom"
+                          title="Activate"
+                          data-bs-original-title="View detail"
+                          aria-label="Views"
+                        >
+                          <i class="bi bi-collection-play-fill"></i>
+                        </a>
+
+                        <a
+                          href="javascript:;"
+                          class="text-success"
+                          data-bs-toggle="tooltip"
+                          data-bs-placement="bottom"
+                          title=""
+                          data-bs-original-title="Download"
+                          aria-label="Download"
+                          onClick={this.printDocument}
+                        >
+                          <i class="bi bi-cloud-arrow-down-fill"></i>
+                        </a>
+                        <a
+                          href="javascript:;"
+                          class="text-danger"
+                          data-bs-toggle="tooltip"
+                          data-bs-placement="bottom"
+                          title="Block"
+                          data-bs-original-title="Delete"
+                          aria-label="Delete"
+                        >
+                          <i class="bi bi-stop-circle-fill"></i>
+                        </a>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>#8562</td>
+                    <td>
+                      <div class="d-flex align-items-center gap-3 cursor-pointer">
+                        <div class="">
+                          <p class="mb-0">Thomas Hardy</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td>4</td>
+                    <td>&#8358;854.00</td>
+                    <td>
+                      <span class="badge rounded-pill alert-success">
+                        Not Used
+                      </span>
+                    </td>
+
+                    <td>14 Apr 2020</td>
+                    <td>
+                      <div class="d-flex align-items-center gap-3 fs-6">
+                        <a
+                          href="javascript:;"
+                          class="text-primary"
+                          data-bs-toggle="tooltip"
+                          data-bs-placement="bottom"
+                          title="Activate"
+                          data-bs-original-title="View detail"
+                          aria-label="Views"
+                        >
+                          <i class="bi bi-collection-play-fill"></i>
+                        </a>
+
+                        <a
+                          href="javascript:;"
+                          class="text-success"
+                          data-bs-toggle="tooltip"
+                          data-bs-placement="bottom"
+                          title=""
+                          data-bs-original-title="Download"
+                          aria-label="Download"
+                          onClick={this.printDocument}
                         >
                           <i class="bi bi-cloud-arrow-down-fill"></i>
                         </a>
@@ -172,6 +309,13 @@ class Vouchers extends React.Component {
                 </li>
               </ul>
             </nav>
+          </div>
+
+          <div className="row g-3" id="pdfdiv">
+            <Voucheritem></Voucheritem>
+            <Voucheritem></Voucheritem>
+            <div class="w-100"></div>
+            <Voucheritem></Voucheritem>
           </div>
         </div>
       </main>

@@ -4,6 +4,7 @@ import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import axios from "axios";
 import cookie from "react-cookies";
+import { WEB_BASE_URL } from "./webbase";
 class Users extends React.Component {
   constructor() {
     super();
@@ -29,8 +30,7 @@ class Users extends React.Component {
   getUsers() {
     axios
       .get(
-        "http://localhost:8010/proxy/services/api/v2/u1/unicard-user-get-all?" +
-          this.state.userEmail
+        WEB_BASE_URL + "/api/v2/u1/unicard-user-get-all?" + this.state.userEmail
       )
       .then((res) => {
         this.setState({

@@ -2,6 +2,7 @@ import React from "react";
 import { ToastContainer, toast } from "react-toastify";
 import axios from "axios";
 import cookie from "react-cookies";
+import { WEB_BASE_URL } from "./webbase";
 class GenerateVoucher extends React.Component {
   constructor() {
     super();
@@ -22,14 +23,14 @@ class GenerateVoucher extends React.Component {
   onSave(event) {
     event.preventDefault();
     const id = toast.loading("Please wait...");
-    console.log(this.state.token);
+
     var today = new Date();
     var dd = String(today.getDate()).padStart(2, "0");
     var mm = String(today.getMonth() + 1).padStart(2, "0"); //January is 0!
     var yyyy = today.getFullYear();
 
     today = dd + "/" + mm + "/" + yyyy;
-    console.log(today);
+
     const user = {
       nbf: today,
       description: this.state.description,
@@ -38,7 +39,7 @@ class GenerateVoucher extends React.Component {
       value: this.state.unitAmount,
     };
     axios
-      .post("http://localhost:8010/proxy/services/api/v2/u1/get-pin", user, {
+      .post(WEB_BASE_URL + "/api/v2/u1/get-pin", user, {
         headers: {
           authorization: this.state.token,
         },
@@ -51,7 +52,7 @@ class GenerateVoucher extends React.Component {
             isLoading: false,
           });
         } else {
-          console.log(res);
+          // console.log(res);
           toast.update(id, {
             render: "Generation failed",
             type: "error",

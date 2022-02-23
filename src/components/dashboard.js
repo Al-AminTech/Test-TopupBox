@@ -27,6 +27,7 @@ class Dashboard extends React.Component {
 
   componentDidMount() {
     const user = cookie.load("user");
+    console.log(cookie.load("token"));
     if (!user) {
       this.props.history.push("/signIn");
     }

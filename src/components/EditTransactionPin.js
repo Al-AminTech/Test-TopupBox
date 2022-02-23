@@ -1,4 +1,5 @@
 import React from "react";
+import axios from "axios";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import ForgotPinModal from "./ForgotPinmodal";
@@ -16,7 +17,31 @@ class EditTransactionPin extends React.Component {
 
   onSave(event) {
     event.preventDefault();
-    toast.success("New Transaction Pin Saved!!!");
+    const id = toast.loading("Please wait...");
+    axios
+      .post(
+        "http://localhost:8010/proxy/services/api/v2/u1/unicard-users-change-password",
+        {
+          newPassword: this.state.formPassword,
+        },
+        {
+          headers: {
+            authorization: this.state.token,
+          },
+        }
+      )
+      .then((res) => {
+        console.log(res);
+        toast.update(id, {
+          render: "Profile Details Saved!!",
+          type: "success",
+          isLoading: false,
+        });
+      })
+      .catch((err) => {
+        console.log("hi");
+        console.log(err);
+      });
   }
 
   handleForgot = () => {

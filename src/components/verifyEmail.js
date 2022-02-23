@@ -2,6 +2,7 @@ import React from "react";
 import axios from "axios";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import { WEB_BASE_URL } from "./webbase";
 
 class VerifyEmail extends React.Component {
   constructor() {
@@ -39,14 +40,11 @@ class VerifyEmail extends React.Component {
     const id = toast.loading("Please wait...");
     //axios post to sign in
     axios
-      .post(
-        "https://sandbox-api.topupbox.com/services/api/v2/u1/unicardUsersVerify-email",
-        {
-          otp: this.state.otp,
-          requestId: this.props.requestId,
-          userEmailAddress: this.props.userEmailAddress,
-        }
-      )
+      .post(WEB_BASE_URL + "/api/v2/u1/unicardUsersVerify-email", {
+        otp: this.state.otp,
+        requestId: this.props.requestId,
+        userEmailAddress: this.props.userEmailAddress,
+      })
       .then((res) => {
         if (res.data.success) {
           toast.update(id, {

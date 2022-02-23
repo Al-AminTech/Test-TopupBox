@@ -3,6 +3,7 @@ import React from "react";
 import cookie from "react-cookies";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import { WEB_BASE_URL } from "./webbase";
 
 class Profile extends React.Component {
   constructor() {
@@ -31,11 +32,14 @@ class Profile extends React.Component {
 
   onSave(event) {
     event.preventDefault();
-    const id = toast.loading("Please wait...");
-    if (this.state.confirmPassword === this.state.formPassword) {
+    if (
+      this.state.confirmPassword === this.state.formPassword &&
+      this.state.confirmPassword !== ""
+    ) {
+      const id = toast.loading("Please wait...");
       axios
         .post(
-          "http://localhost:8010/proxy/services/api/v2/u1/unicard-users-change-password",
+          WEB_BASE_URL + "/api/v2/u1/unicard-users-change-password",
           {
             newPassword: this.state.formPassword,
           },
@@ -54,6 +58,7 @@ class Profile extends React.Component {
           });
         })
         .catch((err) => {
+          console.log("hi");
           console.log(err);
         });
     }
@@ -184,7 +189,7 @@ class Profile extends React.Component {
                         <input
                           type="password"
                           class="form-control"
-                          onChange={this.onConfirmPassword}
+                          onChange={this.onChangeConfirmPassword}
                         />
                       </div>
                     </form>

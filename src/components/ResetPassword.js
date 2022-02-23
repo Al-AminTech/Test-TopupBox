@@ -3,6 +3,7 @@ import axios from "axios";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import cookie from "react-cookies";
+import { WEB_BASE_URL } from "./webbase";
 
 class ResetPassword extends React.Component {
   constructor(props) {
@@ -49,15 +50,12 @@ class ResetPassword extends React.Component {
 
     //axios post to sign in
     axios
-      .post(
-        "http://localhost:8010/proxy/services/api/v2/u1/unicard-users-reset-password",
-        {
-          otp: this.state.formOtp,
-          password: this.state.formPassword,
-          requestId: this.state.requestID,
-          userEmailAddress: this.state.email,
-        }
-      )
+      .post(WEB_BASE_URL + "/api/v2/u1/unicard-users-reset-password", {
+        otp: this.state.formOtp,
+        password: this.state.formPassword,
+        requestId: this.state.requestID,
+        userEmailAddress: this.state.email,
+      })
       .then((res) => {
         console.log(res);
         console.log({

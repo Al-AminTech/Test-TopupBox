@@ -3,6 +3,7 @@ import Select from "react-select";
 import axios from "axios";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import { WEB_BASE_URL } from "./webbase";
 
 class SignUp extends React.Component {
   constructor(props) {
@@ -48,7 +49,7 @@ class SignUp extends React.Component {
     const user = this.state.formFirstName.split(" ");
     const id = toast.loading("Please wait...");
     axios
-      .post("https://sandbox-api.topupbox.com/api/v2/u1/unicard-users-signup", {
+      .post(WEB_BASE_URL + "/api/v2/u1/unicard-users-signup", {
         bussinessEmail: this.state.formEmail,
         bussinessName: this.state.formMerchantName,
         contactAddress: this.state.formLocation,
