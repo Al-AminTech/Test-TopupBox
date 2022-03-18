@@ -11,19 +11,21 @@ class SignUp extends React.Component {
 
     this.state = {
       locationOptions: [
-        { value: "Merchant", label: "Merchant" },
-        { value: "Agent", label: "Agent" },
+        { value: "merchant", label: "Merchant" },
+        { value: "agent", label: "Agent" },
       ],
       stateOptions: [{ value: "Abia", label: "Abia" }],
       history: this.props.history,
       // input variables
       formEmail: "",
+      dealer: "",
       formRole: "",
       formPassword: "",
       formConfirmPassword: "",
       formFirstName: "",
       formLastName: "",
       formPhone: "",
+      formState: "",
       formLocation: "",
       formMerchantName: "",
       formDealerName: "",
@@ -40,6 +42,7 @@ class SignUp extends React.Component {
     this.onChangeMerchantName = this.onChangeMerchantName.bind(this);
     this.onChangeDealerName = this.onChangeDealerName.bind(this);
     this.onSubmit = this.onSubmit.bind(this);
+    this.getStateOptions = this.getStateOptions.bind(this);
   }
 
   //Onsubmit
@@ -53,12 +56,14 @@ class SignUp extends React.Component {
         bussinessEmail: this.state.formEmail,
         bussinessName: this.state.formMerchantName,
         contactAddress: this.state.formLocation,
+        dealerId: "demmyglobal",
         firstName: user[0],
         lastName: user[1],
         password: this.state.formPassword,
         phoneNumber: this.state.formPhone,
         userEmailAddress: this.state.formEmail,
         userRole: this.state.formRole,
+        transactionPin: "1111",
       })
       .then((res) => {
         console.log(res.data);
@@ -84,6 +89,20 @@ class SignUp extends React.Component {
       });
   };
 
+  getStateOptions = () => {
+    axios
+      .get(WEB_BASE_URL + "/api/v2/u1/unicard-user-get-states")
+      .then((res) => {
+        console.log(res.data.data);
+        let stateOptions = res.data.data.map((state) => {
+          return { value: state.area, label: state.area, dealer: state.dealer };
+        });
+        this.setState({ stateOptions: stateOptions });
+      })
+      .catch((err) => {
+        console.log(WEB_BASE_URL + " " + err);
+      });
+  };
   //set state for formEmail
   onChangeEmail = (e) => {
     this.setState({
@@ -95,6 +114,13 @@ class SignUp extends React.Component {
   onChangeRole = (e) => {
     this.setState({
       formRole: e.target.value,
+    });
+  };
+
+  onChangeState = (e) => {
+    this.setState({
+      formState: e.value,
+      dealer: e.dealer,
     });
   };
 
@@ -146,6 +172,10 @@ class SignUp extends React.Component {
       formDealerName: e.target.value,
     });
   };
+
+  componentDidMount() {
+    this.getStateOptions();
+  }
 
   render() {
     const customStyles = {
@@ -240,7 +270,7 @@ class SignUp extends React.Component {
                                 <i className="bi bi-person-circle"></i>
                               </div>
                               <Select
-                                onChange={this.myRoleHandler}
+                                onChange={this.onChangeState}
                                 options={this.state.stateOptions}
                                 styles={customStyles}
                                 width="100%"
@@ -258,13 +288,14 @@ class SignUp extends React.Component {
                               <div className="position-absolute top-50 translate-middle-y search-icon px-3">
                                 <i className="bi bi-person-circle"></i>
                               </div>
-                              <Select
-                                onChange={this.myRoleHandler}
-                                options={this.state.CapitalOptions}
-                                styles={customStyles}
-                                width="100%"
-                                placeholder="Cities..."
-                                borderRadius="17px"
+                              <input
+                                type="text"
+                                className="form-control radius-30 ps-5"
+                                id="inputName"
+                                placeholder="Phone Number"
+                                onChange={this.onChangePhone}
+                                value={this.state.formPhone}
+                                required
                               />
                             </div>
                           </div>
@@ -378,8 +409,6 @@ class SignUp extends React.Component {
       </div>
     );
   }
-
-  componentDidMount() {}
 }
 
 export default SignUp;

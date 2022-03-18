@@ -5,14 +5,12 @@ FROM node:15.13-alpine
 WORKDIR /Unicard
 
 
-# install app dependencies
-#copies package.json and package-lock.json to Docker environment
+ENV PATH /Unicard/node_modules/.bin:$PATH
 COPY package.json ./
-
-# Installs all node packages
-RUN npm install 
-
-
-# Copies everything over to Docker environment
-COPY . .
+COPY package-lock.json ./
+RUN npm ci --silent
+RUN npm install react-scripts@3.4.1 -g --silent
+COPY . ./
 RUN npm run build
+
+CMD ["npm", "start"]

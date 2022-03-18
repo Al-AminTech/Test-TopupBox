@@ -59,6 +59,7 @@ class ForgotPassword extends React.Component {
             userEmailAddress: this.state.formEmail,
           });
         } else {
+          console.log(res);
           toast.update(id, {
             render: "Invalid Credentials",
             type: "error",
