@@ -1,9 +1,11 @@
 import React from "react";
+import cookie from "react-cookies";
 
 class Voucheritem extends React.Component {
-  constructor() {
-    super();
+  constructor(props) {
+    super(props);
     this.state = {
+      businessName: cookie.load("businessName"),
       someKey: "someValue",
     };
   }
@@ -14,12 +16,12 @@ class Voucheritem extends React.Component {
         className="col-sm card mx-2 py-3 px-4 "
         style={{ background: "#f7f8fa" }}
       >
-        <h3 className="item">Unicard</h3>
+        <h3 className="item">Unicard - {this.state.businessName}</h3>
 
         <div style={{ marginTop: 10 + "px" }}>
-          <h6 className="item">Serial:</h6>
-          <h6 className="item">Pin:</h6>
-          <h6 className="item">Date:</h6>
+          <h6 className="item">Serial: {this.props.serial}</h6>
+          <h6 className="item">Pin: {this.props.pin}</h6>
+          <h6 className="item">Date: {this.props.dateCreated}</h6>
         </div>
         <span class="breadcrumb-item active" style={{ fontSize: 12 }}>
           Printed Voucher are responsibility of the customer, protect your pin.
@@ -33,6 +35,9 @@ class Voucheritem extends React.Component {
             textAlign: "right",
           }}
         >
+          <span class="breadcrumb-item active" style={{ fontSize: 12 }}>
+            Powered by
+          </span>{" "}
           TopUpBox
         </span>
       </div>

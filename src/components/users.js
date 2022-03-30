@@ -10,10 +10,12 @@ class Users extends React.Component {
     super();
     this.state = {
       userEmail: cookie.load("user"),
+      token: cookie.load("token"),
       users: [],
     };
+    console.log(this.state.token);
     this.onInviteUser = this.onInviteUser.bind(this);
-
+    this.getUsers = this.getUsers.bind(this);
     this.onChangeRole = this.onChangeRole.bind(this);
   }
 
@@ -29,13 +31,16 @@ class Users extends React.Component {
   //get all users
   getUsers() {
     axios
-      .get(
-        WEB_BASE_URL + "/api/v2/u1/unicard-user-get-all?" + this.state.userEmail
-      )
+      .get(WEB_BASE_URL + "/api/v2/u1/allUsers", {
+        headers: {
+          authorization: this.state.token,
+        },
+      })
       .then((res) => {
-        this.setState({
-          users: res.data.users,
-        });
+        console.log(res.data);
+        // this.setState({
+        //   users: res.data.data,
+        // });
       })
       .catch((err) => {
         console.log(err);
@@ -106,22 +111,6 @@ class Users extends React.Component {
                 formEmail={this.state.formEmail}
                 formRole={this.state.formRole}
               ></Modal>
-              {/* <div className="dropdown-menu dropdown-menu-right dropdown-menu-lg-end">
-                {" "}
-                <a className="dropdown-item" href="javascript:;">
-                  Action
-                </a>
-                <a className="dropdown-item" href="javascript:;">
-                  Another action
-                </a>
-                <a className="dropdown-item" href="javascript:;">
-                  Something else here
-                </a>
-                <div className="dropdown-divider"></div>{" "}
-                <a className="dropdown-item" href="javascript:;">
-                  Separated link
-                </a>
-              </div> */}
             </div>
           </div>
         </div>
@@ -152,130 +141,49 @@ class Users extends React.Component {
                   </tr>
                 </thead>
                 <tbody>
-                  <tr>
-                    <td>1</td>
-                    <td>
-                      <div className="d-flex align-items-center gap-3 cursor-pointer">
-                        <img
-                          src="assets/images/avatars/avatar-1.png"
-                          className="rounded-circle"
-                          width="44"
-                          height="44"
-                          alt=""
-                        />
-                        <div className="">
-                          <p className="mb-0">Thomas Hardy</p>
+                  {this.state.users.map((user, index) => (
+                    <tr key={index}>
+                      <td>1</td>
+                      <td>
+                        <div className="d-flex align-items-center gap-3 cursor-pointer">
+                          <img
+                            src="assets/images/avatars/avatar-1.png"
+                            className="rounded-circle"
+                            width="44"
+                            height="44"
+                            alt=""
+                          />
+                          <div className="">
+                            <p className="mb-0">Thomas Hardy</p>
+                          </div>
                         </div>
-                      </div>
-                    </td>
-                    <td>Thomas@gmail.com</td>
-                    <td>Admin</td>
-                    <td>
-                      <div className="table-actions d-flex align-items-center gap-3 fs-6">
-                        <a
-                          href="javascript:;"
-                          className="text-warning"
-                          data-bs-toggle="modal"
-                          data-bs-target="#editModal"
-                          title="Edit"
-                        >
-                          <i className="bi bi-pencil-fill"></i>
-                        </a>
-                        <a
-                          href="javascript:;"
-                          className="text-danger"
-                          data-bs-toggle="tooltip"
-                          data-bs-placement="bottom"
-                          title="Delete"
-                        >
-                          <i className="bi bi-trash-fill"></i>
-                        </a>
-                      </div>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>2</td>
-                    <td>
-                      <div className="d-flex align-items-center gap-3 cursor-pointer">
-                        <img
-                          src="assets/images/avatars/avatar-2.png"
-                          className="rounded-circle"
-                          width="44"
-                          height="44"
-                          alt=""
-                        />
-                        <div className="">
-                          <p className="mb-0">Victoria Hardy</p>
+                      </td>
+                      <td>Thomas@gmail.com</td>
+                      <td>Admin</td>
+                      <td>
+                        <div className="table-actions d-flex align-items-center gap-3 fs-6">
+                          <a
+                            href="javascript:;"
+                            className="text-warning"
+                            data-bs-toggle="modal"
+                            data-bs-target="#editModal"
+                            title="Edit"
+                          >
+                            <i className="bi bi-pencil-fill"></i>
+                          </a>
+                          <a
+                            href="javascript:;"
+                            className="text-danger"
+                            data-bs-toggle="tooltip"
+                            data-bs-placement="bottom"
+                            title="Delete"
+                          >
+                            <i className="bi bi-trash-fill"></i>
+                          </a>
                         </div>
-                      </div>
-                    </td>
-                    <td>victoria12@gmail.com</td>
-                    <td>Operator</td>
-
-                    <td>
-                      <div className="table-actions d-flex align-items-center gap-3 fs-6">
-                        <a
-                          href="javascript:;"
-                          className="text-warning"
-                          data-bs-toggle="tooltip"
-                          data-bs-placement="bottom"
-                          title="Edit"
-                        >
-                          <i className="bi bi-pencil-fill"></i>
-                        </a>
-                        <a
-                          href="javascript:;"
-                          className="text-danger"
-                          data-bs-toggle="tooltip"
-                          data-bs-placement="bottom"
-                          title="Delete"
-                        >
-                          <i className="bi bi-trash-fill"></i>
-                        </a>
-                      </div>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>3</td>
-                    <td>
-                      <div className="d-flex align-items-center gap-3 cursor-pointer">
-                        <img
-                          src="assets/images/avatars/avatar-3.png"
-                          className="rounded-circle"
-                          width="44"
-                          height="44"
-                          alt=""
-                        />
-                        <div className="">
-                          <p className="mb-0">Maria Anders</p>
-                        </div>
-                      </div>
-                    </td>
-                    <td>Maria44@gmail.com</td>
-                    <td>Agent</td>
-                    <td>
-                      <div className="table-actions d-flex align-items-center gap-3 fs-6">
-                        <a
-                          href="javascript:;"
-                          className="text-warning"
-                          data-bs-toggle="tooltip"
-                          data-bs-placement="bottom"
-                          title="Edit"
-                        >
-                          <i className="bi bi-pencil-fill"></i>
-                        </a>
-                        <a
-                          href="javascript:;"
-                          className="text-danger"
-                          data-bs-toggle="tooltip"
-                          data-bs-placement="bottom"
-                          title="Delete"
-                        >
-                          <i className="bi bi-trash-fill"></i>
-                        </a>
-                      </div>
-                    </td>
-                  </tr>
+                      </td>
+                    </tr>
+                  ))}
                 </tbody>
               </table>
               <Modal

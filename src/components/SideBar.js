@@ -16,8 +16,8 @@ class SideBar extends React.Component {
 
   render() {
     return (
-      <aside className="sidebar-wrapper" data-simplebar="true">
-        <div className="sidebar-header">
+      <aside className="sidebar-wrapper bg-white" data-simplebar="true">
+        <div className="sidebar-header bg-white">
           <div>
             <img
               src="assets/images/logo-icon.png"
@@ -174,6 +174,10 @@ class SideBar extends React.Component {
             </a>
           </li>
         </ul>
+
+        <div class="breadcrumb-item active px-4 mt-4 pt-4 mb-4">
+          Copyright © 2022 TopUpBox. All rights reserved.
+        </div>
       </aside>
     );
   }

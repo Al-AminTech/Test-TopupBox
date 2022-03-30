@@ -55,15 +55,20 @@ class SignIn extends React.Component {
 
           cookie.save("token", res.data.data.token, {
             path: "/",
-            expires: new Date(Date.now() + 60 * 60 * 1000),
+            expires: new Date(Date.now() + 60 * 30 * 1000),
           });
           cookie.save("user", res.data.data.username, {
             path: "/",
-            expires: new Date(Date.now() + 60 * 60 * 1000),
+            expires: new Date(Date.now() + 60 * 30 * 1000),
+          });
+          cookie.save("businessName", res.data.data.businessName, {
+            path: "/",
+            expires: new Date(Date.now() + 60 * 30 * 1000),
           });
 
           this.props.history.push("/");
         } else {
+          console.log(res);
           toast.update(id, {
             render: "Invalid Credentials",
             type: "error",
@@ -76,7 +81,7 @@ class SignIn extends React.Component {
       })
       .catch((err) => {
         toast.update(id, {
-          render: err,
+          render: "" + err,
           type: "error",
           isLoading: false,
         });
@@ -184,11 +189,14 @@ class SignIn extends React.Component {
                               </button>
                             </div>
                           </div>
-                          <div class="col-12">
+                          <div class="col-12 text-center">
                             <p class="mb-0">
                               Don't have an account yet?{" "}
                               <a href="/signUp">Sign up here</a>
                             </p>
+                            <div class="breadcrumb-item active mt-3">
+                              Copyright © 2022 TopUpBox. All rights reserved.
+                            </div>
                           </div>
                         </div>
                       </form>

@@ -2,6 +2,7 @@ import axios from "axios";
 import React from "react";
 import cookie from "react-cookies";
 import { ToastContainer, toast } from "react-toastify";
+import { WEB_BASE_URL } from "./webbase";
 
 class InviteAgent extends React.Component {
   constructor() {
@@ -33,15 +34,11 @@ class InviteAgent extends React.Component {
         fullname: this.state.formName,
       };
       axios
-        .post(
-          "http://localhost:8010/proxy/services/api/v2/u1/unicard-invite-agent",
-          user,
-          {
-            headers: {
-              authorization: this.state.token,
-            },
-          }
-        )
+        .post(WEB_BASE_URL + "/api/v2/u1/unicard-invite-agent", user, {
+          headers: {
+            authorization: this.state.token,
+          },
+        })
         .then((res) => {
           if (res.data.status === "success") {
             toast.update(id, {
@@ -66,7 +63,7 @@ class InviteAgent extends React.Component {
           });
         });
     } else {
-      toast.error("User Not Invited!!!");
+      toast.error("Form is not Complete");
     }
   }
 

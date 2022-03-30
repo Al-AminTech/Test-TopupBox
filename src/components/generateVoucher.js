@@ -4,8 +4,8 @@ import axios from "axios";
 import cookie from "react-cookies";
 import { WEB_BASE_URL } from "./webbase";
 class GenerateVoucher extends React.Component {
-  constructor() {
-    super();
+  constructor(props) {
+    super(props);
     this.state = {
       token: cookie.load("token"),
       description: "",
@@ -38,6 +38,7 @@ class GenerateVoucher extends React.Component {
       unit: this.state.units,
       value: this.state.unitAmount,
     };
+    console.log(this.state.token);
     axios
       .post(WEB_BASE_URL + "/api/v2/u1/get-pin", user, {
         headers: {
@@ -45,14 +46,18 @@ class GenerateVoucher extends React.Component {
         },
       })
       .then((res) => {
-        if (res.data.status === "success") {
+        if (res.data.status === "2000") {
           toast.update(id, {
             render: "Pin Generated successfully",
             type: "success",
             isLoading: false,
           });
+          setTimeout(() => {
+            toast.dismiss(id);
+            this.props.history.push("/vouchers");
+          }, 2000);
         } else {
-          // console.log(res);
+          console.log(res);
           toast.update(id, {
             render: "Generation failed",
             type: "error",
@@ -139,6 +144,7 @@ class GenerateVoucher extends React.Component {
         <div className="card">
           <div className="card-body">
             <form
+              autocomplete="off"
               class="row g-3"
               onSubmit={(event) => {
                 this.onSave(event);
@@ -148,6 +154,7 @@ class GenerateVoucher extends React.Component {
                 <label class="form-label">Voucher Description</label>
                 <input
                   type="text"
+                  name="description"
                   class="form-control"
                   value={this.state.description}
                   onChange={(event) => this.setDescription(event)}
@@ -158,7 +165,9 @@ class GenerateVoucher extends React.Component {
                 <label class="form-label">Units</label>
                 <input
                   type="number"
+                  name="units"
                   class="form-control"
+                  role="voucher"
                   value={this.state.units}
                   onChange={(event) => this.setUnits(event)}
                   required
@@ -169,6 +178,8 @@ class GenerateVoucher extends React.Component {
                 <input
                   type="number"
                   class="form-control"
+                  name="unitAmount"
+                  autocomplete="new-password"
                   value={this.state.unitAmount}
                   onChange={(event) => this.setUnitAmount(event)}
                   required
@@ -179,6 +190,7 @@ class GenerateVoucher extends React.Component {
                 <input
                   type="password"
                   name="transactionPin"
+                  autocomplete="new-password"
                   class="form-control"
                   value={this.state.transactionPin}
                   onChange={(event) => this.setTransactionPin(event)}

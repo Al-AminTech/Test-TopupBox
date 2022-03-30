@@ -58,7 +58,6 @@ class Profile extends React.Component {
           });
         })
         .catch((err) => {
-          console.log("hi");
           console.log(err);
         });
     }

@@ -222,7 +222,7 @@ class SignUp extends React.Component {
                   <div className="col-lg-6">
                     <div className="card-body p-4 p-sm-5">
                       <h5 className="card-title">Sign Up</h5>
-                      <p className="card-text mb-5">Register to get started!</p>
+                      <p className="card-text mb-2">Register to get started!</p>
                       <form
                         className="form-body"
                         onSubmit={(event) => {
@@ -391,11 +391,14 @@ class SignUp extends React.Component {
                               </button>
                             </div>
                           </div>
-                          <div className="col-12">
+                          <div className="col-12 text-center">
                             <p className="mb-0">
                               Already have an account?{" "}
                               <a href="/signIn">Sign in here</a>
                             </p>
+                            <div class="breadcrumb-item active mt-3">
+                              Copyright © 2022 TopUpBox. All rights reserved.
+                            </div>
                           </div>
                         </div>
                       </form>

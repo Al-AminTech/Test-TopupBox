@@ -1,23 +1,43 @@
+import axios from "axios";
 import React from "react";
 import DatePicker from "react-datepicker";
 
 import "react-datepicker/dist/react-datepicker.css";
+import { WEB_BASE_URL } from "./webbase";
 
 class WalletHistory extends React.Component {
   constructor() {
     super();
+    const date = new Date(),
+      y = date.getFullYear(),
+      m = date.getMonth();
+
     this.state = {
-      startDate: new Date(),
+      wallethistory: [],
+      startDate: new Date(y, m, 1),
       endDate: new Date(),
     };
     //binding this to event-handler functions
     this.setStartDate = this.setStartDate.bind(this);
     this.setEndDate = this.setEndDate.bind(this);
+    this.getWalletHistory = this.getWalletHistory.bind(this);
+    this.formatDate = this.formatDate.bind(this);
   }
   setStartDate(date) {
     this.setState({
       startDate: date,
     });
+  }
+  formatDate(date) {
+    var d = new Date(date),
+      month = "" + (d.getMonth() + 1),
+      day = "" + d.getDate(),
+      year = d.getFullYear();
+
+    if (month.length < 2) month = "0" + month;
+    if (day.length < 2) day = "0" + day;
+
+    return [year, month, day].join("-");
   }
 
   setEndDate(date) {
@@ -26,7 +46,45 @@ class WalletHistory extends React.Component {
     });
   }
 
-  componentDidMount() {}
+  getWalletHistory() {
+    console.log(this.state.endDate);
+    console.log(this.state.startDate);
+    const startdate = this.state.startDate
+      .toLocaleDateString("en-GB")
+      .split("/")
+      .reverse()
+      .join("-");
+    const enddate = this.state.endDate
+      .toLocaleDateString("en-GB")
+      .split("/")
+      .reverse()
+      .join("-");
+    console.log(enddate);
+    axios
+      .get(
+        WEB_BASE_URL +
+          "/api/v2/u1/wallet-history?startDate=" +
+          startdate +
+          "&endDate=" +
+          enddate,
+        {
+          headers: {
+            authorization: this.state.token,
+          },
+        }
+      )
+      .then((res) => {
+        console.log(res.data);
+        this.setState({});
+      })
+      .catch((err) => {
+        console.log(err);
+      });
+  }
+
+  componentDidMount() {
+    this.getWalletHistory();
+  }
 
   render() {
     return (

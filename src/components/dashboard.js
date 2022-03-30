@@ -27,8 +27,9 @@ class Dashboard extends React.Component {
 
   componentDidMount() {
     const user = cookie.load("user");
-    console.log(cookie.load("token"));
-    if (!user) {
+    const token = cookie.load("token");
+
+    if (!user || !token) {
       this.props.history.push("/signIn");
     }
   }
@@ -104,7 +105,7 @@ class Dashboard extends React.Component {
             exact
             key={10}
             path="/vouchers"
-            render={(routerProps) => <Vouchers></Vouchers>}
+            render={(routerProps) => <Vouchers {...this.props}></Vouchers>}
           />
           <Route
             exact

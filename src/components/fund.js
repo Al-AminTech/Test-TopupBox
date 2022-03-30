@@ -1,16 +1,91 @@
 import React from "react";
+import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+import cookie from "react-cookies";
+import { WEB_BASE_URL } from "./webbase";
+import axios from "axios";
 
 class Fund extends React.Component {
-  constructor() {
-    super();
+  constructor(props) {
+    super(props);
     this.state = {
-      someKey: "someValue",
+      history: this.props.history,
+      token: cookie.load("token"),
+      amount: "",
+      accountName: "",
     };
+    this.onSubmit = this.onSubmit.bind(this);
   }
+
+  onSubmit = (event) => {
+    event.preventDefault();
+    const id = toast.loading("Please wait...");
+
+    //axios post to sign in
+    axios
+      .post(
+        WEB_BASE_URL + "/api/v2/u1/fund-wallet",
+        {
+          amount: this.state.amount,
+          accountName: this.state.accountName,
+        },
+        {
+          headers: {
+            authorization: this.state.token,
+          },
+        }
+      )
+      .then((res) => {
+        let iflog = res.data.status == 2000 ? true : false;
+
+        if (iflog) {
+          toast.update(id, {
+            render: "Transaction Successful",
+            type: "success",
+            isLoading: false,
+          });
+
+          this.props.history.push("/wallet-history");
+        } else {
+          console.log(res);
+          toast.update(id, {
+            render: "Transaction Failed",
+            type: "error",
+            isLoading: false,
+          });
+          setTimeout(() => {
+            toast.dismiss(id);
+          }, 2000);
+        }
+      })
+      .catch((err) => {
+        toast.update(id, {
+          render: "" + err,
+          type: "error",
+          isLoading: false,
+        });
+        setTimeout(() => {
+          toast.dismiss(id);
+        }, 2000);
+      });
+  };
+
+  componentDidMount() {}
 
   render() {
     return (
       <main className="page-content">
+        <ToastContainer
+          position="top-center"
+          autoClose={3000}
+          hideProgressBar={false}
+          newestOnTop={false}
+          closeOnClick
+          rtl={false}
+          pauseOnFocusLoss
+          draggable
+          pauseOnHover
+        />
         <div className="page-breadcrumb d-none d-sm-flex align-items-center mb-3">
           <div className="ps-3">
             <nav aria-label="breadcrumb">
@@ -107,14 +182,24 @@ class Fund extends React.Component {
                         Step 2 Fill in Transfer Details
                       </h4>
                       <p className="card-text">
-                        <form className="row g-3">
+                        <form
+                          className="row g-3"
+                          onSubmit={(event) => {
+                            this.onSubmit(event);
+                          }}
+                        >
                           <div className="col-12">
                             <label className="form-label">Account Name</label>
                             <input
-                              onChange={(event) => {}}
+                              onChange={(event) => {
+                                this.setState({
+                                  accountName: event.target.value,
+                                });
+                              }}
                               type="text"
                               className="form-control"
-                              value={""}
+                              value={this.state.accountName}
+                              required={true}
                             />
                           </div>
                           <div className="col-12">
@@ -122,17 +207,27 @@ class Fund extends React.Component {
                               Amount (in Naira)
                             </label>
                             <input
-                              onChange={(event) => {}}
+                              onChange={(event) => {
+                                this.setState({
+                                  amount: event.target.value,
+                                });
+                              }}
                               type="number"
                               className="form-control"
-                              value={""}
+                              value={this.state.amount}
+                              required={true}
                             />
+                          </div>
+                          <div className="col-4">
+                            <button
+                              className="btn btn-sm btn-primary"
+                              type="submit"
+                            >
+                              Submit For Confirmation
+                            </button>
                           </div>
                         </form>
                       </p>
-                      <button className="btn btn-sm btn-primary" type="button">
-                        Submit For Confirmation
-                      </button>
                     </div>
                   </div>
                 </div>
@@ -172,12 +267,6 @@ class Fund extends React.Component {
         </div>
       </main>
     );
-  }
-
-  componentDidMount() {
-    this.setState({
-      someKey: "otherValue",
-    });
   }
 }
 

@@ -1,11 +1,46 @@
 import React from "react";
+import axios from "axios";
+import jsPDF from "jspdf";
+import html2canvas from "html2canvas";
+import Voucheritem from "./voucheritem";
+import { WEB_BASE_URL } from "./webbase";
+import cookie from "react-cookies";
+import { ToastContainer, toast } from "react-toastify";
 
 class Main extends React.Component {
   constructor() {
     super();
     this.state = {
-      someKey: "someValue",
+      token: cookie.load("token"),
+      businessName: cookie.load("businessName"),
+      vouchers: [],
     };
+    this.getVouchers = this.getVouchers.bind(this);
+  }
+
+  getVouchers = () => {
+    const id = toast.loading("Please wait...");
+    axios
+      .get(WEB_BASE_URL + "/api/v2/u1/pin-manager", {
+        headers: {
+          authorization: this.state.token,
+        },
+      })
+      .then((res) => {
+        res.data.data.reverse();
+        this.setState({ vouchers: res.data.data });
+        toast.dismiss(id);
+      })
+      .catch((err) => {
+        toast.update(id, {
+          render: "" + err,
+          type: "error",
+          isLoading: false,
+        });
+      });
+  };
+  componentDidMount() {
+    this.getVouchers();
   }
 
   render() {
@@ -133,81 +168,23 @@ class Main extends React.Component {
                       </tr>
                     </thead>
                     <tbody>
-                      <tr>
-                        <td>#89742</td>
-                        <td>
-                          <div className="d-flex align-items-center gap-3">
-                            <div className="product-info">
-                              <h6 className="product-name mb-1">
-                                Smart Mobile Phone
-                              </h6>
+                      {this.state.vouchers.map((voucher) => (
+                        <tr>
+                          <td>{voucher.id}</td>
+                          <td>
+                            <div className="d-flex align-items-center gap-3">
+                              <div className="product-info">
+                                <h6 className="product-name mb-1">
+                                  {voucher.description}
+                                </h6>
+                              </div>
                             </div>
-                          </div>
-                        </td>
-                        <td>2</td>
-                        <td>$214</td>
-                        <td>Apr 8, 2021</td>
-                      </tr>
-                      <tr>
-                        <td>#68570</td>
-                        <td>
-                          <div className="d-flex align-items-center gap-3">
-                            <div className="product-info">
-                              <h6 className="product-name mb-1">
-                                Sports Time Watch
-                              </h6>
-                            </div>
-                          </div>
-                        </td>
-                        <td>1</td>
-                        <td>$185</td>
-                        <td>Apr 9, 2021</td>
-                      </tr>
-                      <tr>
-                        <td>#38567</td>
-                        <td>
-                          <div className="d-flex align-items-center gap-3">
-                            <div className="product-info">
-                              <h6 className="product-name mb-1">
-                                Women Red Heals
-                              </h6>
-                            </div>
-                          </div>
-                        </td>
-                        <td>3</td>
-                        <td>$356</td>
-                        <td>Apr 10, 2021</td>
-                      </tr>
-                      <tr>
-                        <td>#48572</td>
-                        <td>
-                          <div className="d-flex align-items-center gap-3">
-                            <div className="product-info">
-                              <h6 className="product-name mb-1">
-                                Yellow Winter Jacket
-                              </h6>
-                            </div>
-                          </div>
-                        </td>
-                        <td>1</td>
-                        <td>$149</td>
-                        <td>Apr 11, 2021</td>
-                      </tr>
-                      <tr>
-                        <td>#96857</td>
-                        <td>
-                          <div className="d-flex align-items-center gap-3">
-                            <div className="product-info">
-                              <h6 className="product-name mb-1">
-                                Orange Micro Headphone
-                              </h6>
-                            </div>
-                          </div>
-                        </td>
-                        <td>2</td>
-                        <td>$199</td>
-                        <td>Apr 15, 2021</td>
-                      </tr>
+                          </td>
+                          <td>{voucher.unit}</td>
+                          <td>{voucher.value}</td>
+                          <td>{voucher.dateCreated.split("T")[0]}</td>
+                        </tr>
+                      ))}
                     </tbody>
                   </table>
                 </div>
@@ -217,12 +194,6 @@ class Main extends React.Component {
         </div>
       </div>
     );
-  }
-
-  componentDidMount() {
-    this.setState({
-      someKey: "otherValue",
-    });
   }
 }
 
