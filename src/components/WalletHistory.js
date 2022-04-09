@@ -1,18 +1,19 @@
 import axios from "axios";
 import React from "react";
 import DatePicker from "react-datepicker";
-
+import cookie from "react-cookies";
 import "react-datepicker/dist/react-datepicker.css";
 import { WEB_BASE_URL } from "./webbase";
 
 class WalletHistory extends React.Component {
-  constructor() {
-    super();
+  constructor(props) {
+    super(props);
     const date = new Date(),
       y = date.getFullYear(),
       m = date.getMonth();
 
     this.state = {
+      token: cookie.load("token"),
       wallethistory: [],
       startDate: new Date(y, m, 1),
       endDate: new Date(),
@@ -47,8 +48,6 @@ class WalletHistory extends React.Component {
   }
 
   getWalletHistory() {
-    console.log(this.state.endDate);
-    console.log(this.state.startDate);
     const startdate = this.state.startDate
       .toLocaleDateString("en-GB")
       .split("/")
@@ -59,7 +58,8 @@ class WalletHistory extends React.Component {
       .split("/")
       .reverse()
       .join("-");
-    console.log(enddate);
+
+    console.log(this.state.token);
     axios
       .get(
         WEB_BASE_URL +
@@ -118,39 +118,30 @@ class WalletHistory extends React.Component {
             <form className="row">
               <div className="row">
                 <div className="col-6">
-                  <label className="form-label">Time Frame (FROM):</label>
+                  <label className="form-label">Transaction Date:</label>
                   <DatePicker
                     selected={this.state.startDate}
                     onSelect={(date) => this.setStartDate(date)}
                     onChange={(date) => this.setStartDate(date)}
                   />
                 </div>
-                <div className="col-6">
-                  <label className="form-label">Time Frame (TO):</label>
-                  <DatePicker
-                    selected={this.state.endDate}
-                    onSelect={(date) => this.setEndDate(date)}
-                    onChange={(date) => this.setEndDate(date)}
-                  />
-                </div>
-              </div>
-              <div className="row my-3">
                 <div className="col-4">
                   <label className="form-label">Transaction Status</label>
                   <select
-                    className="form-select mb-3"
+                    className="form-select"
                     aria-label="Default select example"
                     value={this.props.formRole}
                     onChange={(event) => this.props.onChangeRole(event)}
                   >
                     <option selected=""> Select Status</option>
                     <option value="1">All</option>
-                    <option value="2">Paid</option>
-                    <option value="3">Pending</option>
-                    <option value="4">Failed</option>
+                    <option value="2">Credit</option>
+                    <option value="3">Debit</option>
                   </select>
                 </div>
-                <div className="col-4">
+              </div>
+              <div className="row">
+                <div className="col-6">
                   <button
                     style={{ marginTop: 29 }}
                     className="btn btn-primary d-flex"
@@ -201,83 +192,33 @@ class WalletHistory extends React.Component {
                 <thead>
                   <tr>
                     <th>Name</th>
-                    <th>Status</th>
+                    <th>Narration</th>
+                    <th>Transaction Type</th>
                     <th>Transaction date</th>
                     <th>Amount</th>
                   </tr>
                 </thead>
                 <tbody>
-                  <tr>
-                    <td>
-                      <i
-                        className="bi bi-arrow-down"
-                        style={{ color: "red", marginRight: "5px" }}
-                      ></i>
-                      Tiger Nixon
-                    </td>
-                    <td>
-                      {" "}
-                      <span class="badge rounded-pill alert-warning">
-                        Pending
-                      </span>
-                    </td>
+                  {this.state.wallethistory.map((item) => (
+                    <tr>
+                      <td>
+                        <i
+                          className="bi bi-arrow-down"
+                          style={{ color: "red", marginRight: "5px" }}
+                        ></i>
+                        Tiger Nixon
+                      </td>
+                      <td>
+                        {" "}
+                        <span class="badge rounded-pill alert-warning">
+                          Pending
+                        </span>
+                      </td>
 
-                    <td>2011/04/25</td>
-                    <td>$320,800</td>
-                  </tr>
-                  <tr>
-                    <td>
-                      <i
-                        className="bi bi-arrow-up"
-                        style={{ color: "green", marginRight: "5px" }}
-                      ></i>
-                      Garrett Winters
-                    </td>
-                    <td>
-                      <span class="badge rounded-pill alert-danger">
-                        Failed
-                      </span>
-                    </td>
-
-                    <td>2011/07/25</td>
-                    <td>$170,750</td>
-                  </tr>
-
-                  <tr>
-                    <td>
-                      <i
-                        className="bi bi-arrow-up"
-                        style={{ color: "green", marginRight: "5px" }}
-                      ></i>
-                      Garrett Winters
-                    </td>
-                    <td>
-                      <span class="badge rounded-pill alert-warning">
-                        Pending
-                      </span>
-                    </td>
-
-                    <td>2011/07/25</td>
-                    <td>$170,750</td>
-                  </tr>
-                  <tr>
-                    <td>
-                      <i
-                        className="bi bi-arrow-up"
-                        style={{ color: "green", marginRight: "5px" }}
-                      ></i>
-                      Garrett Winters
-                    </td>
-                    <td>
-                      {" "}
-                      <span class="badge rounded-pill alert-success">
-                        Success
-                      </span>
-                    </td>
-
-                    <td>2011/07/25</td>
-                    <td>$170,750</td>
-                  </tr>
+                      <td>2011/04/25</td>
+                      <td>$320,800</td>
+                    </tr>
+                  ))}
                 </tbody>
               </table>
             </div>

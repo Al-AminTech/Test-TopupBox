@@ -92,6 +92,11 @@ class SideBar extends React.Component {
                 </a>
               </li>
               <li>
+                <a href="/fund-wallet-req">
+                  <i className="bi bi-circle"></i>Fund Wallet Requests
+                </a>
+              </li>
+              <li>
                 <a href="/transfer-fund">
                   <i className="bi bi-circle"></i>Transfer Fund
                 </a>

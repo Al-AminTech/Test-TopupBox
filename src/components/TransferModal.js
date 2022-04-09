@@ -49,6 +49,14 @@ class TransferModal extends React.Component {
                     value={this.props.amount}
                   />
                 </div>
+                <div className="col-12">
+                  <label className="form-label">Narration</label>
+                  <input
+                    type="text"
+                    className="form-control"
+                    value={this.props.narration}
+                  />
+                </div>
               </form>
             </div>
             <div className="modal-footer">

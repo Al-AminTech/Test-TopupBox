@@ -189,7 +189,9 @@ class Fund extends React.Component {
                           }}
                         >
                           <div className="col-12">
-                            <label className="form-label">Account Name</label>
+                            <label className="form-label">
+                              Bank Account Name
+                            </label>
                             <input
                               onChange={(event) => {
                                 this.setState({

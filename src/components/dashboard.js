@@ -16,6 +16,7 @@ import GenerateVoucher from "./generateVoucher";
 import CreateUser from "./CreateUser";
 import cookie from "react-cookies";
 import InviteAgent from "./InviteAgent";
+import FundWalletReq from "./fundWalletReq";
 
 class Dashboard extends React.Component {
   constructor(props) {
@@ -94,7 +95,12 @@ class Dashboard extends React.Component {
             path="/transfer-fund"
             render={(routerProps) => <TransferFund></TransferFund>}
           />
-
+          <Route
+            exact
+            key={8}
+            path="/fund-wallet-req"
+            render={(routerProps) => <FundWalletReq></FundWalletReq>}
+          />
           <Route
             exact
             key={9}

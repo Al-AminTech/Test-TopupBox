@@ -59,27 +59,17 @@ class Transaction extends React.Component {
             <form className="row">
               <div className="row">
                 <div className="col-6">
-                  <label className="form-label">Time Frame (FROM):</label>
+                  <label className="form-label">Transaction Date:</label>
                   <DatePicker
                     selected={this.state.startDate}
                     onSelect={(date) => this.setStartDate(date)}
                     onChange={(date) => this.setStartDate(date)}
                   />
                 </div>
-                <div className="col-6">
-                  <label className="form-label">Time Frame (TO):</label>
-                  <DatePicker
-                    selected={this.state.endDate}
-                    onSelect={(date) => this.setEndDate(date)}
-                    onChange={(date) => this.setEndDate(date)}
-                  />
-                </div>
-              </div>
-              <div className="row my-3">
                 <div className="col-4">
-                  <label className="form-label">Transaction Status</label>
+                  <label className="form-label">Transaction Type</label>
                   <select
-                    className="form-select mb-3"
+                    className="form-select "
                     aria-label="Default select example"
                     value={this.props.formRole}
                     onChange={(event) => this.props.onChangeRole(event)}
@@ -90,6 +80,8 @@ class Transaction extends React.Component {
                     <option value="3">Unused</option>
                   </select>
                 </div>
+              </div>
+              <div className="row">
                 <div className="col-4">
                   <button
                     style={{ marginTop: 29 }}
@@ -180,6 +172,35 @@ class Transaction extends React.Component {
                 </tfoot>
               </table>
             </div>
+            <nav class="float-end mt-3">
+              <ul class="pagination">
+                <li class="page-item disabled">
+                  <a class="page-link" href="#">
+                    Previous
+                  </a>
+                </li>
+                <li class="page-item active">
+                  <a class="page-link" href="#">
+                    1
+                  </a>
+                </li>
+                <li class="page-item">
+                  <a class="page-link" href="#">
+                    2
+                  </a>
+                </li>
+                <li class="page-item">
+                  <a class="page-link" href="#">
+                    3
+                  </a>
+                </li>
+                <li class="page-item">
+                  <a class="page-link" href="#">
+                    Next
+                  </a>
+                </li>
+              </ul>
+            </nav>
           </div>
         </div>
       </main>

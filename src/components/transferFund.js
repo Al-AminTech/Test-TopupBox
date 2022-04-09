@@ -1,13 +1,18 @@
+import axios from "axios";
 import React from "react";
+import cookie from "react-cookies";
 import { ToastContainer, toast } from "react-toastify";
 import TransferModal from "./TransferModal";
+import { WEB_BASE_URL } from "./webbase";
 
 class TransferFund extends React.Component {
   constructor() {
     super();
     this.state = {
-      someKey: "someValue",
+      token: cookie.load("token"),
+      users: [],
     };
+    this.getUsers = this.getUsers.bind(this);
   }
 
   onSubmit(event) {
@@ -17,6 +22,28 @@ class TransferFund extends React.Component {
       toast.dismiss();
       toast.success("Funds Transferred");
     }, 2000);
+  }
+  //get all users
+  getUsers() {
+    axios
+      .get(WEB_BASE_URL + "/api/v2/u1/allUsers", {
+        headers: {
+          authorization: this.state.token,
+        },
+      })
+      .then((res) => {
+        console.log(res.data);
+        this.setState({
+          users: res.data.data,
+        });
+      })
+      .catch((err) => {
+        console.log(err);
+      });
+  }
+
+  componentDidMount() {
+    this.getUsers();
   }
 
   render() {
@@ -88,100 +115,42 @@ class TransferFund extends React.Component {
                   </tr>
                 </thead>
                 <tbody>
-                  <tr>
-                    <td>1</td>
-                    <td>
-                      <div className="d-flex align-items-center gap-3 cursor-pointer">
-                        <img
-                          src="assets/images/avatars/avatar-1.png"
-                          className="rounded-circle"
-                          width="44"
-                          height="44"
-                          alt=""
-                        />
-                        <div className="">
-                          <p className="mb-0">Thomas Hardy</p>
+                  {this.state.users.map((user, index) => (
+                    <tr key={index}>
+                      <td>{index + 1}</td>
+                      <td>
+                        <div className="d-flex align-items-center gap-3 cursor-pointer">
+                          <img
+                            src="assets/images/avatars/avatar-1.png"
+                            className="rounded-circle"
+                            width="44"
+                            height="44"
+                            alt=""
+                          />
+                          <div className="">
+                            <p className="mb-0">
+                              {" "}
+                              {user.firstName} {user.lastName}
+                            </p>
+                          </div>
                         </div>
-                      </div>
-                    </td>
-                    <td>Thomas@gmail.com</td>
-                    <td>Admin</td>
-                    <td>
-                      <div className="table-actions d-flex align-items-center gap-3 fs-6">
-                        <button
-                          type="button"
-                          className="btn btn-primary"
-                          data-bs-toggle="modal"
-                          data-bs-target="#TransferModal"
-                        >
-                          Transfer
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>2</td>
-                    <td>
-                      <div className="d-flex align-items-center gap-3 cursor-pointer">
-                        <img
-                          src="assets/images/avatars/avatar-2.png"
-                          className="rounded-circle"
-                          width="44"
-                          height="44"
-                          alt=""
-                        />
-                        <div className="">
-                          <p className="mb-0">Victoria Hardy</p>
+                      </td>
+                      <td>{user.bussinessEmail}</td>
+                      <td>Admin</td>
+                      <td>
+                        <div className="table-actions d-flex align-items-center gap-3 fs-6">
+                          <button
+                            type="button"
+                            className="btn btn-primary"
+                            data-bs-toggle="modal"
+                            data-bs-target="#TransferModal"
+                          >
+                            Transfer
+                          </button>
                         </div>
-                      </div>
-                    </td>
-                    <td>victoria12@gmail.com</td>
-                    <td>Operator</td>
-
-                    <td>
-                      <div className="table-actions d-flex align-items-center gap-3 fs-6">
-                        <button
-                          type="button"
-                          className="btn btn-primary"
-                          data-bs-toggle="modal"
-                          data-bs-target="#addModal"
-                        >
-                          Transfer
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>3</td>
-                    <td>
-                      <div className="d-flex align-items-center gap-3 cursor-pointer">
-                        <img
-                          src="assets/images/avatars/avatar-3.png"
-                          className="rounded-circle"
-                          width="44"
-                          height="44"
-                          alt=""
-                        />
-                        <div className="">
-                          <p className="mb-0">Maria Anders</p>
-                        </div>
-                      </div>
-                    </td>
-                    <td>Maria44@gmail.com</td>
-                    <td>Agent</td>
-                    <td>
-                      <div className="table-actions d-flex align-items-center gap-3 fs-6">
-                        <button
-                          type="button"
-                          className="btn btn-primary"
-                          data-bs-toggle="modal"
-                          data-bs-target="#addModal"
-                        >
-                          Transfer
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
+                      </td>
+                    </tr>
+                  ))}
                 </tbody>
               </table>
               <TransferModal
@@ -196,12 +165,6 @@ class TransferFund extends React.Component {
         </div>
       </main>
     );
-  }
-
-  componentDidMount() {
-    this.setState({
-      someKey: "otherValue",
-    });
   }
 }
 

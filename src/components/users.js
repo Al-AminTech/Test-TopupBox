@@ -38,9 +38,9 @@ class Users extends React.Component {
       })
       .then((res) => {
         console.log(res.data);
-        // this.setState({
-        //   users: res.data.data,
-        // });
+        this.setState({
+          users: res.data.data,
+        });
       })
       .catch((err) => {
         console.log(err);
@@ -143,23 +143,25 @@ class Users extends React.Component {
                 <tbody>
                   {this.state.users.map((user, index) => (
                     <tr key={index}>
-                      <td>1</td>
+                      <td>{index + 1}</td>
                       <td>
                         <div className="d-flex align-items-center gap-3 cursor-pointer">
                           <img
-                            src="assets/images/avatars/avatar-1.png"
+                            src="assets/images/dummy.png"
                             className="rounded-circle"
                             width="44"
                             height="44"
                             alt=""
                           />
                           <div className="">
-                            <p className="mb-0">Thomas Hardy</p>
+                            <p className="mb-0">
+                              {user.firstName} {user.lastName}
+                            </p>
                           </div>
                         </div>
                       </td>
-                      <td>Thomas@gmail.com</td>
-                      <td>Admin</td>
+                      <td>{user.bussinessEmail}</td>
+                      <td>Merchant</td>
                       <td>
                         <div className="table-actions d-flex align-items-center gap-3 fs-6">
                           <a

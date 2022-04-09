@@ -10,12 +10,11 @@ class VerifyEmail extends React.Component {
     this.state = {
       someKey: "someValue",
       otp: "",
-      transactionPin: "",
     };
 
     //bind functionsToOverrideByDerivedClasses
     this.onOtpChange = this.onOtpChange.bind(this);
-    this.onTransactionPinChange = this.onTransactionPinChange.bind(this);
+
     this.onSubmit = this.onSubmit.bind(this);
   }
 
@@ -117,22 +116,7 @@ class VerifyEmail extends React.Component {
                               />
                             </div>
                           </div>
-                          <div className="col-12 ">
-                            <div className="ms-auto position-relative">
-                              <div className="position-absolute top-50 translate-middle-y search-icon px-3">
-                                <i className="bi bi-lock-fill"></i>
-                              </div>
-                              <input
-                                type="text"
-                                className="form-control radius-30 ps-5"
-                                id="inputMerchantName"
-                                placeholder="Set New Transaction Pin"
-                                onChange={this.onTransactionPinChange}
-                                value={this.state.transactionPin}
-                                required
-                              />
-                            </div>
-                          </div>
+
                           <div className="col-12">
                             <div className="d-grid">
                               <button

@@ -14,7 +14,7 @@ class SignUp extends React.Component {
         { value: "merchant", label: "Merchant" },
         { value: "agent", label: "Agent" },
       ],
-      stateOptions: [{ value: "Abia", label: "Abia" }],
+      stateOptions: [],
       history: this.props.history,
       // input variables
       formEmail: "",
@@ -29,6 +29,7 @@ class SignUp extends React.Component {
       formLocation: "",
       formMerchantName: "",
       formDealerName: "",
+      transactionPin: "",
     };
 
     //bind all functions
@@ -43,7 +44,14 @@ class SignUp extends React.Component {
     this.onChangeDealerName = this.onChangeDealerName.bind(this);
     this.onSubmit = this.onSubmit.bind(this);
     this.getStateOptions = this.getStateOptions.bind(this);
+    this.onTransactionPinChange = this.onTransactionPinChange.bind(this);
   }
+
+  onTransactionPinChange = (e) => {
+    this.setState({
+      transactionPin: e.target.value,
+    });
+  };
 
   //Onsubmit
   onSubmit = (e) => {
@@ -63,7 +71,7 @@ class SignUp extends React.Component {
         phoneNumber: this.state.formPhone,
         userEmailAddress: this.state.formEmail,
         userRole: this.state.formRole,
-        transactionPin: "1111",
+        transactionPin: this.state.transactionPin,
       })
       .then((res) => {
         console.log(res.data);
@@ -345,6 +353,22 @@ class SignUp extends React.Component {
                                 width="100%"
                                 placeholder="Register As..."
                                 borderRadius="17px"
+                              />
+                            </div>
+                          </div>
+                          <div className="col-12 ">
+                            <div className="ms-auto position-relative">
+                              <div className="position-absolute top-50 translate-middle-y search-icon px-3">
+                                <i className="bi bi-lock-fill"></i>
+                              </div>
+                              <input
+                                type="text"
+                                className="form-control radius-30 ps-5"
+                                id="inputMerchantName"
+                                placeholder="Set New Transaction Pin"
+                                onChange={this.onTransactionPinChange}
+                                value={this.state.transactionPin}
+                                required
                               />
                             </div>
                           </div>
