@@ -44,7 +44,7 @@ class SignIn extends React.Component {
         userEmailAddress: this.state.formEmail,
       })
       .then((res) => {
-        let iflog = res.data.status == 2000 ? true : false;
+        let iflog = res.data.status === 2000 ? true : false;
 
         if (iflog) {
           toast.update(id, {

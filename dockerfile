@@ -10,9 +10,12 @@ COPY package-lock.json ./
 RUN npm ci --silent
 RUN npm install react-scripts@3.4.1 -g --silent
 COPY . ./
+## Build Command
 RUN npm run build
 
-FROM nginx:stable-alpine
+FROM nginx:1.14.2
+WORKDIR /usr/share/nginx/html
+RUN rm -rf ./*
 COPY --from=builder /Unicard/build /usr/share/nginx/html
 COPY ./nginx.conf /etc/nginx/nginx.conf
-CMD ["nginx", "-g", "daemon off;"]
+ENTRYPOINT ["nginx", "-g", "daemon off;"]
