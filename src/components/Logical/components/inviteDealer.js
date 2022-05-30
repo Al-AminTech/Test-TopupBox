@@ -1,0 +1,110 @@
+import React from "react";
+import { ToastContainer } from "react-toastify";
+
+class InviteDealer extends React.Component {
+  constructor() {
+    super();
+    this.state = {
+      businessEmail: "",
+      dealerId: "",
+    };
+  }
+
+  render() {
+    return (
+      <main className="page-content">
+        <ToastContainer
+          position="top-center"
+          autoClose={3000}
+          hideProgressBar={false}
+          newestOnTop={false}
+          closeOnClick
+          rtl={false}
+          pauseOnFocusLoss
+          draggable
+          pauseOnHover
+        />
+        <div className="page-breadcrumb d-none d-sm-flex align-items-center mb-3">
+          <div className="ps-3">
+            <nav aria-label="breadcrumb">
+              <ol className="breadcrumb mb-0 p-0">
+                <li className="breadcrumb-item">
+                  <a href="javascript:;">
+                    <i className="bx bx-home-alt"></i>
+                  </a>
+                </li>
+                <li className="breadcrumb-item active" aria-current="page">
+                  Invite Dealer to Logical
+                </li>
+              </ol>
+            </nav>
+          </div>
+        </div>
+        <div className="card">
+          <div className="card-body">
+            <form
+              autocomplete="off"
+              class="row g-3"
+              onSubmit={(event) => {
+                this.onSave(event);
+              }}
+            >
+              <div class="col-6">
+                <label class="form-label">Dealer Id</label>
+                <input
+                  type="text"
+                  name="dealerId"
+                  class="form-control"
+                  style={{ borderRadius: "17px" }}
+                  value={this.state.dealerId}
+                  onChange={(event) => {
+                    this.setState({ dealerId: event.target.value });
+                  }}
+                  required
+                />
+              </div>
+
+              <div class="col-6">
+                <label class="form-label">Business Email</label>
+                <input
+                  type="number"
+                  name="businessEmail"
+                  class="form-control"
+                  style={{ borderRadius: "17px" }}
+                  value={this.state.businessEmail}
+                  onChange={(event) => {
+                    this.setState({
+                      businessEmail: event.target.value,
+                    });
+                  }}
+                  required
+                />
+              </div>
+
+              <div class="text-start">
+                <input
+                  type="button"
+                  class="btn btn-primary px-4"
+                  value="Invite Dealer"
+                  data-bs-toggle="modal"
+                  data-bs-target="#AuthModal"
+                />
+              </div>
+              {/* <AuthModal
+                title="Enter Authenticator Code"
+                id="AuthModal"
+                formPin={this.state.Pin}
+                setPin={this.setPin}
+                onSubmit={this.onSubmit}
+              ></AuthModal> */}
+            </form>
+          </div>
+        </div>
+      </main>
+    );
+  }
+
+  componentDidMount() {}
+}
+
+export default InviteDealer;

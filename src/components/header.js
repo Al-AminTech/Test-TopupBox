@@ -10,7 +10,7 @@ class Header extends React.Component {
 
   render() {
     return (
-      <header className="top-header bg-white">
+      <header className="top-header bg-white" style={{ width: "100%" }}>
         <nav className="navbar navbar-expand gap-3 bg-white">
           <div className="mobile-toggle-icon fs-3">
             <i className="bi bi-list"></i>

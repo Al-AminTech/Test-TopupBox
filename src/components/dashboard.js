@@ -2,7 +2,7 @@ import React from "react";
 import Header from "./header";
 import Main from "./main";
 import { BrowserRouter as Router, Switch, Route } from "react-router-dom";
-import SideBar from "./SideBar";
+import SideBar from "./Sidebar";
 import Transaction from "./transaction";
 import Profile from "./profile";
 import Users from "./users";
@@ -17,6 +17,7 @@ import CreateUser from "./CreateUser";
 import cookie from "react-cookies";
 import InviteAgent from "./InviteAgent";
 import FundWalletReq from "./fundWalletReq";
+import Logical from "./Logical/logical";
 
 class Dashboard extends React.Component {
   constructor(props) {
@@ -29,17 +30,13 @@ class Dashboard extends React.Component {
   componentDidMount() {
     const user = cookie.load("user");
     const token = cookie.load("token");
-
-    if (!user || !token) {
-      this.props.history.push("/signIn");
-    }
   }
 
   render() {
     return (
       <div>
         <Header></Header>
-        <SideBar {...this.props}></SideBar>
+        <SideBar></SideBar>
         <Switch>
           <Route
             exact
@@ -48,82 +45,9 @@ class Dashboard extends React.Component {
             render={(routerProps) => <Main></Main>}
           />
           <Route
-            exact
+            path="/logical"
             key={2}
-            path="/transactions"
-            render={(routerProps) => <Transaction></Transaction>}
-          />
-          <Route
-            exact
-            key={3}
-            path="/profile"
-            render={(routerProps) => <Profile></Profile>}
-          />
-          <Route
-            exact
-            key={4}
-            path="/users"
-            render={(routerProps) => <Users></Users>}
-          />
-          <Route
-            exact
-            key={9}
-            path="/invite-agents"
-            render={(routerProps) => <InviteAgent></InviteAgent>}
-          />
-          <Route
-            exact
-            key={5}
-            path="/fund"
-            render={(routerProps) => <Fund></Fund>}
-          />
-          <Route
-            exact
-            key={6}
-            path="/support"
-            render={(routerProps) => <Support></Support>}
-          />
-          <Route
-            exact
-            key={7}
-            path="/wallet-history"
-            render={(routerProps) => <WalletHistory></WalletHistory>}
-          />
-          <Route
-            exact
-            key={8}
-            path="/transfer-fund"
-            render={(routerProps) => <TransferFund></TransferFund>}
-          />
-          <Route
-            exact
-            key={8}
-            path="/fund-wallet-req"
-            render={(routerProps) => <FundWalletReq></FundWalletReq>}
-          />
-          <Route
-            exact
-            key={9}
-            path="/edit-transaction-pin"
-            render={(routerProps) => <EditTransactionPin></EditTransactionPin>}
-          />
-          <Route
-            exact
-            key={10}
-            path="/vouchers"
-            render={(routerProps) => <Vouchers {...this.props}></Vouchers>}
-          />
-          <Route
-            exact
-            key={11}
-            path="/generate-voucher"
-            render={(routerProps) => <GenerateVoucher></GenerateVoucher>}
-          />
-          <Route
-            exact
-            key={12}
-            path="/create-users"
-            render={(routerProps) => <CreateUser></CreateUser>}
+            render={(routerProps) => <Logical></Logical>}
           />
         </Switch>
       </div>

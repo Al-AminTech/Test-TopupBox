@@ -49,134 +49,32 @@ class SideBar extends React.Component {
             </a>
           </li>
           <li>
-            <a href="/transactions">
+            <a
+              href="void(0)"
+              onClick={(e) => {
+                e.preventDefault();
+              }}
+              className="has-arrow"
+            >
               <div className="parent-icon">
                 <i className="bi bi-credit-card-fill"></i>
               </div>
-              <div className="menu-title">Transactions</div>
+              <div className="menu-title">Logical</div>
             </a>
-          </li>
-
-          <li>
-            <a className="has-arrow" href="javascript:;">
-              <div className="parent-icon">
-                <i className="bi bi-receipt"></i>
-              </div>
-              <div className="menu-title">Manage Voucher</div>
-            </a>
-            <ul>
+            <ul className="submenu">
               <li>
-                <a href="/generate-voucher">
-                  <i className="bi bi-circle"></i>Generate Voucher
+                <a href="/logical/invite-dealer">
+                  <i className="bi bi-circle"></i>
+                  Invite Dealer
                 </a>
               </li>
               <li>
-                <a href="/vouchers">
-                  <i className="bi bi-circle"></i> View Vouchers
+                <a href="/logical/view-dealers">
+                  <i className="bi bi-circle"></i>
+                  View Dealers
                 </a>
               </li>
             </ul>
-          </li>
-
-          <li>
-            <a className="has-arrow" href="javascript:;">
-              <div className="parent-icon">
-                <i className="bi bi-wallet-fill"></i>
-              </div>
-              <div className="menu-title">Manage Wallet</div>
-            </a>
-            <ul>
-              <li>
-                <a href="/fund">
-                  <i className="bi bi-circle"></i>Fund Wallet
-                </a>
-              </li>
-              <li>
-                <a href="/fund-wallet-req">
-                  <i className="bi bi-circle"></i>Fund Wallet Requests
-                </a>
-              </li>
-              <li>
-                <a href="/transfer-fund">
-                  <i className="bi bi-circle"></i>Transfer Fund
-                </a>
-              </li>
-              <li>
-                <a href="/wallet-history">
-                  <i className="bi bi-circle"></i>Wallet History
-                </a>
-              </li>
-            </ul>
-          </li>
-          <li>
-            <a className="has-arrow" href="javascript:;">
-              <div className="parent-icon">
-                <i className="bi bi-person-lines-fill"></i>
-              </div>
-              <div className="menu-title">Manage Users</div>
-            </a>
-            <ul>
-              <li>
-                <a href="/create-users">
-                  <i className="bi bi-circle"></i>Invite User
-                </a>
-              </li>
-              <li>
-                <a href="/invite-agents">
-                  <i className="bi bi-circle"></i>Invite Agents
-                </a>
-              </li>
-              <li>
-                <a href="/users">
-                  <i className="bi bi-circle"></i>Manage Users
-                </a>
-              </li>
-            </ul>
-          </li>
-
-          <li>
-            <a className="has-arrow" href="javascript:;">
-              <div className="parent-icon">
-                <i className="bi bi-gear-fill"></i>
-              </div>
-              <div className="menu-title">Settings</div>
-            </a>
-            <ul>
-              <li>
-                <a href="/profile">
-                  <i className="bi bi-circle"></i>View Profile
-                </a>
-              </li>
-
-              <li>
-                <a href="/edit-transaction-pin">
-                  <i className="bi bi-circle"></i>Reset Transaction Pin
-                </a>
-              </li>
-            </ul>
-          </li>
-
-          <li>
-            <a href="/support">
-              <div className="parent-icon">
-                <i className="bi bi-telephone-fill"></i>
-              </div>
-              <div className="menu-title">Support</div>
-            </a>
-          </li>
-          <li>
-            <a
-              href="/logout"
-              onClick={(e) => {
-                e.preventDefault();
-                this.handleSignOut();
-              }}
-            >
-              <div className="parent-icon">
-                <i className="bi bi-lock-fill"></i>
-              </div>
-              <div className="menu-title">Logout</div>
-            </a>
           </li>
         </ul>
 
