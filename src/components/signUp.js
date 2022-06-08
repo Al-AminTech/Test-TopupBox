@@ -10,7 +10,7 @@ class SignUp extends React.Component {
     super(props);
 
     this.state = {
-      locationOptions: [
+      roleOptions: [
         { value: "merchant", label: "Merchant" },
         { value: "agent", label: "Agent" },
       ],
@@ -43,7 +43,6 @@ class SignUp extends React.Component {
     this.onChangeMerchantName = this.onChangeMerchantName.bind(this);
     this.onChangeDealerName = this.onChangeDealerName.bind(this);
     this.onSubmit = this.onSubmit.bind(this);
-    this.getStateOptions = this.getStateOptions.bind(this);
     this.onTransactionPinChange = this.onTransactionPinChange.bind(this);
   }
 
@@ -60,18 +59,13 @@ class SignUp extends React.Component {
     const user = this.state.formFirstName.split(" ");
     const id = toast.loading("Please wait...");
     axios
-      .post(WEB_BASE_URL + "/api/v2/u1/unicard-users-signup", {
-        bussinessEmail: this.state.formEmail,
-        bussinessName: this.state.formMerchantName,
-        contactAddress: this.state.formLocation,
-        dealerId: "demmyglobal",
+      .post(WEB_BASE_URL + "/api/v2/w3/users-signup", {
         firstName: user[0],
         lastName: user[1],
         password: this.state.formPassword,
         phoneNumber: this.state.formPhone,
-        userEmailAddress: this.state.formEmail,
+        emailAddress: this.state.formEmail,
         userRole: this.state.formRole,
-        transactionPin: this.state.transactionPin,
       })
       .then((res) => {
         console.log(res.data);
@@ -97,20 +91,6 @@ class SignUp extends React.Component {
       });
   };
 
-  getStateOptions = () => {
-    axios
-      .get(WEB_BASE_URL + "/api/v2/u1/unicard-user-get-states")
-      .then((res) => {
-        console.log(res.data.data);
-        let stateOptions = res.data.data.map((state) => {
-          return { value: state.area, label: state.area, dealer: state.dealer };
-        });
-        this.setState({ stateOptions: stateOptions });
-      })
-      .catch((err) => {
-        console.log(WEB_BASE_URL + " " + err);
-      });
-  };
   //set state for formEmail
   onChangeEmail = (e) => {
     this.setState({
@@ -181,9 +161,7 @@ class SignUp extends React.Component {
     });
   };
 
-  componentDidMount() {
-    this.getStateOptions();
-  }
+  componentDidMount() {}
 
   render() {
     const customStyles = {
@@ -247,22 +225,6 @@ class SignUp extends React.Component {
                               <input
                                 type="text"
                                 className="form-control radius-30 ps-5"
-                                id="inputMerchantName"
-                                placeholder="Merchant Name"
-                                onChange={this.onChangeMerchantName}
-                                value={this.state.formMerchantName}
-                                required
-                              />
-                            </div>
-                          </div>
-                          <div className="col-12 ">
-                            <div className="ms-auto position-relative">
-                              <div className="position-absolute top-50 translate-middle-y search-icon px-3">
-                                <i className="bi bi-person-circle"></i>
-                              </div>
-                              <input
-                                type="text"
-                                className="form-control radius-30 ps-5"
                                 id="inputName"
                                 placeholder="Enter First Name and Last Name"
                                 onChange={this.onChangeFirst}
@@ -271,23 +233,6 @@ class SignUp extends React.Component {
                               />
                             </div>
                           </div>
-
-                          <div className="col-12">
-                            <div className="ms-auto position-relative">
-                              <div className="position-absolute top-50 translate-middle-y search-icon px-3">
-                                <i className="bi bi-person-circle"></i>
-                              </div>
-                              <Select
-                                onChange={this.onChangeState}
-                                options={this.state.stateOptions}
-                                styles={customStyles}
-                                width="100%"
-                                placeholder="State..."
-                                borderRadius="17px"
-                              />
-                            </div>
-                          </div>
-
                           <div
                             className="col-12"
                             styles={{ marginTop: 10 + "px" }}
@@ -307,7 +252,6 @@ class SignUp extends React.Component {
                               />
                             </div>
                           </div>
-
                           <div className="col-12">
                             <div className="ms-auto position-relative">
                               <div className="position-absolute top-50 translate-middle-y search-icon px-3">
@@ -324,22 +268,6 @@ class SignUp extends React.Component {
                               />
                             </div>
                           </div>
-                          <div className="col-12">
-                            <div className="ms-auto position-relative">
-                              <div className="position-absolute top-50 translate-middle-y search-icon px-3">
-                                <i className="bi bi-geo-alt-fill"></i>
-                              </div>
-                              <input
-                                type="text"
-                                className="form-control radius-30 ps-5"
-                                id="inputEmailAddress"
-                                placeholder="Contact Address"
-                                onChange={this.onChangeLocation}
-                                value={this.state.formLocation}
-                                required
-                              />
-                            </div>
-                          </div>
 
                           <div className="col-12">
                             <div className="ms-auto position-relative">
@@ -348,7 +276,7 @@ class SignUp extends React.Component {
                               </div>
                               <Select
                                 onChange={this.myRoleHandler}
-                                options={this.state.locationOptions}
+                                options={this.state.roleOptions}
                                 styles={customStyles}
                                 width="100%"
                                 placeholder="Register As..."
@@ -388,7 +316,6 @@ class SignUp extends React.Component {
                               />
                             </div>
                           </div>
-
                           <div className="col-12">
                             <div className="form-check form-switch">
                               <input
