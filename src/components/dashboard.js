@@ -18,6 +18,7 @@ import cookie from "react-cookies";
 import InviteAgent from "./InviteAgent";
 import FundWalletReq from "./fundWalletReq";
 import Logical from "./Logical/logical";
+import SignIn from "./signIn";
 
 class Dashboard extends React.Component {
   constructor(props) {
@@ -33,7 +34,9 @@ class Dashboard extends React.Component {
   }
 
   render() {
-    return (
+    return this.state.user === undefined ? (
+      <SignIn {...this.props} />
+    ) : (
       <div>
         <Header></Header>
         <SideBar></SideBar>
