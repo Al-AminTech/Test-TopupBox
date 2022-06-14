@@ -8,7 +8,7 @@ ENV PATH  /TOPUPBOX%20ADMIN/node_modules/.bin:$PATH
 COPY package.json ./
 COPY package-lock.json ./
 RUN npm ci --silent
-RUN npm install react-scripts@3.4.1 -g --silent
+RUN npm install react-scripts@5.0.0 -g --silent
 COPY . ./
 ## Build Command
 RUN npm run build
