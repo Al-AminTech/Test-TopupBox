@@ -65,7 +65,6 @@ class SignUp extends React.Component {
         password: this.state.formPassword,
         phoneNumber: this.state.formPhone,
         emailAddress: this.state.formEmail,
-        userRole: this.state.formRole,
       })
       .then((res) => {
         console.log(res.data);
@@ -80,8 +79,9 @@ class SignUp extends React.Component {
         });
       })
       .catch((err) => {
+        console.log(WEB_BASE_URL + "/api/v2/w3/users-signup");
         toast.update(id, {
-          render: "Invalid Credentials",
+          render: "" + err,
           type: "error",
           isLoading: false,
         });
@@ -269,37 +269,6 @@ class SignUp extends React.Component {
                             </div>
                           </div>
 
-                          <div className="col-12">
-                            <div className="ms-auto position-relative">
-                              <div className="position-absolute top-50 translate-middle-y search-icon px-3">
-                                <i className="bi bi-envelope-fill"></i>
-                              </div>
-                              <Select
-                                onChange={this.myRoleHandler}
-                                options={this.state.roleOptions}
-                                styles={customStyles}
-                                width="100%"
-                                placeholder="Register As..."
-                                borderRadius="17px"
-                              />
-                            </div>
-                          </div>
-                          <div className="col-12 ">
-                            <div className="ms-auto position-relative">
-                              <div className="position-absolute top-50 translate-middle-y search-icon px-3">
-                                <i className="bi bi-lock-fill"></i>
-                              </div>
-                              <input
-                                type="text"
-                                className="form-control radius-30 ps-5"
-                                id="inputMerchantName"
-                                placeholder="Set New Transaction Pin"
-                                onChange={this.onTransactionPinChange}
-                                value={this.state.transactionPin}
-                                required
-                              />
-                            </div>
-                          </div>
                           <div className="col-12">
                             <div className="ms-auto position-relative">
                               <div className="position-absolute top-50 translate-middle-y search-icon px-3">
