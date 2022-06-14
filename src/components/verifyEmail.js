@@ -39,7 +39,7 @@ class VerifyEmail extends React.Component {
     const id = toast.loading("Please wait...");
     //axios post to sign in
     axios
-      .post(WEB_BASE_URL + "/api/v2/u1/unicardUsersVerify-email", {
+      .post(WEB_BASE_URL + "/api/v2/w3/verify-email-user", {
         otp: this.state.otp,
         requestId: this.props.requestId,
         userEmailAddress: this.props.userEmailAddress,

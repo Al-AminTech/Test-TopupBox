@@ -190,10 +190,6 @@ class SignIn extends React.Component {
                             </div>
                           </div>
                           <div class="col-12 text-center">
-                            <p class="mb-0">
-                              Don't have an account yet?{" "}
-                              <a href="/signUp">Sign up here</a>
-                            </p>
                             <div class="breadcrumb-item active mt-3">
                               Copyright © 2022 TopUpBox. All rights reserved.
                             </div>

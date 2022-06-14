@@ -76,6 +76,66 @@ class SideBar extends React.Component {
               </li>
             </ul>
           </li>
+          <li>
+            <a
+              href="void(0)"
+              onClick={(e) => {
+                e.preventDefault();
+              }}
+              className="has-arrow"
+            >
+              <div className="parent-icon">
+                <i className="bi bi-credit-card-fill"></i>
+              </div>
+              <div className="menu-title">Enterprise</div>
+            </a>
+            <ul className="submenu"></ul>
+          </li>
+          <li>
+            <a
+              href="void(0)"
+              onClick={(e) => {
+                e.preventDefault();
+              }}
+              className="has-arrow"
+            >
+              <div className="parent-icon">
+                <i className="bi bi-credit-card-fill"></i>
+              </div>
+              <div className="menu-title">Merchant</div>
+            </a>
+            <ul className="submenu"></ul>
+          </li>
+          <li>
+            <a
+              href="void(0)"
+              onClick={(e) => {
+                e.preventDefault();
+              }}
+              className="has-arrow"
+            >
+              <div className="parent-icon">
+                <i className="bi bi-credit-card-fill"></i>
+              </div>
+              <div className="menu-title">Connect</div>
+            </a>
+            <ul className="submenu"></ul>
+          </li>
+          <li>
+            <a
+              href="void(0)"
+              onClick={(e) => {
+                e.preventDefault();
+              }}
+              className="has-arrow"
+            >
+              <div className="parent-icon">
+                <i className="bi bi-credit-card-fill"></i>
+              </div>
+              <div className="menu-title">Logical</div>
+            </a>
+            <ul className="submenu"></ul>
+          </li>
         </ul>
 
         <div class="breadcrumb-item active px-4 mt-4 pt-4 mb-4">

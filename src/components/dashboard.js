@@ -34,7 +34,7 @@ class Dashboard extends React.Component {
   }
 
   render() {
-    return this.state.user === undefined ? (
+    return this.state.user !== undefined ? (
       <SignIn {...this.props} />
     ) : (
       <div>

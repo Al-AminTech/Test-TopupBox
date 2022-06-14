@@ -4,7 +4,7 @@ module.exports = function (app) {
   app.use(
     "/api",
     createProxyMiddleware({
-      target: "https://sandbox-api.topupbox.com/services",
+      target: "https://api.logical.topupbox.com/services",
       changeOrigin: true,
     })
   );
