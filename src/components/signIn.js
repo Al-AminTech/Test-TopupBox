@@ -64,7 +64,7 @@ class SignIn extends React.Component {
             type: "success",
             isLoading: false,
           });
-          this.saveCookies(res.data.data.token, res.data.data.user);
+          this.saveCookies(res.data.data.token, this.state.formEmail);
           window.location.reload(true);
         } else {
           console.log({
