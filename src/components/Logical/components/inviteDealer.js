@@ -4,8 +4,8 @@ import { WEB_BASE_URL } from "../../webbase";
 import cookie from "react-cookies";
 
 class InviteDealer extends React.Component {
-  constructor() {
-    super();
+  constructor(props) {
+    super(props);
     this.state = {
       businessEmail: "",
       dealerId: "",
@@ -34,14 +34,20 @@ class InviteDealer extends React.Component {
       .then((res) => res.json())
       .then((res) => {
         console.log(res);
-        if (res.data.status == 2000) {
+        if (res.status == 2000) {
           toast.update(id, {
-            render: "Successfully Signed In",
+            render: "Successfully Invited Dealer",
             type: "success",
             isLoading: false,
           });
+          this.props.navigate("/logical/view-dealers");
         } else {
-          alert(res.message);
+          toast.update(id, {
+            render: res.data.message,
+            type: "error",
+            isLoading: false,
+          });
+          this.props.navigate("/logical/view-dealers");
         }
       })
       .catch((err) => {
@@ -85,7 +91,7 @@ class InviteDealer extends React.Component {
               autocomplete="off"
               class="row g-3"
               onSubmit={(event) => {
-                this.onSave(event);
+                this.onSubmit(event);
               }}
             >
               <div class="col-6">
@@ -106,7 +112,7 @@ class InviteDealer extends React.Component {
               <div class="col-6">
                 <label class="form-label">Business Email</label>
                 <input
-                  type="number"
+                  type="email"
                   name="businessEmail"
                   class="form-control"
                   style={{ borderRadius: "17px" }}
@@ -122,11 +128,9 @@ class InviteDealer extends React.Component {
 
               <div class="text-start">
                 <input
-                  type="button"
+                  type="submit"
                   class="btn btn-primary px-4"
                   value="Invite Dealer"
-                  data-bs-toggle="modal"
-                  data-bs-target="#AuthModal"
                 />
               </div>
               {/* <AuthModal
