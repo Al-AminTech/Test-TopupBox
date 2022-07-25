@@ -3,7 +3,6 @@ import React from "react";
 import { Route, Switch } from "react-router-dom";
 import InviteDealer from "./components/inviteDealer";
 import Main from "./components/main";
-import SideBar from "../Sidebar";
 import ViewDealer from "./components/viewDealer";
 
 class Logical extends React.Component {
@@ -17,7 +16,6 @@ class Logical extends React.Component {
   render() {
     return (
       <div>
-        <SideBar></SideBar>
         <Switch>
           <Route
             exact
