@@ -125,14 +125,13 @@ class ViewDealer extends React.Component {
                             alt=""
                           />
                           <div className="">
-                            <p className="mb-0">
-                              {user.firstName} {user.lastName}
-                            </p>
+                            <p className="mb-0"></p>
+                            {user.dealerName}
                           </div>
                         </div>
                       </td>
-                      <td>{user.bussinessEmail}</td>
-                      <td>Merchant</td>
+                      <td>{user.dealerName}</td>
+                      <td>Dealer</td>
                       <td>
                         <div className="table-actions d-flex align-items-center gap-3 fs-6">
                           <a
