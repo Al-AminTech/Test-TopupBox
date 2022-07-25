@@ -19,11 +19,23 @@ class SignIn extends React.Component {
     this.onSubmit = this.onSubmit.bind(this);
     this.onChangeEmail = this.onChangeEmail.bind(this);
     this.onChangePassword = this.onChangePassword.bind(this);
+    this.saveCookies = this.saveCookies.bind(this);
   }
 
   onChangeEmail = (event) => {
     this.setState({
       formEmail: event.target.value,
+    });
+  };
+
+  saveCookies = (token, user) => {
+    cookie.save("tokenAdmin", token, {
+      path: "/",
+      expires: new Date(Date.now() + 60 * 27 * 1000),
+    });
+    cookie.save("userAdmin", user, {
+      path: "/",
+      expires: new Date(Date.now() + 60 * 27 * 1000),
     });
   };
 
@@ -41,7 +53,7 @@ class SignIn extends React.Component {
     axios
       .post(WEB_BASE_URL + "/api/v2/w3/user-login", {
         password: this.state.formPassword,
-        userEmailAddress: this.state.formEmail,
+        emailAddress: this.state.formEmail,
       })
       .then((res) => {
         let iflog = res.data.status == 2000 ? true : false;
@@ -52,22 +64,13 @@ class SignIn extends React.Component {
             type: "success",
             isLoading: false,
           });
-
-          cookie.save("token", res.data.data.token, {
-            path: "/",
-            expires: new Date(Date.now() + 60 * 30 * 1000),
-          });
-          cookie.save("user", res.data.data.username, {
-            path: "/",
-            expires: new Date(Date.now() + 60 * 30 * 1000),
-          });
-          cookie.save("businessName", res.data.data.businessName, {
-            path: "/",
-            expires: new Date(Date.now() + 60 * 30 * 1000),
-          });
-
-          this.props.history.push("/");
+          this.saveCookies(res.data.data.token, res.data.data.user);
+          window.location.reload(true);
         } else {
+          console.log({
+            password: this.state.formPassword,
+            userEmailAddress: this.state.formEmail,
+          });
           console.log(res);
           toast.update(id, {
             render: "Invalid Credentials",

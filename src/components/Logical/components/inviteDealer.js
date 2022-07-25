@@ -1,5 +1,7 @@
 import React from "react";
-import { ToastContainer } from "react-toastify";
+import { toast, ToastContainer } from "react-toastify";
+import { WEB_BASE_URL } from "../../webbase";
+import cookie from "react-cookies";
 
 class InviteDealer extends React.Component {
   constructor() {
@@ -7,8 +9,45 @@ class InviteDealer extends React.Component {
     this.state = {
       businessEmail: "",
       dealerId: "",
+      token: cookie.load("tokenAdmin"),
     };
   }
+
+  onSubmit = (event) => {
+    event.preventDefault();
+    const id = toast.loading("Please wait...");
+    const { businessEmail, dealerId } = this.state;
+    const { history } = this.props;
+    const data = {
+      businessEmail,
+      dealerId,
+    };
+    console.log(data);
+    fetch(WEB_BASE_URL + "/api/v2/w3/invite-dealer", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: this.state.token,
+      },
+      body: JSON.stringify(data),
+    })
+      .then((res) => res.json())
+      .then((res) => {
+        console.log(res);
+        if (res.data.status == 2000) {
+          toast.update(id, {
+            render: "Successfully Signed In",
+            type: "success",
+            isLoading: false,
+          });
+        } else {
+          alert(res.message);
+        }
+      })
+      .catch((err) => {
+        console.log(err);
+      });
+  };
 
   render() {
     return (
