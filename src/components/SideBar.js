@@ -132,9 +132,23 @@ class SideBar extends React.Component {
               <div className="parent-icon">
                 <i className="bi bi-credit-card-fill"></i>
               </div>
-              <div className="menu-title">Logical</div>
+              <div className="menu-title">Manage Users</div>
             </a>
             <ul className="submenu"></ul>
+          </li>
+          <li>
+            <a
+              href="/logout"
+              onClick={(e) => {
+                e.preventDefault();
+                this.handleSignOut();
+              }}
+            >
+              <div className="parent-icon">
+                <i className="bi bi-lock-fill"></i>
+              </div>
+              <div className="menu-title">Logout</div>
+            </a>
           </li>
         </ul>
 

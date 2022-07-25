@@ -4,6 +4,7 @@ import { Route, Switch } from "react-router-dom";
 import InviteDealer from "./components/inviteDealer";
 import Main from "./components/main";
 import SideBar from "../Sidebar";
+import ViewDealer from "./components/viewDealer";
 
 class Logical extends React.Component {
   constructor() {
@@ -29,6 +30,12 @@ class Logical extends React.Component {
             path="/logical/invite-dealer"
             key={11}
             render={(routerProps) => <InviteDealer></InviteDealer>}
+          />
+          <Route
+            exact
+            path="/logical/view-dealers"
+            key={12}
+            render={(routerProps) => <ViewDealer></ViewDealer>}
           />
         </Switch>
       </div>

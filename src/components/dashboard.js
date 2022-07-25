@@ -24,17 +24,28 @@ class Dashboard extends React.Component {
   constructor(props) {
     super(props);
     this.state = {
-      someKey: "someValue",
+      user: "",
+      token: "",
     };
   }
 
   componentDidMount() {
-    const user = cookie.load("user");
-    const token = cookie.load("token");
+    const user = cookie.load("userAdmin");
+    const token = cookie.load("tokenAdmin");
+
+    if (!user || !token) {
+      console.log(user);
+      this.setState({
+        user: undefined,
+      });
+      return;
+    } else {
+      console.log(user);
+    }
   }
 
   render() {
-    return this.state.user !== undefined ? (
+    return this.state.user === undefined ? (
       <SignIn {...this.props} />
     ) : (
       <div>
