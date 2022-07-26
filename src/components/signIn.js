@@ -37,6 +37,7 @@ class SignIn extends React.Component {
       path: "/",
       expires: new Date(Date.now() + 60 * 27 * 1000),
     });
+    this.state.history.push("/");
   };
 
   onChangePassword = (event) => {
@@ -58,6 +59,7 @@ class SignIn extends React.Component {
       .then((res) => {
         let iflog = res.data.status == 2000 ? true : false;
 
+        console.log(res);
         if (iflog) {
           toast.update(id, {
             render: "Successfully Signed In",
@@ -65,7 +67,6 @@ class SignIn extends React.Component {
             isLoading: false,
           });
           this.saveCookies(res.data.data.token, this.state.formEmail);
-          window.location.reload(true);
         } else {
           console.log({
             password: this.state.formPassword,

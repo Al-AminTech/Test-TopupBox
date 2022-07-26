@@ -11,7 +11,7 @@ class Dashboard extends React.Component {
   constructor(props) {
     super(props);
     this.state = {
-      user: undefined,
+      user: cookie.load("userAdmin"),
       token: "",
     };
   }
