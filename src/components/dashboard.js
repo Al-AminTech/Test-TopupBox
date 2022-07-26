@@ -37,7 +37,7 @@ class Dashboard extends React.Component {
     ) : (
       <div>
         <Header></Header>
-        <SideBar></SideBar>
+
         <Switch>
           <Route
             exact
