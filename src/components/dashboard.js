@@ -2,7 +2,7 @@ import React from "react";
 import Header from "./header";
 import Main from "./main";
 import { BrowserRouter as Router, Switch, Route } from "react-router-dom";
-import SideBar from "./Sidebar";
+
 import cookie from "react-cookies";
 import Logical from "./Logical/logical";
 import SignIn from "./signIn";
