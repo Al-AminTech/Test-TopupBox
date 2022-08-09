@@ -30,10 +30,19 @@ class ViewDealer extends React.Component {
   }
 
   reInvite(email) {
+    console.log(email);
     axios
-      .post(WEB_BASE_URL + "/api/v2/w3/re-inviteDealer", {
-        username: email,
-      })
+      .post(
+        WEB_BASE_URL + "/api/v2/w3/re-inviteDealer?emailAddress=" + email,
+        {
+          emailAddress: email,
+        },
+        {
+          headers: {
+            authorization: this.state.token,
+          },
+        }
+      )
       .then((res) => {
         console.log(res);
         if (res.data.status === "2000") {
@@ -161,7 +170,7 @@ class ViewDealer extends React.Component {
                             title="Make Reprint Request"
                             data-bs-original-title="Reprint"
                             aria-label="Reprint"
-                            onClick={this.reInvite(user?.businessEmail)}
+                            onClick={(e) => this.reInvite(user?.businessEmail)}
                           >
                             <i class="bi  bi-arrow-repeat"></i>
                           </a>
