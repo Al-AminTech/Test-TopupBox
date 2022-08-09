@@ -35,7 +35,7 @@ class InviteDealer extends React.Component {
       .then((res) => res.json())
       .then((res) => {
         console.log(res);
-        if (res.data.status === "2000") {
+        if (res.status === "2000") {
           toast.update(id, {
             render: "Successfully Invited Dealer",
             type: "success",
@@ -44,7 +44,7 @@ class InviteDealer extends React.Component {
           this.props.navigate("/logical/view-dealers");
         } else {
           toast.update(id, {
-            render: res.data.message,
+            render: res.description,
             type: "error",
             isLoading: false,
           });
