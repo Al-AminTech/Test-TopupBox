@@ -17,6 +17,7 @@ class ViewDealer extends React.Component {
     this.onInviteUser = this.onInviteUser.bind(this);
     this.getUsers = this.getUsers.bind(this);
     this.onChangeRole = this.onChangeRole.bind(this);
+    this.reInvite = this.reInvite.bind(this);
   }
 
   onInviteUser(event) {
@@ -26,6 +27,26 @@ class ViewDealer extends React.Component {
     } else {
       toast.error("User Role Edit failed!!!");
     }
+  }
+
+  reInvite(email) {
+    axios
+      .post(WEB_BASE_URL + "/api/v2/w3/re-inviteDealer", {
+        username: email,
+      })
+      .then((res) => {
+        console.log(res);
+        if (res.data.status === "2000") {
+          toast.success("Dealer Reinvited successfully");
+        } else {
+          toast.error(res.data.description);
+        }
+
+        this.getUsers();
+      })
+      .catch((err) => {
+        console.log(err);
+      });
   }
 
   //get all users
@@ -130,18 +151,19 @@ class ViewDealer extends React.Component {
                           </div>
                         </div>
                       </td>
-                      <td>{user.dealerName}</td>
+                      <td>{user?.businessEmail}</td>
                       <td>Dealer</td>
                       <td>
                         <div className="table-actions d-flex align-items-center gap-3 fs-6">
                           <a
-                            href="javascript:;"
-                            className="text-warning"
-                            data-bs-toggle="modal"
-                            data-bs-target="#editModal"
-                            title="Edit"
+                            href="javascript:void(0);"
+                            class="text-success mx-2"
+                            title="Make Reprint Request"
+                            data-bs-original-title="Reprint"
+                            aria-label="Reprint"
+                            onClick={this.reInvite(user?.businessEmail)}
                           >
-                            <i className="bi bi-pencil-fill"></i>
+                            <i class="bi  bi-arrow-repeat"></i>
                           </a>
                           <a
                             href="javascript:;"
