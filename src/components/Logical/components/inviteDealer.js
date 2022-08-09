@@ -16,11 +16,12 @@ class InviteDealer extends React.Component {
   onSubmit = (event) => {
     event.preventDefault();
     const id = toast.loading("Please wait...");
-    const { businessEmail, dealerId } = this.state;
+    const { businessEmail, businessName } = this.state;
     const { history } = this.props;
     const data = {
-      businessEmail,
-      dealerId,
+      bussinessEmail: businessEmail,
+      bussinessName: this.state.dealerId,
+      bussinessAlias: "",
     };
     console.log(data);
     fetch(WEB_BASE_URL + "/api/v2/w3/invite-dealer", {
