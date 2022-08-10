@@ -137,6 +137,7 @@ class ViewDealer extends React.Component {
                     <th>#</th>
                     <th>Name</th>
                     <th>Email</th>
+                    <th>States</th>
                     <th>Role</th>
                     <th>Actions</th>
                   </tr>
@@ -161,6 +162,7 @@ class ViewDealer extends React.Component {
                         </div>
                       </td>
                       <td>{user?.businessEmail}</td>
+                      <td>{user?.states}</td>
                       <td>Dealer</td>
                       <td>
                         <div className="table-actions d-flex align-items-center gap-3 fs-6">
