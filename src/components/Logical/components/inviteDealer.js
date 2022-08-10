@@ -2,6 +2,7 @@ import React from "react";
 import { toast, ToastContainer } from "react-toastify";
 import { WEB_BASE_URL } from "../../webbase";
 import cookie from "react-cookies";
+import Select from "react-select";
 
 class InviteDealer extends React.Component {
   constructor(props) {
@@ -9,8 +10,50 @@ class InviteDealer extends React.Component {
     this.state = {
       businessEmail: "",
       dealerId: "",
+      formState: "",
+      stateOptions: [
+        //states in Nigeria
+        { label: "Abia", value: "Abia" },
+        { label: "Adamawa", value: "Adamawa" },
+        { label: "Akwa Ibom", value: "Akwa Ibom" },
+        { label: "Anambra", value: "Anambra" },
+        { label: "Bauchi", value: "Bauchi" },
+        { label: "Bayelsa", value: "Bayelsa" },
+        { label: "Benue", value: "Benue" },
+        { label: "Borno", value: "Borno" },
+        { label: "Cross River", value: "Cross River" },
+        { label: "Delta", value: "Delta" },
+        { label: "Ebonyi", value: "Ebonyi" },
+        { label: "Edo", value: "Edo" },
+        { label: "Ekiti", value: "Ekiti" },
+        { label: "Enugu", value: "Enugu" },
+        { label: "Gombe", value: "Gombe" },
+        { label: "Imo", value: "Imo" },
+        { label: "Jigawa", value: "Jigawa" },
+        { label: "Kaduna", value: "Kaduna" },
+        { label: "Kano", value: "Kano" },
+        { label: "Katsina", value: "Katsina" },
+        { label: "Kebbi", value: "Kebbi" },
+        { label: "Kogi", value: "Kogi" },
+        { label: "Kwara", value: "Kwara" },
+        { label: "Lagos", value: "Lagos" },
+        { label: "Nasarawa", value: "Nasarawa" },
+        { label: "Niger", value: "Niger" },
+        { label: "Ogun", value: "Ogun" },
+        { label: "Ondo", value: "Ondo" },
+        { label: "Osun", value: "Osun" },
+        { label: "Oyo", value: "Oyo" },
+        { label: "Plateau", value: "Plateau" },
+        { label: "Rivers", value: "Rivers" },
+        { label: "Sokoto", value: "Sokoto" },
+        { label: "Taraba", value: "Taraba" },
+        { label: "Yobe", value: "Yobe" },
+        { label: "Zamfara", value: "Zamfara" },
+      ],
       token: cookie.load("tokenAdmin"),
     };
+
+    this.onChangeState = this.onChangeState.bind(this);
   }
 
   onSubmit = (event) => {
@@ -22,6 +65,7 @@ class InviteDealer extends React.Component {
       bussinessEmail: businessEmail,
       bussinessName: this.state.dealerId,
       bussinessAlias: "",
+      state: this.state.formState,
     };
     console.log(data);
     fetch(WEB_BASE_URL + "/api/v2/w3/invite-dealer", {
@@ -55,7 +99,29 @@ class InviteDealer extends React.Component {
       });
   };
 
+  onChangeState = (e) => {
+    this.setState({
+      formState: e.value,
+    });
+  };
+
   render() {
+    const customStyles = {
+      menu: (provided, state) => ({
+        ...provided,
+        borderBottom: "1px dotted pink",
+        color: state.selectProps.menuColor,
+        padding: 18,
+      }),
+
+      control: (provided, { selectProps: { width } }) => ({
+        ...provided,
+        borderRadius: "1px",
+        padding: "2px 4px",
+        width: width,
+        minWidth: "310px",
+      }),
+    };
     return (
       <main className="page-content">
         <ToastContainer
@@ -95,7 +161,7 @@ class InviteDealer extends React.Component {
               }}
             >
               <div class="col-6">
-                <label class="form-label">Dealer Id</label>
+                <label class="form-label">Business Name</label>
                 <input
                   type="text"
                   name="dealerId"
@@ -126,6 +192,20 @@ class InviteDealer extends React.Component {
                 />
               </div>
 
+              <div className="col-6">
+                <label className="form-label">State</label>
+                <div className="ms-auto position-relative">
+                  <div className="position-absolute top-50 translate-middle-y search-icon px-3"></div>
+                  <Select
+                    onChange={this.onChangeState}
+                    options={this.state.stateOptions}
+                    styles={customStyles}
+                    width="100%"
+                    placeholder="Select State"
+                    borderRadius="17px"
+                  />
+                </div>
+              </div>
               <div class="text-start">
                 <input
                   type="submit"
@@ -133,13 +213,6 @@ class InviteDealer extends React.Component {
                   value="Invite Dealer"
                 />
               </div>
-              {/* <AuthModal
-                title="Enter Authenticator Code"
-                id="AuthModal"
-                formPin={this.state.Pin}
-                setPin={this.setPin}
-                onSubmit={this.onSubmit}
-              ></AuthModal> */}
             </form>
           </div>
         </div>
