@@ -169,7 +169,7 @@ class ViewDealer extends React.Component {
                           <a
                             href="javascript:void(0);"
                             class="text-success mx-2"
-                            title="Make Reprint Request"
+                            title="ReInvite Dealer"
                             data-bs-original-title="Reprint"
                             aria-label="Reprint"
                             onClick={(e) => this.reInvite(user?.businessEmail)}
