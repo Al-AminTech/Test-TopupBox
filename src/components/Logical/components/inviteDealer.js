@@ -65,7 +65,7 @@ class InviteDealer extends React.Component {
       bussinessEmail: businessEmail,
       bussinessName: this.state.dealerId,
       bussinessAlias: "",
-      state: this.state.formState,
+      states: this.state.formState,
     };
     console.log(data);
     fetch(WEB_BASE_URL + "/api/v2/w3/invite-dealer", {
