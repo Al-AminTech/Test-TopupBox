@@ -60,6 +60,10 @@ class InviteDealer extends React.Component {
     event.preventDefault();
     const id = toast.loading("Please wait...");
     const { businessEmail, businessName } = this.state;
+    if (this.state.formState == "") {
+      alert("State is invalid. Select a state");
+      return;
+    }
     const { history } = this.props;
     const data = {
       bussinessEmail: businessEmail,
