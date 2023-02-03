@@ -72,7 +72,7 @@ class InviteDealer extends React.Component {
       states: this.state.formState,
     };
     console.log(data);
-    fetch(WEB_BASE_URL + "/api/v2/w3/invite-dealer", {
+    fetch(WEB_BASE_URL + "/admin/invite-dealer", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -224,7 +224,7 @@ class InviteDealer extends React.Component {
     );
   }
 
-  componentDidMount() {}
+  componentDidMount() { }
 }
 
 export default InviteDealer;

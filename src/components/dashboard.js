@@ -6,6 +6,7 @@ import SideBar from "./SideBar";
 import cookie from "react-cookies";
 import Logical from "./Logical/logical";
 import SignIn from "./signIn";
+import Transaction from "./transaction";
 
 class Dashboard extends React.Component {
   constructor(props) {
@@ -49,6 +50,11 @@ class Dashboard extends React.Component {
             path="/logical"
             key={2}
             render={(routerProps) => <Logical></Logical>}
+          />
+          <Route
+            path="/transactions"
+            key={3}
+            render={(routerProps) => <Transaction></Transaction>}
           />
         </Switch>
       </div>

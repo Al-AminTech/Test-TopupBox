@@ -52,7 +52,7 @@ class SignIn extends React.Component {
 
     //axios post to sign in
     axios
-      .post(WEB_BASE_URL + "/api/v2/w3/user-login", {
+      .post(WEB_BASE_URL + "/admin/user-login", {
         password: this.state.formPassword,
         emailAddress: this.state.formEmail,
       })
@@ -211,7 +211,7 @@ class SignIn extends React.Component {
     );
   }
 
-  componentDidMount() {}
+  componentDidMount() { }
 }
 
 export default SignIn;

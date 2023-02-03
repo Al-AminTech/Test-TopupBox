@@ -33,6 +33,7 @@ class SideBar extends React.Component {
               alt="logo text"
             />
           </div>
+
           <div className="toggle-icon ms-auto">
             {" "}
             <i className="bi bi-list"></i>
@@ -47,6 +48,18 @@ class SideBar extends React.Component {
               </div>
               <div className="menu-title">Dashboard</div>
             </a>
+          </li>
+          <li>
+            <a
+              href="/transactions"
+              className=""
+            >
+              <div className="parent-icon">
+                <i className="bi bi-credit-card-fill"></i>
+              </div>
+              <div className="menu-title">Transactions</div>
+            </a>
+            <ul className="submenu"></ul>
           </li>
           <li>
             <a
@@ -65,15 +78,16 @@ class SideBar extends React.Component {
               <li>
                 <a href="/logical/invite-dealer">
                   <i className="bi bi-circle"></i>
-                  Invite Dealer
+                  Upload History
                 </a>
               </li>
               <li>
-                <a href="/logical/view-dealers">
+                <a href="/logical/invite-dealer">
                   <i className="bi bi-circle"></i>
-                  View Dealers
+                  Purchase History
                 </a>
               </li>
+
             </ul>
           </li>
           <li>
@@ -89,7 +103,20 @@ class SideBar extends React.Component {
               </div>
               <div className="menu-title">Enterprise</div>
             </a>
-            <ul className="submenu"></ul>
+            <ul className="submenu">
+              <li>
+                <a href="/logical/invite-dealer">
+                  <i className="bi bi-circle"></i>
+                  Failed Transactions
+                </a>
+              </li>
+              <li>
+                <a href="/logical/invite-dealer">
+                  <i className="bi bi-circle"></i>
+                  Switch and Ratio
+                </a>
+              </li>
+            </ul>
           </li>
           <li>
             <a
@@ -102,7 +129,40 @@ class SideBar extends React.Component {
               <div className="parent-icon">
                 <i className="bi bi-credit-card-fill"></i>
               </div>
-              <div className="menu-title">Merchant</div>
+              <div className="menu-title">Manage Dealers</div>
+            </a>
+            <ul className="submenu"><li>
+              <a href="/logical/invite-dealer">
+                <i className="bi bi-circle"></i>
+                Invite Dealer
+              </a>
+            </li>
+              <li>
+                <a href="/logical/invite-dealer">
+                  <i className="bi bi-circle"></i>
+                  Invite Merchant
+                </a>
+              </li>
+              <li>
+                <a href="/logical/view-dealers">
+                  <i className="bi bi-circle"></i>
+                  View Dealers
+                </a>
+              </li></ul>
+          </li>
+
+          <li>
+            <a
+              href="void(0)"
+              onClick={(e) => {
+                e.preventDefault();
+              }}
+              className="has-arrow"
+            >
+              <div className="parent-icon">
+                <i className="bi bi-credit-card-fill"></i>
+              </div>
+              <div className="menu-title">Mobile App and Cliq</div>
             </a>
             <ul className="submenu"></ul>
           </li>
@@ -117,9 +177,22 @@ class SideBar extends React.Component {
               <div className="parent-icon">
                 <i className="bi bi-credit-card-fill"></i>
               </div>
-              <div className="menu-title">Connect</div>
+              <div className="menu-title">USSD</div>
             </a>
-            <ul className="submenu"></ul>
+            <ul className="submenu">
+              <li>
+                <a href="/logical/invite-dealer">
+                  <i className="bi bi-circle"></i>
+                  List of Users
+                </a>
+              </li>
+              <li>
+                <a href="/logical/invite-dealer">
+                  <i className="bi bi-circle"></i>
+                  Transactions
+                </a>
+              </li>
+            </ul>
           </li>
           <li>
             <a
@@ -130,9 +203,38 @@ class SideBar extends React.Component {
               className="has-arrow"
             >
               <div className="parent-icon">
-                <i className="bi bi-credit-card-fill"></i>
+                <i className="bi bi-person-fill"></i>
               </div>
               <div className="menu-title">Manage Users</div>
+            </a>
+            <ul className="submenu">
+              <li>
+                <a href="/logical/invite-dealer">
+                  <i className="bi bi-circle"></i>
+                  Invite Admin
+                </a>
+              </li>
+              <li>
+                <a href="/logical/invite-dealer">
+                  <i className="bi bi-circle"></i>
+                  View Admin
+                </a>
+              </li>
+            </ul>
+          </li>
+
+          <li>
+            <a
+              href="void(0)"
+              onClick={(e) => {
+                e.preventDefault();
+              }}
+              className=""
+            >
+              <div className="parent-icon">
+                <i className="bi bi-gear-fill"></i>
+              </div>
+              <div className="menu-title">API Documentation</div>
             </a>
             <ul className="submenu"></ul>
           </li>
