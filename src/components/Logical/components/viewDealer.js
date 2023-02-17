@@ -68,9 +68,13 @@ class ViewDealer extends React.Component {
       })
       .then((res) => {
         console.log(res.data);
-        this.setState({
-          users: res.data.data,
-        });
+        if (res.data.status === "2000") {
+          this.setState({
+            users: res.data.data,
+          });
+        } else {
+          toast.error(res.data.description);
+        }
       })
       .catch((err) => {
         console.log(err);
@@ -78,7 +82,7 @@ class ViewDealer extends React.Component {
   }
 
   //set state for formRole
-  onChangeRole(event) {}
+  onChangeRole(event) { }
 
   componentDidMount() {
     this.getUsers();
