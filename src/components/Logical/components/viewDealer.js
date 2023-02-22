@@ -61,7 +61,7 @@ class ViewDealer extends React.Component {
   //get all users
   getUsers() {
     axios
-      .get(WEB_BASE_URL + "/api/v2/w3/get-dealer", {
+      .get(WEB_BASE_URL + "/admin/get-logical-dealer", {
         headers: {
           authorization: this.state.token,
         },
@@ -70,7 +70,7 @@ class ViewDealer extends React.Component {
         console.log(res.data);
         if (res.data.status === "2000") {
           this.setState({
-            users: res.data.data,
+            users: res.data.data.data,
           });
         } else {
           toast.error(res.data.description);

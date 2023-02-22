@@ -4,13 +4,14 @@ import { WEB_BASE_URL } from "../../webbase";
 import cookie from "react-cookies";
 import Select from "react-select";
 
-class InviteDealer extends React.Component {
+class CreateMerchant extends React.Component {
   constructor(props) {
     super(props);
     this.state = {
       businessEmail: "",
       dealerId: "",
       formState: "",
+      password: "",
       stateOptions: [
         //states in Nigeria
         { label: "Abia", value: "Abia" },
@@ -149,7 +150,7 @@ class InviteDealer extends React.Component {
                   </a>
                 </li>
                 <li className="breadcrumb-item active" aria-current="page">
-                  Invite Dealer to Logical
+                  Create a Topupcliq Merchant
                 </li>
               </ol>
             </nav>
@@ -164,23 +165,9 @@ class InviteDealer extends React.Component {
                 this.onSubmit(event);
               }}
             >
-              <div class="col-6">
-                <label class="form-label">Business Name</label>
-                <input
-                  type="text"
-                  name="dealerId"
-                  class="form-control"
-                  style={{ borderRadius: "17px" }}
-                  value={this.state.dealerId}
-                  onChange={(event) => {
-                    this.setState({ dealerId: event.target.value });
-                  }}
-                  required
-                />
-              </div>
 
               <div class="col-6">
-                <label class="form-label">Business Email</label>
+                <label class="form-label">Email</label>
                 <input
                   type="email"
                   name="businessEmail"
@@ -195,20 +182,35 @@ class InviteDealer extends React.Component {
                   required
                 />
               </div>
-
-              <div className="col-6">
-                <label className="form-label">State</label>
-                <div className="ms-auto position-relative">
-                  <div className="position-absolute top-50 translate-middle-y search-icon px-3"></div>
-                  <Select
-                    onChange={this.onChangeState}
-                    options={this.state.stateOptions}
-                    styles={customStyles}
-                    width="100%"
-                    placeholder="Select State"
-                    borderRadius="17px"
-                  />
-                </div>
+              <div class="col-6">
+                <label class="form-label">Password</label>
+                <input
+                  type="password"
+                  name="password"
+                  class="form-control"
+                  style={{ borderRadius: "17px" }}
+                  value={this.state.password}
+                  onChange={(event) => {
+                    this.setState({
+                      password: event.target.value,
+                    });
+                  }}
+                  required
+                />
+              </div>
+              <div class="col-6">
+                <label class="form-label">DSP</label>
+                <input
+                  type="text"
+                  name="dealerId"
+                  class="form-control"
+                  style={{ borderRadius: "17px" }}
+                  value={this.state.dealerId}
+                  onChange={(event) => {
+                    this.setState({ dealerId: event.target.value });
+                  }}
+                  required
+                />
               </div>
               <div class="text-start">
                 <input
@@ -227,4 +229,4 @@ class InviteDealer extends React.Component {
   componentDidMount() { }
 }
 
-export default InviteDealer;
+export default CreateMerchant;

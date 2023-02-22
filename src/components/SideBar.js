@@ -163,7 +163,26 @@ class SideBar extends React.Component {
               </div>
               <div className="menu-title">Mobile App and Cliq</div>
             </a>
-            <ul className="submenu"></ul>
+            <ul className="submenu">
+              <li>
+                <a href="/mobile/users">
+                  <i className="bi bi-circle"></i>
+                  List of Users
+                </a>
+              </li>
+              <li>
+                <a href="/mobile/transactions">
+                  <i className="bi bi-circle"></i>
+                  Transactions
+                </a>
+              </li>
+              <li>
+                <a href="/mobile/create-merchant">
+                  <i className="bi bi-circle"></i>
+                  Create Merchant
+                </a>
+              </li>
+            </ul>
           </li>
           <li>
             <a

@@ -7,6 +7,7 @@ import cookie from "react-cookies";
 import Logical from "./Logical/logical";
 import SignIn from "./signIn";
 import Transaction from "./transaction";
+import Mobile from "./AppMobile/mobileapp";
 
 class Dashboard extends React.Component {
   constructor(props) {
@@ -51,6 +52,13 @@ class Dashboard extends React.Component {
             key={2}
             render={(routerProps) => <Logical></Logical>}
           />
+
+          <Route
+            path="/mobile"
+            key={2}
+            render={(routerProps) => <Mobile></Mobile>}
+          />
+
           <Route
             path="/transactions"
             key={3}

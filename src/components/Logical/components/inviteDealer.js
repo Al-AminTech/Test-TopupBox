@@ -66,9 +66,10 @@ class InviteDealer extends React.Component {
     }
     const { history } = this.props;
     const data = {
-      bussinessEmail: businessEmail,
-      bussinessName: this.state.dealerId,
-      bussinessAlias: "",
+      businessEmail: businessEmail,
+      businessName: this.state.dealerId,
+      businessAlias: this.state.dealerId,
+      localGovArea: ["Epe"],
       states: this.state.formState,
     };
     console.log(data);

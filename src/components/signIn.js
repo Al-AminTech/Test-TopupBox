@@ -8,7 +8,6 @@ import { WEB_BASE_URL } from "./webbase";
 class SignIn extends React.Component {
   constructor(props) {
     super(props);
-
     this.state = {
       history: this.props.history,
       formEmail: "",
@@ -66,6 +65,9 @@ class SignIn extends React.Component {
             type: "success",
             isLoading: false,
           });
+
+          //reload page
+          window.location.reload();
           this.saveCookies(res.data.data.token, this.state.formEmail);
         } else {
           console.log({
