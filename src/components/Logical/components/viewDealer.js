@@ -61,16 +61,20 @@ class ViewDealer extends React.Component {
   //get all users
   getUsers() {
     axios
-      .get(WEB_BASE_URL + "/api/v2/w3/get-dealer", {
+      .get(WEB_BASE_URL + "/admin/get-logical-dealer", {
         headers: {
           authorization: this.state.token,
         },
       })
       .then((res) => {
         console.log(res.data);
-        this.setState({
-          users: res.data.data,
-        });
+        if (res.data.status === "2000") {
+          this.setState({
+            users: res.data.data.data,
+          });
+        } else {
+          toast.error(res.data.description);
+        }
       })
       .catch((err) => {
         console.log(err);
@@ -78,7 +82,7 @@ class ViewDealer extends React.Component {
   }
 
   //set state for formRole
-  onChangeRole(event) {}
+  onChangeRole(event) { }
 
   componentDidMount() {
     this.getUsers();

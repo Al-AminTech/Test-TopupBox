@@ -3,11 +3,13 @@ import React from "react";
 import { Route, Switch } from "react-router-dom";
 import InviteDealer from "./components/inviteDealer";
 import Main from "./components/main";
+import UploadHistory from "./components/UploadHistory";
 import ViewDealer from "./components/viewDealer";
+import VouchersB from "./components/vouchers_B";
 
 class Logical extends React.Component {
-  constructor() {
-    super();
+  constructor(props) {
+    super(props);
     this.state = {
       someKey: "someValue",
     };
@@ -20,20 +22,32 @@ class Logical extends React.Component {
           <Route
             exact
             path="/logical"
-            key={6}
+            key={1}
             render={(routerProps) => <Main></Main>}
           />
           <Route
             exact
             path="/logical/invite-dealer"
-            key={11}
-            render={(routerProps) => <InviteDealer></InviteDealer>}
+            key={2}
+            render={(routerProps) => <InviteDealer {...this.props}></InviteDealer>}
           />
           <Route
             exact
             path="/logical/view-dealers"
-            key={12}
-            render={(routerProps) => <ViewDealer></ViewDealer>}
+            key={3}
+            render={(routerProps) => <ViewDealer {...this.props}></ViewDealer>}
+          />
+          <Route
+            exact
+            path="/logical/upload-history"
+            key={4}
+            render={(routerProps) => <UploadHistory {...this.props}></UploadHistory>}
+          />
+          <Route
+            exact
+            path="/logical/purchase-history"
+            key={5}
+            render={(routerProps) => <VouchersB {...this.props}></VouchersB>}
           />
         </Switch>
       </div>
