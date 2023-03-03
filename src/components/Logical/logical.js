@@ -8,8 +8,8 @@ import ViewDealer from "./components/viewDealer";
 import VouchersB from "./components/vouchers_B";
 
 class Logical extends React.Component {
-  constructor() {
-    super();
+  constructor(props) {
+    super(props);
     this.state = {
       someKey: "someValue",
     };
@@ -29,25 +29,25 @@ class Logical extends React.Component {
             exact
             path="/logical/invite-dealer"
             key={2}
-            render={(routerProps) => <InviteDealer></InviteDealer>}
+            render={(routerProps) => <InviteDealer {...this.props}></InviteDealer>}
           />
           <Route
             exact
             path="/logical/view-dealers"
             key={3}
-            render={(routerProps) => <ViewDealer></ViewDealer>}
+            render={(routerProps) => <ViewDealer {...this.props}></ViewDealer>}
           />
           <Route
             exact
             path="/logical/upload-history"
             key={4}
-            render={(routerProps) => <UploadHistory></UploadHistory>}
+            render={(routerProps) => <UploadHistory {...this.props}></UploadHistory>}
           />
           <Route
             exact
             path="/logical/purchase-history"
             key={5}
-            render={(routerProps) => <VouchersB></VouchersB>}
+            render={(routerProps) => <VouchersB {...this.props}></VouchersB>}
           />
         </Switch>
       </div>

@@ -34,7 +34,7 @@ class VouchersB extends React.Component {
     const id = toast.loading("Please wait...");
 
     axios
-      .get(WEB_BASE_URL + "/api/v2/w2/get-voucher", {
+      .get(WEB_BASE_URL + "/admin/logical-voucher-history", {
         headers: {
           authorization: this.state.token,
         },

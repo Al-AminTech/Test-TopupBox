@@ -32,6 +32,10 @@ class SignIn extends React.Component {
       path: "/",
       expires: new Date(Date.now() + 60 * 27 * 1000),
     });
+    cookie.save("token", token, {
+      path: "/",
+      expires: new Date(Date.now() + 60 * 27 * 1000),
+    });
     cookie.save("userAdmin", user, {
       path: "/",
       expires: new Date(Date.now() + 60 * 27 * 1000),
@@ -60,15 +64,19 @@ class SignIn extends React.Component {
 
         console.log(res);
         if (iflog) {
+          this.saveCookies(res.data.data.token, this.state.formEmail);
           toast.update(id, {
             render: "Successfully Signed In",
             type: "success",
             isLoading: false,
           });
 
-          //reload page
-          window.location.reload();
-          this.saveCookies(res.data.data.token, this.state.formEmail);
+          //reload page after 1 second
+          setTimeout(() => {
+            toast.dismiss(id);
+            window.location.reload();
+          }, 2000);
+
         } else {
           console.log({
             password: this.state.formPassword,

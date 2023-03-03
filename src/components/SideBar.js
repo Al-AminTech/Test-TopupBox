@@ -1,18 +1,124 @@
+import axios from "axios";
 import React from "react";
 import cookie from "react-cookies";
+import { WEB_BASE_URL } from "./webbase";
 
 class SideBar extends React.Component {
   constructor(props) {
     super(props);
+    console.log(props)
     this.state = {
       someKey: "someValue",
+      token: cookie.load("token"),
     };
+
+    this.checkCookies = this.checkCookies.bind(this);
+    this.refreshToken = this.refreshToken.bind(this);
+    this.saveCookies = this.saveCookies.bind(this);
+    this.handleSignOut = this.handleSignOut.bind(this);
   }
 
   handleSignOut = () => {
-    cookie.remove("user");
+    cookie.remove("userAdmin");
+    cookie.remove("token");
+    cookie.remove("userRole");
+
+    // console.log("signing out");
+    clearInterval(this.state.interval);
     this.props.history.push("/signIn");
   };
+
+  checkCookies() {
+    const user = cookie.load("userAdmin");
+    const token = cookie.load("token");
+
+
+    if (!user || !token) {
+      clearInterval(this.state.interval);
+      this.props.history.push("/signIn");
+      this.props.navigate(0);
+      return;
+    }
+  }
+
+  saveCookies = (token) => {
+    cookie.save("token", token, {
+      path: "/",
+      expires: new Date(Date.now() + 60 * 16 * 1000),
+    });
+    cookie.save("user", this.state.user, {
+      path: "/",
+      expires: new Date(Date.now() + 60 * 16 * 1000),
+    });
+    cookie.save("dealerId", this.state.dealerId, {
+      path: "/",
+      expires: new Date(Date.now() + 60 * 16 * 1000),
+    });
+    cookie.save("userName", this.state.userName, {
+      path: "/",
+      expires: new Date(Date.now() + 60 * 22 * 1000),
+    });
+    cookie.save("userRole", this.state.userRole, {
+      path: "/",
+      expires: new Date(Date.now() + 60 * 16 * 1000),
+    });
+    cookie.save("sidebar", this.state.sidebar, {
+      path: "/",
+      expires: new Date(Date.now() + 60 * 16 * 1000),
+    });
+    cookie.save("description", this.state.description, {
+      path: "/",
+      expires: new Date(Date.now() + 60 * 16 * 1000),
+    });
+  };
+
+  refreshToken() {
+    //call refresh token post api
+    console.log(this.state.token);
+    axios
+      .post(
+        WEB_BASE_URL + "/admin/refresh-token",
+        {},
+        {
+          headers: {
+            authorization: this.state.token,
+          },
+        }
+      )
+      .then((res) => {
+        if (res.data.status === "2000") {
+          //  console.log(res);
+          this.setState({
+            token: res.data.data.Token,
+          });
+
+          this.saveCookies(res.data.data.Token);
+        } else {
+          console.log(res);
+        }
+      })
+      .catch((err) => {
+        if (err.status === 401) {
+          this.props.navigate(0);
+        }
+        console.log(err);
+      });
+  }
+
+  componentDidMount() {
+    //GET SIDEBAR FROM cookie
+    if (cookie.load("sidebar") === undefined) {
+
+      let IntervalId = setInterval(this.checkCookies, 10000);
+      this.refreshToken();
+      this.setState({
+        sidebar: cookie.load("sidebar"),
+        interval: IntervalId,
+      });
+    } else {
+      console.log(cookie.load("sidebar"));
+    }
+  }
 
   render() {
     return (
@@ -55,9 +161,9 @@ class SideBar extends React.Component {
               className=""
             >
               <div className="parent-icon">
-                <i className="bi bi-credit-card-fill"></i>
+                <i className="bi bi-bar-chart-fill"></i>
               </div>
-              <div className="menu-title">Transactions</div>
+              <div className="menu-title">Reports</div>
             </a>
             <ul className="submenu"></ul>
           </li>
@@ -70,7 +176,7 @@ class SideBar extends React.Component {
               className="has-arrow"
             >
               <div className="parent-icon">
-                <i className="bi bi-credit-card-fill"></i>
+                <i className="bi bi-gear-wide-connected"></i>
               </div>
               <div className="menu-title">Logical</div>
             </a>
@@ -99,7 +205,7 @@ class SideBar extends React.Component {
               className="has-arrow"
             >
               <div className="parent-icon">
-                <i className="bi bi-credit-card-fill"></i>
+                <i className="bi bi-briefcase-fill"></i>
               </div>
               <div className="menu-title">Enterprise</div>
             </a>
@@ -159,7 +265,7 @@ class SideBar extends React.Component {
               className="has-arrow"
             >
               <div className="parent-icon">
-                <i className="bi bi-credit-card-fill"></i>
+                <i className="bi bi-app-indicator"></i>
               </div>
               <div className="menu-title">Mobile App and Cliq</div>
             </a>
@@ -279,11 +385,6 @@ class SideBar extends React.Component {
     );
   }
 
-  componentDidMount() {
-    this.setState({
-      someKey: "otherValue",
-    });
-  }
 }
 
 export default SideBar;

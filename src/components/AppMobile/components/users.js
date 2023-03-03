@@ -31,7 +31,7 @@ class Users extends React.Component {
   //get all users
   getUsers() {
     axios
-      .get(WEB_BASE_URL + "/api/v2/u1/allUsers", {
+      .get(WEB_BASE_URL + "/admin/get-mobile-users-dealer", {
         headers: {
           authorization: this.state.token,
         },

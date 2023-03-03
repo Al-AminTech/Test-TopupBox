@@ -1,7 +1,9 @@
+import axios from "axios";
 import React from "react";
 import DatePicker from "react-datepicker";
 
 import "react-datepicker/dist/react-datepicker.css";
+import { WEB_BASE_URL } from "../../webbase";
 
 class Transaction extends React.Component {
   constructor() {
@@ -10,6 +12,7 @@ class Transaction extends React.Component {
       someKey: "someValue",
       startDate: new Date(),
       endDate: new Date(),
+      transactions: [],
     };
     //binding this to event-handler functions
     this.setStartDate = this.setStartDate.bind(this);
@@ -20,6 +23,35 @@ class Transaction extends React.Component {
       startDate: date,
     });
   }
+
+  //write a funtion to get the transactions
+  getTransactions() {
+    axios
+      .get(WEB_BASE_URL + "/admin/transaction-history", {
+        headers: {
+          authorization: this.state.token,
+        },
+      })
+      .then((res) => {
+        console.log(res.data);
+        //check if data isnt null
+        if (res.data.data !== null) {
+          this.setState({
+            transactions: res.data.data,
+          });
+        }
+        else {
+
+          this.setState({
+            transactions: [],
+          });
+        }
+      })
+      .catch((err) => {
+        console.log(err);
+      });
+  }
+
 
   setEndDate(date) {
     this.setState({

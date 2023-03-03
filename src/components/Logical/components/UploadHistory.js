@@ -26,7 +26,7 @@ class UploadHistory extends React.Component {
     const id = toast.loading("Please wait...");
     setInterval(() => {
       axios
-        .get(WEB_BASE_URL + "/api/v2/w2/get-upload-hisory", {
+        .get(WEB_BASE_URL + "/admin/logical-upload-history", {
           headers: {
             authorization: this.state.token,
           },
