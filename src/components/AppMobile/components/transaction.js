@@ -1,7 +1,7 @@
 import axios from "axios";
 import React from "react";
 import DatePicker from "react-datepicker";
-
+import cookie from "react-cookies";
 import "react-datepicker/dist/react-datepicker.css";
 import { WEB_BASE_URL } from "../../webbase";
 
@@ -13,10 +13,12 @@ class Transaction extends React.Component {
       startDate: new Date(),
       endDate: new Date(),
       transactions: [],
+      token: cookie.load("token"),
     };
     //binding this to event-handler functions
     this.setStartDate = this.setStartDate.bind(this);
     this.setEndDate = this.setEndDate.bind(this);
+    this.getTransactions = this.getTransactions.bind(this);
   }
   setStartDate(date) {
     this.setState({
@@ -59,7 +61,9 @@ class Transaction extends React.Component {
     });
   }
 
-  componentDidMount() { }
+  componentDidMount() {
+    this.getTransactions();
+  }
 
   render() {
     return (

@@ -39,7 +39,7 @@ class Users extends React.Component {
       .then((res) => {
         console.log(res.data);
         this.setState({
-          users: res.data.data,
+          users: res.data.data.data,
         });
       })
       .catch((err) => {
@@ -107,7 +107,8 @@ class Users extends React.Component {
                     <th>#</th>
                     <th>Name</th>
                     <th>Email</th>
-                    <th>Role</th>
+                    <th>Phone Number</th>
+                    <th>Status</th>
                     <th>Actions</th>
                   </tr>
                 </thead>
@@ -126,13 +127,14 @@ class Users extends React.Component {
                           />
                           <div className="">
                             <p className="mb-0">
-                              {user.firstName} {user.lastName}
+                              {user?.firstName} {user?.lastName}
                             </p>
                           </div>
                         </div>
                       </td>
-                      <td>{user.bussinessEmail}</td>
-                      <td>Merchant</td>
+                      <td>{user?.emailAddress}</td>
+                      <td>{user?.phoneNumber}</td>
+                      <td>{user?.status}</td>
                       <td>
                         <div className="table-actions d-flex align-items-center gap-3 fs-6">
                           <a

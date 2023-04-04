@@ -33,9 +33,8 @@ class UploadHistory extends React.Component {
         })
         .then((res) => {
           let iflog = res.data.status == 2000 ? true : false;
-
           if (iflog) {
-            this.setState({ vouchers: res.data.data });
+            this.setState({ vouchers: res.data.data.data });
             toast.dismiss(id);
           } else {
             console.log(res);
