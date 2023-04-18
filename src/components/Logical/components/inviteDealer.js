@@ -70,6 +70,7 @@ class InviteDealer extends React.Component {
       businessName: this.state.dealerId,
       businessAlias: this.state.dealerId,
       localGovArea: ["Epe"],
+      categoryId: 636000,
       states: this.state.formState,
     };
     console.log(data);
