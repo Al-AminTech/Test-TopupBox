@@ -111,7 +111,7 @@ class ViewDealer extends React.Component {
                   </a>
                 </li>
                 <li className="breadcrumb-item active" aria-current="page">
-                  All Users
+                  All Dealers
                 </li>
               </ol>
             </nav>

@@ -3,6 +3,7 @@ import { toast, ToastContainer } from "react-toastify";
 import { WEB_BASE_URL } from "../../webbase";
 import cookie from "react-cookies";
 import Select from "react-select";
+import States from "../../../states";
 
 class InviteDealer extends React.Component {
   constructor(props) {
@@ -11,6 +12,7 @@ class InviteDealer extends React.Component {
       businessEmail: "",
       dealerId: "",
       formState: "",
+      selectedLocal: [],
       stateOptions: [
         //states in Nigeria
         { label: "Abia", value: "Abia" },
@@ -51,9 +53,13 @@ class InviteDealer extends React.Component {
         { label: "Zamfara", value: "Zamfara" },
       ],
       token: cookie.load("tokenAdmin"),
+      localGovs: States,
+      localGovsList: [],
     };
 
     this.onChangeState = this.onChangeState.bind(this);
+    this.onChangeLgas = this.onChangeLgas.bind(this);
+    this.convertToFormat = this.convertToFormat.bind(this);
   }
 
   onSubmit = (event) => {
@@ -69,7 +75,7 @@ class InviteDealer extends React.Component {
       businessEmail: businessEmail,
       businessName: this.state.dealerId,
       businessAlias: this.state.dealerId,
-      localGovArea: ["Epe"],
+      localGovArea: this.state.localGovsList,
       categoryId: 636000,
       states: this.state.formState,
     };
@@ -105,10 +111,27 @@ class InviteDealer extends React.Component {
       });
   };
 
+  convertToFormat = (lgas) => {
+    return lgas.map((lga) => ({
+      value: lga.toLowerCase().replace(/\s+/g, '-'),
+      label: lga
+    }));
+  }
+
   onChangeState = (e) => {
+    console.log(this.state.localGovs.find((obj) => obj.name === e.value).lgas)
     this.setState({
       formState: e.value,
+      selectedLocal: this.convertToFormat(this.state.localGovs.find((obj) => obj.name === e.value).lgas)
     });
+
+  };
+
+  onChangeLgas = (e) => {
+    this.setState({
+      localGovsList: e.value
+    });
+
   };
 
   render() {
@@ -212,6 +235,26 @@ class InviteDealer extends React.Component {
                   />
                 </div>
               </div>
+              {
+                this.state.formState != "" ?
+                  <div div className="col-6">
+                    <label className="form-label">Local Government Areas</label>
+                    <div className="ms-auto position-relative">
+                      <div className="position-absolute top-50 translate-middle-y search-icon px-3"></div>
+                      <Select
+                        isMulti
+                        onChange={this.onChangeLgas}
+                        options={this.state.selectedLocal}
+                        styles={customStyles}
+                        width="100%"
+                        value={this.state.localGovsList}
+                        placeholder="Select State"
+                        borderRadius="17px"
+                      />
+                    </div>
+                  </div> : <></>
+              }
+
               <div class="text-start">
                 <input
                   type="submit"
@@ -221,8 +264,8 @@ class InviteDealer extends React.Component {
               </div>
             </form>
           </div>
-        </div>
-      </main>
+        </div >
+      </main >
     );
   }
 

@@ -76,9 +76,8 @@ class SideBar extends React.Component {
     //call refresh token post api
     console.log(this.state.token);
     axios
-      .post(
+      .get(
         WEB_BASE_URL + "/admin/refresh-token",
-        {},
         {
           headers: {
             authorization: this.state.token,
@@ -211,15 +210,15 @@ class SideBar extends React.Component {
             </a>
             <ul className="submenu">
               <li>
-                <a href="/enterprise/failed-transactions">
+                <a href="/enterprise/transactions">
                   <i className="bi bi-circle"></i>
-                  Failed Transactions
+                  Transactions
                 </a>
               </li>
               <li>
-                <a href="/enterprise/switch-ratio">
+                <a href="/enterprise/failed-transactions">
                   <i className="bi bi-circle"></i>
-                  Switch and Ratio
+                  Failed Transactions
                 </a>
               </li>
             </ul>
@@ -243,19 +242,55 @@ class SideBar extends React.Component {
                 Invite Dealer
               </a>
             </li>
-              <li>
-                <a href="/logical/invite-merchant">
-                  <i className="bi bi-circle"></i>
-                  Invite Merchant
-                </a>
-              </li>
+
               <li>
                 <a href="/logical/view-dealers">
                   <i className="bi bi-circle"></i>
                   View Dealers
                 </a>
-              </li></ul>
+              </li>
+              <li>
+                <a href="/enterprise/switch-ratio">
+                  <i className="bi bi-circle"></i>
+                  Switch dealer
+                </a>
+              </li>
+              <li>
+                <a href="/enterprise/ratio">
+                  <i className="bi bi-circle"></i>
+                  Ratio Dealer
+                </a>
+              </li>
+            </ul>
           </li>
+          <li>
+            <a
+              href="void(0)"
+              onClick={(e) => {
+                e.preventDefault();
+              }}
+              className="has-arrow"
+            >
+              <div className="parent-icon">
+                <i className="bi bi-person-fill"></i>
+              </div>
+              <div className="menu-title">Manage Merchants</div>
+            </a>
+            <ul className="submenu"><li>
+              <a href="/logical/invite-merchant">
+                <i className="bi bi-circle"></i>
+                Invite Merchant
+              </a>
+            </li>
+              <li>
+                <a href="/logical/view-merchant">
+                  <i className="bi bi-circle"></i>
+                  View Merchants
+                </a>
+              </li>
+            </ul>
+          </li>
+
           <li>
             <a
               href="void(0)"

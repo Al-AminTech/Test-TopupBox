@@ -2,7 +2,8 @@ import React from "react";
 
 import { Route, Switch } from "react-router-dom";
 import FailedTransactions from "./components/failedTransactions";
-import SwitchRatio from "./components/switchRatio";
+import Switche from "./components/switchRatio";
+import Transactions from "./components/transactions";
 
 class Enterprise extends React.Component {
     constructor() {
@@ -18,16 +19,28 @@ class Enterprise extends React.Component {
                 <Switch>
                     <Route
                         exact
+                        path="/enterprise/transactions"
+                        key={40}
+                        render={(routerProps) => <Transactions></Transactions>}
+                    />
+                    <Route
+                        exact
                         path="/enterprise/failed-transactions"
-                        key={4}
+                        key={41}
                         render={(routerProps) => <FailedTransactions></FailedTransactions>}
                     />
                     <Route
                         exact
                         path="/enterprise/switch-ratio"
-                        key={5}
-                        render={(routerProps) => <SwitchRatio></SwitchRatio>}
+                        key={42}
+                        render={(routerProps) => <Switche></Switche>}
                     />
+                    {/* <Route
+                        exact
+                        path="/enterprise/switch-ratio"
+                        key={43}
+                        render={(routerProps) => <Ratio></Ratio>}
+                    /> */}
                 </Switch>
             </div>
         );
