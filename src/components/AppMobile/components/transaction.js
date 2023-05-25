@@ -1,7 +1,7 @@
 import axios from "axios";
 import React from "react";
 import DatePicker from "react-datepicker";
-
+import cookie from "react-cookies";
 import "react-datepicker/dist/react-datepicker.css";
 import { WEB_BASE_URL } from "../../webbase";
 
@@ -13,10 +13,13 @@ class Transaction extends React.Component {
       startDate: new Date(),
       endDate: new Date(),
       transactions: [],
+      fundingHistory: [],
+      token: cookie.load("token"),
     };
     //binding this to event-handler functions
     this.setStartDate = this.setStartDate.bind(this);
     this.setEndDate = this.setEndDate.bind(this);
+    this.getTransactions = this.getTransactions.bind(this);
   }
   setStartDate(date) {
     this.setState({
@@ -37,7 +40,8 @@ class Transaction extends React.Component {
         //check if data isnt null
         if (res.data.data !== null) {
           this.setState({
-            transactions: res.data.data,
+            transactions: res.data.data.data,
+            fundingHistory: res.data.data.data2,
           });
         }
         else {
@@ -59,7 +63,9 @@ class Transaction extends React.Component {
     });
   }
 
-  componentDidMount() { }
+  componentDidMount() {
+    this.getTransactions();
+  }
 
   render() {
     return (
@@ -167,28 +173,28 @@ class Transaction extends React.Component {
                 <thead>
                   <tr>
                     <th>ID</th>
-                    <th>Phone Number</th>
-                    <th>Batch ID</th>
-                    <th>Serial Number</th>
+                    <th>User</th>
+                    <th>Type</th>
                     <th>Transaction date</th>
                     <th>Network</th>
                     <th>Amount</th>
                   </tr>
                 </thead>
                 <tbody>
+                  {
+                    this.state.transactions.map((transaction, index) => (
+                      <tr key={index}>
+                        <td>{transaction?.id}</td>
+                        <td>{transaction?.narration?.split("/")[3]}</td>
+                        <td>{transaction?.transType == "C" ? "Credit" : "Debit"}</td>
+                        <td>{transaction?.createdDate.split("T")[0]}</td>
+                        <td>{transaction?.network}</td>
+                        <td>NGN {transaction?.amount}</td>
+                      </tr>
+                    ))
+                  }
                   <tr></tr>
                 </tbody>
-                <tfoot>
-                  <tr>
-                    <th>ID</th>
-                    <th>Phone Number</th>
-                    <th>Batch ID</th>
-                    <th>Serial Number</th>
-                    <th>Transaction date</th>
-                    <th>Network</th>
-                    <th>Amount</th>
-                  </tr>
-                </tfoot>
               </table>
             </div>
             <nav class="float-end mt-3">

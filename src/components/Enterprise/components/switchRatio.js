@@ -1,85 +1,72 @@
-/* eslint-disable jsx-a11y/anchor-is-valid */
-
 import React from "react";
-import axios from "axios";
-import jsPDF from "jspdf";
-import html2canvas from "html2canvas";
-import cookie from "react-cookies";
+import Modal from "../../modal";
 import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+import axios from "axios";
+import cookie from "react-cookies";
+import Switch from "react-switch";
 import { WEB_BASE_URL } from "../../webbase";
-
-class SwitchRatio extends React.Component {
-  constructor(props) {
-    super(props);
+class Switche extends React.Component {
+  constructor() {
+    super();
     this.state = {
-      walletBalance: cookie.load("walletBalance"),
-      token: cookie.load("token"),
-      businessName: cookie.load("businessName"),
-      vouchers: [],
-      backup: [],
-      readyPrint: false,
-      readyVouchers: [],
-      units: "",
-      pin: "",
-      user: {},
-      selectedFilePin: "",
+      userEmail: cookie.load("useAdmin"),
+      token: cookie.load("tokenAdmin"),
+      users: [],
+      checked: false
     };
-
-    this.getVouchers = this.getVouchers.bind(this);
-    this.setUnits = this.setUnits.bind(this);
-    this.setPin = this.setPin.bind(this);
+    console.log(this.state.token);
+    this.onInviteUser = this.onInviteUser.bind(this);
+    this.getUsers = this.getUsers.bind(this);
+    this.onChangeRole = this.onChangeRole.bind(this);
+    this.handleChange = this.handleChange.bind(this);
   }
 
-  getVouchers = () => {
-    const id = toast.loading("Please wait...");
+  handleChange(checked) {
+    this.setState({ checked });
+  }
 
+  onInviteUser(event) {
+    event.preventDefault();
+    if (this.state.formEmail !== "" && this.state.formRole !== "") {
+      toast.success("User Role Edited!!!");
+    } else {
+      toast.error("User Role Edit failed!!!");
+    }
+  }
+
+
+  //get all users
+  getUsers() {
     axios
-      .get(WEB_BASE_URL + "/api/v2/w2/get-voucher", {
+      .get(WEB_BASE_URL + "/admin/get-logical-dealer", {
         headers: {
           authorization: this.state.token,
         },
       })
       .then((res) => {
-        if (res.data.description == "No data available") {
-          toast.update(id, {
-            render: "No Vouchers Available",
-            type: "error",
-            isLoading: false,
+        console.log(res.data);
+        if (res.data.status === "2000") {
+          this.setState({
+            users: res.data.data.data,
           });
         } else {
-          console.log(res.data);
-          res.data.data.reverse();
-          const filteredData = res.data.data.filter(
-            (item) => item.orderStatus !== "executed"
-          );
-          this.setState({ vouchers: filteredData, backup: filteredData });
-          toast.dismiss(id);
+          toast.error(res.data.description);
         }
       })
       .catch((err) => {
-        toast.update(id, {
-          render: "" + err,
-          type: "error",
-          isLoading: false,
-        });
-        this.props.history.push("/signIn");
+        console.log(err);
       });
-  };
-
-  setUnits(e) {
-    this.setState({ units: e });
   }
 
-  setPin(e) {
-    this.setState({ pin: e.target.value });
-  }
+  //set state for formRole
+  onChangeRole(event) { }
 
   componentDidMount() {
-    this.getVouchers();
+    this.getUsers();
   }
 
   render() {
-
     return (
       <main className="page-content">
         <ToastContainer
@@ -103,146 +90,84 @@ class SwitchRatio extends React.Component {
                   </a>
                 </li>
                 <li className="breadcrumb-item active" aria-current="page">
-                  Print Vouchers
+                  All Dealers
                 </li>
               </ol>
             </nav>
           </div>
-          <div className="ms-auto">
-            <div className="btn-group">
-              <button type="button" className="btn btn-primary">
-                Wallet Balance: &#8358;{this.state.walletBalance}
-              </button>
-            </div>
-          </div>
+          <div className="ms-auto"></div>
         </div>
-        <div class="card">
-          <div class="card-header py-3">
-            <div class="row g-3">
-              <div class="col-lg-3 col-md-6 me-auto">
-                <div class="ms-auto position-relative">
-                  <div class="position-absolute top-50 translate-middle-y search-icon px-3">
-                    <i class="bi bi-search"></i>
-                  </div>
-                  <input
-                    class="form-control ps-5"
-                    type="text"
-                    placeholder="Search Batch"
-                    onChange={(e) => {
-                      let search = e.target.value;
-                      if (search.length === 0) {
-                        this.setState({
-                          vouchers: this.state.backup,
-                        });
-                        return;
-                      }
-                      let vouchers = [].concat(this.state.vouchers);
-                      let filteed = vouchers.filter((voucher) => {
-                        return voucher.network
-                          .toLowerCase()
-                          .includes(search.toLowerCase());
-                      });
-                      this.setState({
-                        vouchers: filteed,
-                      });
-                    }}
-                  />
+        <div className="card">
+          <div className="card-body">
+            <div className="d-flex align-items-center">
+              <h5 className="mb-0">All Users Under You</h5>
+              <form className="ms-auto position-relative">
+                <div className="position-absolute top-50 translate-middle-y search-icon px-3">
+                  <i className="bi bi-search"></i>
                 </div>
-              </div>
-              <div class="col-lg-2 col-6 col-md-3">
-                <select class="form-select">
-                  <option>Show 10</option>
-                  <option>Show 30</option>
-                  <option>Show 50</option>
-                </select>
-              </div>
+                <input
+                  className="form-control ps-5"
+                  type="text"
+                  placeholder="search"
+                />
+              </form>
             </div>
-          </div>
-          <div class="card-body">
-            <div class="table-responsive">
-              <table class="table align-middle mb-0">
-                <thead class="table-light">
+            <div className="table-responsive mt-3">
+              <table className="table align-middle">
+                <thead className="table-secondary">
                   <tr>
-                    <th>Batch ID</th>
-                    <th>Username</th>
-                    <th>Description</th>
-                    <th>Units</th>
-                    <th>Voucher denomination</th>
-                    <th>Network</th>
-                    <th>Bought On </th>
+                    <th>#</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Wallet</th>
+                    <th>State</th>
+                    <th>Role</th>
+                    <th>Route status</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {this.state.vouchers.map((voucher) => (
-                    <>
-                      <tr>
-                        <td>{voucher.id}</td>
-                        <td>
-                          <div class="d-flex align-items-center gap-3 cursor-pointer">
-                            <div class="">
-                              <p class="mb-0">{voucher.orderDescription}</p>
-                            </div>
+                  {this.state.users.map((user, index) => (
+                    <tr key={index}>
+                      <td>{index + 1}</td>
+                      <td>
+                        <div className="d-flex align-items-center gap-3 cursor-pointer">
+                          <img
+                            src="assets/images/dummy.png"
+                            className="rounded-circle"
+                            width="44"
+                            height="44"
+                            alt=""
+                          />
+                          <div className="">
+                            <p className="mb-0"></p>
+                            {user.dealerName}
                           </div>
-                        </td>
-                        <td>{voucher.units}</td>
-                        <td>&#8358;{voucher.unitAmount}</td>
-                        <td>{voucher.network}</td>
-                        <td>&#8358;{voucher.sellingPrice}</td>
-
-                        <td>
-                          {voucher.createdDate
-                            ? voucher.createdDate.split("T")[0]
-                            : null}
-                        </td>
-                        <td>
-                          <a
-                            href="javascript:void(0);"
-                            class="text-success"
-                            data-bs-toggle="modal"
-                            data-bs-target={"#PrintModal" + voucher.id}
-                            title="Download"
-                            data-bs-original-title="Download"
-                            aria-label="Download"
-                          >
-                            <i class="bi-cloud-arrow-down-fill"></i>
-                          </a>
-                        </td>
-                      </tr>
-
-                    </>
+                        </div>
+                      </td>
+                      <td>{user?.businessEmail}</td>
+                      <td></td>
+                      <td>{user?.states}</td>
+                      <td>Dealer</td>
+                      <td>
+                        <div className="table-actions d-flex align-items-center gap-3 fs-6">
+                          <Switch onChange={this.handleChange} checked={user?.activeStatus} checkedIcon={false} uncheckedIcon={false} />
+                        </div>
+                      </td>
+                    </tr>
                   ))}
                 </tbody>
               </table>
+              <Modal
+                title="Edit User"
+                id="editModal"
+                buttonText="Effect Role Change"
+                onSubmit={this.onInviteUser}
+                onChangeEmail={this.onChangeEmail}
+                onChangeRole={this.onChangeRole}
+                formEmail={"Thomas@gmail.com"}
+                formRole={this.state.formRole}
+              ></Modal>
             </div>
-            <nav class="float-end mt-3">
-              <ul class="pagination">
-                <li class="page-item disabled">
-                  <a class="page-link" href="#">
-                    Previous
-                  </a>
-                </li>
-                <li class="page-item active">
-                  <a class="page-link" href="#">
-                    1
-                  </a>
-                </li>
-                <li class="page-item">
-                  <a class="page-link" href="#">
-                    2
-                  </a>
-                </li>
-                <li class="page-item">
-                  <a class="page-link" href="#">
-                    3
-                  </a>
-                </li>
-                <li class="page-item">
-                  <a class="page-link" href="#">
-                    Next
-                  </a>
-                </li>
-              </ul>
-            </nav>
           </div>
         </div>
       </main>
@@ -250,4 +175,4 @@ class SwitchRatio extends React.Component {
   }
 }
 
-export default SwitchRatio;
+export default Switche;

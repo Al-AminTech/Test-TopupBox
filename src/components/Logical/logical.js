@@ -6,6 +6,7 @@ import Main from "./components/main";
 import UploadHistory from "./components/UploadHistory";
 import ViewDealer from "./components/viewDealer";
 import VouchersB from "./components/vouchers_B";
+import ViewMerchants from "../viewMerchants";
 
 class Logical extends React.Component {
   constructor(props) {
@@ -36,6 +37,18 @@ class Logical extends React.Component {
             path="/logical/view-dealers"
             key={3}
             render={(routerProps) => <ViewDealer {...this.props}></ViewDealer>}
+          />
+          <Route
+            exact
+            path="/logical/invite-merchant"
+            key={3}
+            render={(routerProps) => <InviteDealer {...this.props}></InviteDealer>}
+          />
+          <Route
+            exact
+            path="/logical/view-merchant"
+            key={3}
+            render={(routerProps) => <ViewMerchants {...this.props}></ViewMerchants>}
           />
           <Route
             exact

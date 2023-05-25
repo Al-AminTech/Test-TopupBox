@@ -8,6 +8,7 @@ import Logical from "./Logical/logical";
 import SignIn from "./signIn";
 import Transaction from "./transaction";
 import Mobile from "./AppMobile/mobileapp";
+import Enterprise from "./Enterprise/enterprise";
 
 class Dashboard extends React.Component {
   constructor(props) {
@@ -63,6 +64,12 @@ class Dashboard extends React.Component {
             path="/transactions"
             key={3}
             render={(routerProps) => <Transaction {...this.props}></Transaction>}
+          />
+
+          <Route
+            path="/enterprise"
+            key={4}
+            render={(routerProps) => <Enterprise {...this.props}></Enterprise>}
           />
         </Switch>
       </div>

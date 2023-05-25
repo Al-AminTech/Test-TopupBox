@@ -33,13 +33,12 @@ class ViewDealer extends React.Component {
     console.log(email);
     axios
       .post(
-        WEB_BASE_URL + "/api/v2/w3/re-inviteDealer?emailAddress=" + email,
-        {
-          emailAddress: email,
-        },
+        WEB_BASE_URL + "/admin/re-invite-dealer?emailAddress=" + email,
+        {},
         {
           headers: {
             authorization: this.state.token,
+            emailAddress: email,
           },
         }
       )
@@ -112,7 +111,7 @@ class ViewDealer extends React.Component {
                   </a>
                 </li>
                 <li className="breadcrumb-item active" aria-current="page">
-                  All Users
+                  All Dealers
                 </li>
               </ol>
             </nav>
