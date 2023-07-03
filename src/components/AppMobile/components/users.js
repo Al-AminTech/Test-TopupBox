@@ -17,6 +17,7 @@ class Users extends React.Component {
     this.onInviteUser = this.onInviteUser.bind(this);
     this.getUsers = this.getUsers.bind(this);
     this.onChangeRole = this.onChangeRole.bind(this);
+    this.onFundUser = this.onFundUser.bind(this);
   }
 
   onInviteUser(event) {
@@ -26,6 +27,45 @@ class Users extends React.Component {
     } else {
       toast.error("User Role Edit failed!!!");
     }
+  }
+
+  onFundUser(amount, user) {
+    //event.preventDefault();
+    const id = toast.loading("Please wait...");
+    const data = {
+      "amount": amount,
+      "beneficiaryUsername": user
+    };
+    console.log(data);
+    fetch(WEB_BASE_URL + "/admin/direct-funding", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: this.state.token,
+      },
+      body: JSON.stringify(data),
+    })
+      .then((res) => res.json())
+      .then((res) => {
+        console.log(res);
+        if (res.status === "2000") {
+          toast.update(id, {
+            render: "Successfully funded User",
+            type: "success",
+            isLoading: false,
+          });
+          this.props.navigate("/");
+        } else {
+          toast.update(id, {
+            render: res.description,
+            type: "error",
+            isLoading: false,
+          });
+        }
+      })
+      .catch((err) => {
+        console.log(err);
+      });
   }
 
   //get all users
@@ -114,63 +154,64 @@ class Users extends React.Component {
                 </thead>
                 <tbody>
                   {this.state.users.map((user, index) => (
-                    <tr key={index}>
-                      <td>{index + 1}</td>
-                      <td>
-                        <div className="d-flex align-items-center gap-3 cursor-pointer">
-                          <img
-                            src="assets/images/dummy.png"
-                            className="rounded-circle"
-                            width="44"
-                            height="44"
-                            alt=""
-                          />
-                          <div className="">
-                            <p className="mb-0">
-                              {user?.firstName} {user?.lastName}
-                            </p>
+                    <>
+                      <tr key={index}>
+                        <td>{index + 1}</td>
+                        <td>
+                          <div className="d-flex align-items-center gap-3 cursor-pointer">
+                            <img
+                              src="assets/images/dummy.png"
+                              className="rounded-circle"
+                              width="44"
+                              height="44"
+                              alt=""
+                            />
+                            <div className="">
+                              <p className="mb-0">
+                                {user?.firstName} {user?.lastName}
+                              </p>
+                            </div>
                           </div>
-                        </div>
-                      </td>
-                      <td>{user?.emailAddress}</td>
-                      <td>{user?.phoneNumber}</td>
-                      <td>{user?.status}</td>
-                      <td>
-                        <div className="table-actions d-flex align-items-center gap-3 fs-6">
-                          <a
-                            href="javascript:;"
-                            className="text-warning"
-                            data-bs-toggle="modal"
-                            data-bs-target="#editModal"
-                            title="Edit"
-                          >
-                            <i className="bi bi-pencil-fill"></i>
-                          </a>
-                          <a
-                            href="javascript:;"
-                            className="text-danger"
-                            data-bs-toggle="tooltip"
-                            data-bs-placement="bottom"
-                            title="Delete"
-                          >
-                            <i className="bi bi-trash-fill"></i>
-                          </a>
-                        </div>
-                      </td>
-                    </tr>
+                        </td>
+                        <td>{user?.emailAddress}</td>
+                        <td>{user?.phoneNumber}</td>
+                        <td>{user?.status}</td>
+                        <td>
+                          <div className="table-actions d-flex align-items-center gap-3 fs-6">
+                            <a
+                              href="javascript:;"
+                              className="text-success"
+                              data-bs-toggle="modal"
+                              data-bs-target={"#editModal" + index}
+                              title="Add Funds"
+                            >
+                              <i className="bi bi-piggy-bank-fill"></i>
+                            </a>
+                            <a
+                              href="javascript:;"
+                              className="text-danger"
+                              data-bs-toggle="tooltip"
+                              data-bs-placement="bottom"
+                              title="Delete"
+                            >
+                              <i className="bi bi-trash-fill"></i>
+                            </a>
+                          </div>
+                        </td>
+                      </tr>
+                      <Modal
+                        title="Fund User"
+                        id={"editModal" + index}
+                        buttonText="Add funds"
+                        onSubmit={this.onInviteUser}
+                        onChangeEmail={this.onChangeEmail}
+                        onChangeRole={this.onChangeRole}
+                        formEmail={user?.emailAddress}
+                      ></Modal>
+                    </>
                   ))}
                 </tbody>
               </table>
-              <Modal
-                title="Edit User"
-                id="editModal"
-                buttonText="Effect Role Change"
-                onSubmit={this.onInviteUser}
-                onChangeEmail={this.onChangeEmail}
-                onChangeRole={this.onChangeRole}
-                formEmail={"Thomas@gmail.com"}
-                formRole={this.state.formRole}
-              ></Modal>
             </div>
           </div>
         </div>

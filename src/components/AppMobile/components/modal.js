@@ -3,7 +3,9 @@ import React from "react";
 class Modal extends React.Component {
   constructor(props) {
     super(props);
-    this.state = {};
+    this.state = {
+      amount: 0,
+    };
   }
 
   render() {
@@ -34,7 +36,6 @@ class Modal extends React.Component {
                 <div className="col-12">
                   <label className="form-label">User Email</label>
                   <input
-                    onChange={(event) => this.props.onChangeEmail(event)}
                     type="email"
                     className="form-control"
                     value={this.props.formEmail}
@@ -42,24 +43,26 @@ class Modal extends React.Component {
                   />
                 </div>
                 <div className="col-12">
-                  <label className="form-label">Role</label>
-                  <select
-                    className="form-select mb-3"
-                    aria-label="Default select example"
-                    value={this.props.formRole}
-                    onChange={(event) => this.props.onChangeRole(event)}
-                  >
-                    <option selected=""> Select Role</option>
-                    <option value="1">Operator</option>
-                    <option value="2">Agent</option>
-                  </select>
+                  <label className="form-label">Amount</label>
+                  <input
+                    type="number"
+                    className="form-control"
+                    onChange={
+                      e => {
+                        this.setState({
+                          amount: e.target.value
+                        })
+                      }
+                    }
+                  />
                 </div>
               </form>
             </div>
             <div className="modal-footer">
               <button
                 onClick={(e) => {
-                  this.props.onSubmit(e);
+                  e.preventDefault()
+                  this.props.onSubmit(this.state.amount, this.props.formEmail);
                 }}
                 type="button"
                 className="btn btn-primary"
