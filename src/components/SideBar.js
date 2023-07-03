@@ -318,9 +318,21 @@ class SideBar extends React.Component {
                 </a>
               </li>
               <li>
+                <a href="/mobile/transactions">
+                  <i className="bi bi-circle"></i>
+                  Withdrawal Requests
+                </a>
+              </li>
+              <li>
                 <a href="/mobile/create-merchant">
                   <i className="bi bi-circle"></i>
                   Create Merchant
+                </a>
+              </li>
+              <li>
+                <a href="/mobile/daily-limit">
+                  <i className="bi bi-circle"></i>
+                  Daily Limit
                 </a>
               </li>
             </ul>
