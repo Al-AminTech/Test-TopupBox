@@ -61,7 +61,7 @@ class Modal extends React.Component {
             <div className="modal-footer">
               <button
                 onClick={(e) => {
-                  e.preventDefault()
+
                   this.props.onSubmit(this.state.amount, this.props.formEmail);
                 }}
                 type="button"
