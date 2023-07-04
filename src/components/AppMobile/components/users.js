@@ -6,8 +6,8 @@ import axios from "axios";
 import cookie from "react-cookies";
 import { WEB_BASE_URL } from "../../webbase";
 class Users extends React.Component {
-  constructor() {
-    super();
+  constructor(props) {
+    super(props);
     this.state = {
       userEmail: cookie.load("user"),
       token: cookie.load("token"),
@@ -203,7 +203,7 @@ class Users extends React.Component {
                         title="Fund User"
                         id={"editModal" + index}
                         buttonText="Add funds"
-                        onSubmit={this.onInviteUser}
+                        onSubmit={this.onFundUser}
                         onChangeEmail={this.onChangeEmail}
                         onChangeRole={this.onChangeRole}
                         formEmail={user?.emailAddress}
