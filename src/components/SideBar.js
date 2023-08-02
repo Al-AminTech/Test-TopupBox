@@ -318,7 +318,7 @@ class SideBar extends React.Component {
                 </a>
               </li>
               <li>
-                <a href="/mobile/transactions">
+                <a href="/mobile/withdrawals">
                   <i className="bi bi-circle"></i>
                   Withdrawal Requests
                 </a>
