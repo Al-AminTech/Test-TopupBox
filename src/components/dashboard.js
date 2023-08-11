@@ -9,6 +9,7 @@ import SignIn from "./signIn";
 import Transaction from "./transaction";
 import Mobile from "./AppMobile/mobileapp";
 import Enterprise from "./Enterprise/enterprise";
+import Vas from "./VAS/vas";
 
 class Dashboard extends React.Component {
   constructor(props) {
@@ -71,8 +72,13 @@ class Dashboard extends React.Component {
             key={4}
             render={(routerProps) => <Enterprise {...this.props}></Enterprise>}
           />
+          <Route
+            path="/vas"
+            key={4}
+            render={(routerProps) => <Vas {...this.props} ></Vas>}
+          />
         </Switch>
-      </div>
+      </div >
     );
   }
 }

@@ -290,7 +290,40 @@ class SideBar extends React.Component {
               </li>
             </ul>
           </li>
-
+          <li>
+            <a
+              href="void(0)"
+              onClick={(e) => {
+                e.preventDefault();
+              }}
+              className="has-arrow"
+            >
+              <div className="parent-icon">
+                <i className="bi bi-phone-vibrate-fill"></i>
+              </div>
+              <div className="menu-title">VAS - bills</div>
+            </a>
+            <ul className="submenu">
+              <li>
+                <a href="/vas/users">
+                  <i className="bi bi-circle"></i>
+                  List of Users
+                </a>
+              </li>
+              <li>
+                <a href="/vas/transactions">
+                  <i className="bi bi-circle"></i>
+                  Transactions
+                </a>
+              </li>
+              <li>
+                <a href="/vas/invoices">
+                  <i className="bi bi-circle"></i>
+                  Dealer Invoices
+                </a>
+              </li>
+            </ul>
+          </li>
           <li>
             <a
               href="void(0)"
