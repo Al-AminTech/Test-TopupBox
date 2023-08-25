@@ -71,7 +71,7 @@ class Users extends React.Component {
   //get all users
   getUsers() {
     axios
-      .get(WEB_BASE_URL + "/admin/get-vas-users-dealer", {
+      .get(WEB_BASE_URL + "/admin/vas-all-users", {
         headers: {
           authorization: this.state.token,
         },

@@ -4,12 +4,14 @@ import DatePicker from "react-datepicker";
 import cookie from "react-cookies";
 import "react-datepicker/dist/react-datepicker.css";
 import { WEB_BASE_URL } from "../../webbase";
+import queryString from "query-string";
 
 class Invoices extends React.Component {
-  constructor() {
-    super();
+  constructor(props) {
+    super(props);
+    const query = queryString.parse(this.props.location.search);
     this.state = {
-      someKey: "someValue",
+      dealer: query?.dealer?.replace(/ /g, "+") ? query.dealer.replace(/ /g, "+") : null,
       startDate: new Date(),
       endDate: new Date(),
       transactions: [],
@@ -30,7 +32,7 @@ class Invoices extends React.Component {
   //write a funtion to get the transactions
   getTransactions() {
     axios
-      .get(WEB_BASE_URL + "/admin/transaction-history", {
+      .get(WEB_BASE_URL + "/admin/vas-monthly-invoice", {
         headers: {
           authorization: this.state.token,
         },
@@ -85,13 +87,6 @@ class Invoices extends React.Component {
               </ol>
             </nav>
           </div>
-          <div className="ms-auto">
-            <div className="btn-group">
-              <button type="button" className="btn btn-primary">
-                Wallet Balance: &#8358;200
-              </button>
-            </div>
-          </div>
         </div>
 
         <div className="card">
@@ -99,7 +94,7 @@ class Invoices extends React.Component {
             <form className="row">
               <div className="row">
                 <div className="col-6">
-                  <label className="form-label">Transaction Date:</label>
+                  <label className="form-label">Generated Date:</label>
                   <DatePicker
                     selected={this.state.startDate}
                     onSelect={(date) => this.setStartDate(date)}
@@ -116,8 +111,8 @@ class Invoices extends React.Component {
                   >
                     <option selected=""> Select Status</option>
                     <option value="1">All</option>
-                    <option value="2">Used</option>
-                    <option value="3">Unused</option>
+                    <option value="2">Paid</option>
+                    <option value="3">Unpaid</option>
                   </select>
                 </div>
               </div>
@@ -173,11 +168,11 @@ class Invoices extends React.Component {
                 <thead>
                   <tr>
                     <th>ID</th>
-                    <th>User</th>
-                    <th>Type</th>
-                    <th>Transaction date</th>
-                    <th>Network</th>
+                    <th>Dealer name</th>
+                    <th>No of Merchants</th>
                     <th>Amount</th>
+                    <th>Date</th>
+                    <th>Status</th>
                   </tr>
                 </thead>
                 <tbody>

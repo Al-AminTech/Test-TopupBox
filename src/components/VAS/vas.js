@@ -23,19 +23,19 @@ class Vas extends React.Component {
                         exact
                         path="/vas/transactions"
                         key={2}
-                        render={(routerProps) => <Transaction></Transaction>}
+                        render={(routerProps) => <Transaction  {...routerProps}></Transaction>}
                     />
                     <Route
                         exact
                         path="/vas/users"
                         key={3}
-                        render={(routerProps) => <Users></Users>}
+                        render={(routerProps) => <Users  {...routerProps}></Users>}
                     />
                     <Route
                         exact
                         path="/vas/invoices"
                         key={4}
-                        render={(routerProps) => <Invoices></Invoices>}
+                        render={(routerProps) => <Invoices {...routerProps}></Invoices>}
                     />
                 </Switch>
             </div>
