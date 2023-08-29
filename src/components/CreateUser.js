@@ -34,7 +34,7 @@ class CreateUser extends React.Component {
         fullname: this.state.formName,
       };
       axios
-        .post(WEB_BASE_URL + "/api/v2/u1/unicard-invite-user", user, {
+        .post(WEB_BASE_URL + "/admin/invite-user", user, {
           headers: {
             authorization: this.state.token,
           },
@@ -170,8 +170,9 @@ class CreateUser extends React.Component {
                     required
                   >
                     <option selected=""> Select Role</option>
-                    <option value="1">Operator</option>
-                    <option value="2">Admin</option>
+                    <option value="TOPUPBOX_OPERATOR">TOPUPBOX_OPERATOR</option>
+                    <option value="TOPUPBOX_MANAGER">TOPUPBOX_MANAGER</option>
+                    <option value="TOPUPBOX_ADMIN">TOPUPBOX_ADMIN</option>
                   </select>
                 </div>
                 <div className="col-4">

@@ -48,7 +48,7 @@ class Users extends React.Component {
   }
 
   //set state for formRole
-  onChangeRole(event) {}
+  onChangeRole(event) { }
 
   componentDidMount() {
     this.getUsers();
@@ -78,7 +78,7 @@ class Users extends React.Component {
                   </a>
                 </li>
                 <li className="breadcrumb-item active" aria-current="page">
-                  All Users
+                  All Admin Users
                 </li>
               </ol>
             </nav>
@@ -117,7 +117,7 @@ class Users extends React.Component {
         <div className="card">
           <div className="card-body">
             <div className="d-flex align-items-center">
-              <h5 className="mb-0">All Users Under You</h5>
+              <h5 className="mb-0">All Admin Users</h5>
               <form className="ms-auto position-relative">
                 <div className="position-absolute top-50 translate-middle-y search-icon px-3">
                   <i className="bi bi-search"></i>

@@ -8,9 +8,6 @@ import cookie from "react-cookies";
 class AuthPage extends React.Component {
   constructor(props) {
     super(props);
-    //props.location.state.secret
-    //props.location.state.userEmailAddress
-    console.log(props);
     this.state = {
       history: this.props.history,
       otp: "",
@@ -86,7 +83,7 @@ class AuthPage extends React.Component {
     //axios post to sign in
     axios
       .post(
-        WEB_BASE_URL + "/api/v2/w2/validateTotp",
+        WEB_BASE_URL + "/admin/validateTotp",
         {
           totp: this.state.authCode,
         },
@@ -117,19 +114,8 @@ class AuthPage extends React.Component {
             });
           } else {
             this.saveCookies();
-
-            if (
-              this.state.description === "Please complete your registration"
-            ) {
-              this.props.navigate("/compliance", {
-                state: {
-                  token: this.state.token,
-                },
-              });
-            } else {
-              this.props.navigate("/");
-              this.props.navigate(0);
-            }
+            this.props.navigate("/");
+            this.props.navigate(0);
             return;
           }
         } else {
@@ -163,7 +149,7 @@ class AuthPage extends React.Component {
 
     //axios post to sign in
     axios
-      .get(WEB_BASE_URL + "/api/v2/w2/logical-forgot-pin", {
+      .get(WEB_BASE_URL + "/admin/forgot-pin", {
         headers: {
           authorization: this.state.token,
         },
@@ -238,7 +224,7 @@ class AuthPage extends React.Component {
                   <div className="col-lg-6">
                     <div className="card-body p-4 p-sm-5">
                       <h5 className="card-title">
-                        Logical - Two Factor Authentication
+                        Topupbox Admin - Two Factor Authentication
                       </h5>
                       <p>
                         <div></div>
@@ -246,7 +232,7 @@ class AuthPage extends React.Component {
                           Click here to download Google Authenticator
                         </a>
                       </p>
-                      <p>Account Email Address: {this.state.user}</p>
+                      <p>Account Name: {this.state.userName}</p>
                       <form
                         className="form-body"
                         onSubmit={(event) => {
@@ -256,7 +242,7 @@ class AuthPage extends React.Component {
                       >
                         <div className="row g-3">
                           <div className="col-12">
-                            {this.state.if2FA ? (
+                            {this.state.if2FA === true ? (
                               <></>
                             ) : (
                               <>
@@ -331,7 +317,7 @@ class AuthPage extends React.Component {
     );
   }
 
-  componentDidMount() {}
+  componentDidMount() { }
 }
 
 export default AuthPage;

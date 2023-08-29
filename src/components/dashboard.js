@@ -10,6 +10,8 @@ import Transaction from "./transaction";
 import Mobile from "./AppMobile/mobileapp";
 import Enterprise from "./Enterprise/enterprise";
 import Vas from "./VAS/vas";
+import CreateUser from "./CreateUser";
+import Users from "./users";
 
 class Dashboard extends React.Component {
   constructor(props) {
@@ -48,6 +50,18 @@ class Dashboard extends React.Component {
             path="/"
             key={1}
             render={(routerProps) => <Main {...this.props}></Main>}
+          />
+          <Route
+            exact
+            path="/invite-users"
+            key={1}
+            render={(routerProps) => <CreateUser {...this.props} ></CreateUser>}
+          />
+          <Route
+            exact
+            path="/view-users"
+            key={1}
+            render={(routerProps) => <Users {...this.props}></Users>}
           />
           <Route
             path="/logical"

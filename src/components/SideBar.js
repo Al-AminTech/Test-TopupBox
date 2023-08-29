@@ -413,7 +413,7 @@ class SideBar extends React.Component {
             </a>
             <ul className="submenu">
               <li>
-                <a href="/users">
+                <a href="/invite-users">
                   <i className="bi bi-circle"></i>
                   Invite Admin
                 </a>
