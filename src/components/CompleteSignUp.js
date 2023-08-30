@@ -234,7 +234,7 @@ class CompleteSignup extends React.Component {
                   </div>
                   <div className="col-lg-6">
                     <div className="card-body p-4 p-sm-5">
-                      <h5 className="card-title">Logical - Complete Sign Up</h5>
+                      <h5 className="card-title">Topupbox Admin - Complete Sign Up</h5>
                       <p className="card-text mb-2">Register to get started!</p>
                       {/* <p>Dealer Name: {this.state.dealer}</p> */}
                       <form
