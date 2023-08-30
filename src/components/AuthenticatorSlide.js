@@ -8,9 +8,6 @@ import cookie from "react-cookies";
 class AuthPage extends React.Component {
   constructor(props) {
     super(props);
-    //props.location.state.secret
-    //props.location.state.userEmailAddress
-    console.log(props);
     this.state = {
       history: this.props.history,
       otp: "",
@@ -48,35 +45,22 @@ class AuthPage extends React.Component {
     });
   };
 
-  saveCookies = () => {
-    cookie.save("token", this.state.token, {
+  saveCookies = (token, user) => {
+    cookie.save("tokenAdmin", token, {
       path: "/",
       expires: new Date(Date.now() + 60 * 27 * 1000),
     });
-    cookie.save("user", this.state.user, {
+    cookie.save("token", token, {
       path: "/",
       expires: new Date(Date.now() + 60 * 27 * 1000),
     });
-    cookie.save("dealerId", this.state.dealerId, {
+    cookie.save("userAdmin", user, {
       path: "/",
       expires: new Date(Date.now() + 60 * 27 * 1000),
     });
-    cookie.save("userName", this.state.userName, {
-      path: "/",
-      expires: new Date(Date.now() + 60 * 27 * 1000),
-    });
-    cookie.save("userRole", this.state.userRole, {
-      path: "/",
-      expires: new Date(Date.now() + 60 * 27 * 1000),
-    });
-    cookie.save("sidebar", this.state.sideBar, {
-      path: "/",
-      expires: new Date(Date.now() + 60 * 27 * 1000),
-    });
-    cookie.save("description", this.state.description, {
-      path: "/",
-      expires: new Date(Date.now() + 60 * 27 * 1000),
-    });
+    this.state.history.push("/");
+
+    return;
   };
 
   onSubmit = (event) => {
@@ -86,7 +70,7 @@ class AuthPage extends React.Component {
     //axios post to sign in
     axios
       .post(
-        WEB_BASE_URL + "/api/v2/w2/validateTotp",
+        WEB_BASE_URL + "/admin/validateTotp",
         {
           totp: this.state.authCode,
         },
@@ -107,30 +91,14 @@ class AuthPage extends React.Component {
             this.state.comingFrom === "verifyEmail" ||
             this.state.comingFrom === "complete-Signup"
           ) {
-            this.props.navigate("/success-Page", {
-              state: {
-                secret: this.state.secret,
-                token: this.state.token,
-                if2FA: false,
-                comingFrom: "verifyEmail",
-              },
+            this.props.history.push("/successPage", {
+              secret: this.state.secret,
+              token: this.state.token,
+              if2FA: false,
+              comingFrom: "verifyEmail",
             });
           } else {
-            this.saveCookies();
-
-            if (
-              this.state.description === "Please complete your registration"
-            ) {
-              this.props.navigate("/compliance", {
-                state: {
-                  token: this.state.token,
-                },
-              });
-            } else {
-              this.props.navigate("/");
-              this.props.navigate(0);
-            }
-            return;
+            this.saveCookies(this.state.token, this.state.user);
           }
         } else {
           console.log({
@@ -160,10 +128,10 @@ class AuthPage extends React.Component {
   onResetPin = (event) => {
     event.preventDefault();
     const id = toast.loading("Please wait...");
-
+    console.log(this.state.token)
     //axios post to sign in
     axios
-      .get(WEB_BASE_URL + "/api/v2/w2/logical-forgot-pin", {
+      .post(WEB_BASE_URL + "/admin/forgot-pin", {}, {
         headers: {
           authorization: this.state.token,
         },
@@ -177,13 +145,12 @@ class AuthPage extends React.Component {
             type: "success",
             isLoading: false,
           });
+          console.log(res.data)
 
-          this.props.navigate("/resetPin", {
-            state: {
-              token: this.state.token,
-              requestID: res.data.data.requestId,
-              userEmailAddress: this.state.formEmail,
-            },
+          this.props.history.push("/resetPin", {
+            token: this.state.token,
+            requestID: res.data.data.requestId,
+            userEmailAddress: this.state.formEmail,
           });
         } else {
           console.log(res);
@@ -238,7 +205,7 @@ class AuthPage extends React.Component {
                   <div className="col-lg-6">
                     <div className="card-body p-4 p-sm-5">
                       <h5 className="card-title">
-                        Logical - Two Factor Authentication
+                        Topupbox Admin - Two Factor Authentication
                       </h5>
                       <p>
                         <div></div>
@@ -246,7 +213,7 @@ class AuthPage extends React.Component {
                           Click here to download Google Authenticator
                         </a>
                       </p>
-                      <p>Account Email Address: {this.state.user}</p>
+                      <p>Account Name: {this.state.userName}</p>
                       <form
                         className="form-body"
                         onSubmit={(event) => {
@@ -256,7 +223,7 @@ class AuthPage extends React.Component {
                       >
                         <div className="row g-3">
                           <div className="col-12">
-                            {this.state.if2FA ? (
+                            {this.state.if2FA === true ? (
                               <></>
                             ) : (
                               <>
@@ -331,7 +298,7 @@ class AuthPage extends React.Component {
     );
   }
 
-  componentDidMount() {}
+  componentDidMount() { }
 }
 
 export default AuthPage;

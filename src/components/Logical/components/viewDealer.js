@@ -175,18 +175,30 @@ class ViewDealer extends React.Component {
                             title="ReInvite Dealer"
                             data-bs-original-title="Reprint"
                             aria-label="Reprint"
-                            onClick={(e) => this.reInvite(user?.businessEmail)}
+                            onClick={(e) => {
+
+                            }}
                           >
                             <i class="bi  bi-arrow-repeat"></i>
+                          </a>
+                          <a
+                            href="javascript:void(0);"
+                            class="text-success mx-2"
+                            title="Get Reports"
+                            data-bs-original-title="Reports"
+                            aria-label="Report"
+                            onClick={(e) => { }}
+                          >
+                            <i class="bi bi-bar-chart-fill"></i>
                           </a>
                           <a
                             href="javascript:;"
                             className="text-danger"
                             data-bs-toggle="tooltip"
                             data-bs-placement="bottom"
-                            title="Delete"
+                            title="Disable"
                           >
-                            <i className="bi bi-trash-fill"></i>
+                            <i className="bi bi-x-circle-fill"></i>
                           </a>
                         </div>
                       </td>

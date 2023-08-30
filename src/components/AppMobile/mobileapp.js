@@ -4,6 +4,7 @@ import { Route, Switch } from "react-router-dom";
 import CreateMerchant from "./components/createMerchant";
 import Transaction from "./components/transaction";
 import Users from "./components/users";
+import Withdrawals from "./components/withdrawals";
 
 class Mobile extends React.Component {
     constructor() {
@@ -35,7 +36,12 @@ class Mobile extends React.Component {
                         key={4}
                         render={(routerProps) => <CreateMerchant></CreateMerchant>}
                     />
-
+                    <Route
+                        exact
+                        path="/mobile/withdrawals"
+                        key={4}
+                        render={(routerProps) => <Withdrawals></Withdrawals>}
+                    />
                 </Switch>
             </div>
         );

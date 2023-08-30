@@ -15,6 +15,24 @@ class Transaction extends React.Component {
       transactions: [],
       fundingHistory: [],
       token: cookie.load("token"),
+      networks: [
+        {
+          id: 1,
+          name: "MTN"
+        },
+        {
+          id: 2,
+          name: "9Mobile"
+        },
+        {
+          id: 3,
+          name: "Glo"
+        },
+        {
+          id: 4,
+          name: "Airtel"
+        },
+      ]
     };
     //binding this to event-handler functions
     this.setStartDate = this.setStartDate.bind(this);
@@ -40,7 +58,7 @@ class Transaction extends React.Component {
         //check if data isnt null
         if (res.data.data !== null) {
           this.setState({
-            transactions: res.data.data.data,
+            transactions: res.data.data.data?.reverse(),
             fundingHistory: res.data.data.data2,
           });
         }
@@ -173,11 +191,11 @@ class Transaction extends React.Component {
                 <thead>
                   <tr>
                     <th>ID</th>
-                    <th>User</th>
-                    <th>Type</th>
-                    <th>Transaction date</th>
+                    <th>Username</th>
                     <th>Network</th>
                     <th>Amount</th>
+                    <th>Type</th>
+                    <th>Transaction date</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -185,11 +203,11 @@ class Transaction extends React.Component {
                     this.state.transactions.map((transaction, index) => (
                       <tr key={index}>
                         <td>{transaction?.id}</td>
-                        <td>{transaction?.narration?.split("/")[3]}</td>
+                        <td>{transaction?.username}</td>
+                        <td>{this.state.networks.find(item => item.id == transaction?.narration?.split("/")[1])?.name}</td>
+                        <td>NGN {transaction?.amount}</td>
                         <td>{transaction?.transType == "C" ? "Credit" : "Debit"}</td>
                         <td>{transaction?.createdDate.split("T")[0]}</td>
-                        <td>{transaction?.network}</td>
-                        <td>NGN {transaction?.amount}</td>
                       </tr>
                     ))
                   }

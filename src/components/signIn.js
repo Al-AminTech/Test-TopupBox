@@ -8,6 +8,7 @@ import { WEB_BASE_URL } from "./webbase";
 class SignIn extends React.Component {
   constructor(props) {
     super(props);
+    console.log(this.props.history)
     this.state = {
       history: this.props.history,
       formEmail: "",
@@ -64,18 +65,52 @@ class SignIn extends React.Component {
 
         console.log(res);
         if (iflog) {
-          this.saveCookies(res.data.data.token, this.state.formEmail);
-          toast.update(id, {
-            render: "Successfully Signed In",
-            type: "success",
-            isLoading: false,
-          });
+          if (!res.data.data.using2fa) {
+            axios
+              .get(WEB_BASE_URL + "/admin/setup-2fa", {
+                headers: {
+                  Authorization: res.data.data.token,
+                },
+              })
+              .then((res_fa) => {
+                console.log(res_fa)
+                this.props.history.push("/authenticate", {
+                  secret: res_fa.data.data.qrCode,
+                  token: res.data.data.token,
+                  if2FA: res.data.data.using2fa,
+                  user: res_fa.data.data.username,
+                  dealerId: res.data.data.dealerId,
+                  userRole: res.data.data.userRole,
+                  comingFrom: "Login",
+                  userName:
+                    res.data.data.firstName + " " + res.data.data.lastName,
+                });
+              });
+          } else {
+            this.props.history.push("/authenticate", {
+              secret: res.data.data.qrCode,
+              token: res.data.data.token,
+              if2FA: res.data.data.using2fa,
+              user: res.data.data.username,
+              dealerId: res.data.data.dealerId,
+              userRole: res.data.data.userRole,
+              comingFrom: "Login",
+              userName:
+                res.data.data.firstName + " " + res.data.data.lastName,
+            });
+          }
+          // this.saveCookies(res.data.data.token, this.state.formEmail);
+          // toast.update(id, {
+          //   render: "Successfully Signed In",
+          //   type: "success",
+          //   isLoading: false,
+          // });
 
-          //reload page after 1 second
-          setTimeout(() => {
-            toast.dismiss(id);
-            window.location.reload();
-          }, 2000);
+          // //reload page after 1 second
+          // setTimeout(() => {
+          //   toast.dismiss(id);
+          //   window.location.reload();
+          // }, 2000);
 
         } else {
           console.log({
