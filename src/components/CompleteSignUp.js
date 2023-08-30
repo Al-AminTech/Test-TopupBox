@@ -58,7 +58,6 @@ class CompleteSignup extends React.Component {
     const id = toast.loading("Please wait...");
     axios
       .post(WEB_BASE_URL + "/admin/complete-signup", {
-        businessName: this.state.businessName,
         password: this.state.formPassword,
         phoneNumber: this.state.formPhone,
         uuid: this.state.uuid,
@@ -245,25 +244,6 @@ class CompleteSignup extends React.Component {
                         }}
                       >
                         <div className="row g-3">
-                          <div
-                            className="col-12"
-                            styles={{ marginTop: 10 + "px" }}
-                          >
-                            <div className="ms-auto position-relative">
-                              <div className="position-absolute top-50 translate-middle-y search-icon px-3">
-                                <i className="bi bi-person-circle"></i>
-                              </div>
-                              <input
-                                className="form-control radius-30 ps-5"
-                                id="inputName"
-                                type="text"
-                                placeholder="Business Name"
-                                onChange={this.onChangeBusinessName}
-                                value={this.state.businessName}
-                                required
-                              />
-                            </div>
-                          </div>
                           <div
                             className="col-12"
                             styles={{ marginTop: 10 + "px" }}
