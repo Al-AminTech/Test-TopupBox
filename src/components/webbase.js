@@ -1,11 +1,13 @@
 let origin = window.origin;
 console.log(origin);
-var WEB_BASE_URL = "";
-if (origin === "http://localhost:3000") {
-  WEB_BASE_URL = origin;
-} else {
-  WEB_BASE_URL = origin + "/api";
-}
+var WEB_BASE_URL, UNIFIED_BASE_URL, LOGICAL_BASE_URL, CLIQ_BASE_URL, VAS_BASE_URL = "";
 
-module.exports = { WEB_BASE_URL };
+WEB_BASE_URL = origin + "/admin";
+UNIFIED_BASE_URL = origin + "/api";
+LOGICAL_BASE_URL = origin + "/logical";
+CLIQ_BASE_URL = origin + "/cliq";
+VAS_BASE_URL = origin + "/vas";
+
+
+module.exports = { WEB_BASE_URL, UNIFIED_BASE_URL, LOGICAL_BASE_URL, CLIQ_BASE_URL, VAS_BASE_URL };
 
