@@ -4,7 +4,7 @@ import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import axios from "axios";
 import cookie from "react-cookies";
-import { WEB_BASE_URL } from "../../webbase";
+import { UNIFIED_BASE_URL, WEB_BASE_URL } from "../../webbase";
 class ViewDealer extends React.Component {
   constructor() {
     super();
@@ -60,7 +60,7 @@ class ViewDealer extends React.Component {
   //get all users
   getUsers() {
     axios
-      .get(WEB_BASE_URL + "/admin/get-logical-dealer", {
+      .get(UNIFIED_BASE_URL + "/manage/get-dealer", {
         headers: {
           authorization: this.state.token,
         },
@@ -69,7 +69,7 @@ class ViewDealer extends React.Component {
         console.log(res.data);
         if (res.data.status === "2000") {
           this.setState({
-            users: res.data.data.data,
+            users: res.data.data,
           });
         } else {
           toast.error(res.data.description);

@@ -86,10 +86,11 @@ class Dashboard extends React.Component {
             key={4}
             render={(routerProps) => <Enterprise {...this.props}></Enterprise>}
           />
+
           <Route
-            path="/vas"
-            key={4}
-            render={(routerProps) => <Vas {...this.props} ></Vas>}
+            path="/bills"
+            key={30}
+            render={(routerProps) => <Vas {...this.props}></Vas>}
           />
         </Switch>
       </div >

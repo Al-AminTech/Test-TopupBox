@@ -305,19 +305,19 @@ class SideBar extends React.Component {
             </a>
             <ul className="submenu">
               <li>
-                <a href="/vas/users">
+                <a href="/bills/users">
                   <i className="bi bi-circle"></i>
                   List of Users
                 </a>
               </li>
               <li>
-                <a href="/vas/transactions">
+                <a href="/bills/transactions">
                   <i className="bi bi-circle"></i>
                   Transactions
                 </a>
               </li>
               <li>
-                <a href="/vas/invoices">
+                <a href="/bills/invoices">
                   <i className="bi bi-circle"></i>
                   Dealer Invoices
                 </a>

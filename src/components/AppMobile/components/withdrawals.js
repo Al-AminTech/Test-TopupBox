@@ -3,7 +3,7 @@ import React from "react";
 import DatePicker from "react-datepicker";
 import cookie from "react-cookies";
 import "react-datepicker/dist/react-datepicker.css";
-import { WEB_BASE_URL } from "../../webbase";
+import { CLIQ_BASE_URL, WEB_BASE_URL } from "../../webbase";
 import TransferModal from "./TransferModal";
 
 class Withdrawals extends React.Component {
@@ -31,17 +31,17 @@ class Withdrawals extends React.Component {
   //write a funtion to get the transactions
   getTransactions() {
     axios
-      .get(WEB_BASE_URL + "/admin/list-transfers?from=&to=", {
+      .get(CLIQ_BASE_URL + "/api/v3/w3/list-transfers?from=&to=", {
         headers: {
           authorization: this.state.token,
         },
       })
       .then((res) => {
-        console.log(res.data.data.data);
+        console.log(res.data.data);
         //check if data isnt null
-        if (res.data.data.data.data !== null) {
+        if (res.data.data !== null) {
           this.setState({
-            transactions: res.data.data.data,
+            transactions: res.data.data,
           });
         }
         else {

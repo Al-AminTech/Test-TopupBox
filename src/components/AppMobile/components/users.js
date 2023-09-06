@@ -4,7 +4,7 @@ import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import axios from "axios";
 import cookie from "react-cookies";
-import { WEB_BASE_URL } from "../../webbase";
+import { CLIQ_BASE_URL, WEB_BASE_URL } from "../../webbase";
 class Users extends React.Component {
   constructor(props) {
     super(props);
@@ -71,7 +71,7 @@ class Users extends React.Component {
   //get all users
   getUsers() {
     axios
-      .get(WEB_BASE_URL + "/admin/get-mobile-users-dealer", {
+      .get(CLIQ_BASE_URL + "/api/v3/w3/get-all-users", {
         headers: {
           authorization: this.state.token,
         },
@@ -79,7 +79,7 @@ class Users extends React.Component {
       .then((res) => {
         console.log(res.data);
         this.setState({
-          users: res.data.data.data,
+          users: res.data.data,
         });
       })
       .catch((err) => {
