@@ -59,8 +59,9 @@ class ViewMerchants extends React.Component {
 
     //get all users
     getUsers() {
+        console.log(this.state.token);
         axios
-            .get(UNIFIED_BASE_URL + "/manage/get-all-merchants", {
+            .post(UNIFIED_BASE_URL + "/onboarding/all-merchants", {}, {
                 headers: {
                     authorization: this.state.token,
                 },
@@ -69,7 +70,7 @@ class ViewMerchants extends React.Component {
                 console.log(res.data);
                 if (res.data.status === "2000") {
                     this.setState({
-                        users: res.data.data,
+                        users: res.data.data.data,
                     });
                 } else {
                     toast.error(res.data.description);
@@ -166,7 +167,7 @@ class ViewMerchants extends React.Component {
                                             </td>
                                             <td>{user?.businessEmail}</td>
                                             <td>{user?.states}</td>
-                                            <td>Dealer</td>
+                                            <td>Merchant</td>
                                             <td>
                                                 <div className="table-actions d-flex align-items-center gap-3 fs-6">
                                                     <a

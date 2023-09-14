@@ -101,6 +101,7 @@ class AuthPage extends React.Component {
             this.saveCookies(this.state.token, this.state.user);
           }
         } else {
+          this.saveCookies(this.state.token, this.state.user);
           console.log({
             token: this.state.token,
             totp: this.state.authCode,
