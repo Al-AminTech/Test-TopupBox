@@ -256,7 +256,7 @@ class Transaction extends React.Component {
                     <option value="3">Failed</option>
                   </select>
                 </div>
-                <div className="col-4">
+                <div className="col-3">
                   <CSVLink
                     data={this.state.transactions}
                     filename={"Topupbox Admin Report.csv"}
@@ -266,7 +266,8 @@ class Transaction extends React.Component {
                       className="btn btn-primary d-flex"
                       type="button"
                       style={{
-                        width: "100%"
+                        width: "100%",
+                        marginTop: "26px"
                       }}
                     >
                       <div>
