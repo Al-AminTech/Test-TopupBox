@@ -23,12 +23,7 @@ class Enterprise extends React.Component {
                         key={40}
                         render={(routerProps) => <Transactions></Transactions>}
                     />
-                    <Route
-                        exact
-                        path="/enterprise/failed-transactions"
-                        key={41}
-                        render={(routerProps) => <FailedTransactions></FailedTransactions>}
-                    />
+
                     <Route
                         exact
                         path="/enterprise/switch-ratio"

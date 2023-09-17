@@ -215,12 +215,6 @@ class SideBar extends React.Component {
                   Transactions
                 </a>
               </li>
-              <li>
-                <a href="/enterprise/failed-transactions">
-                  <i className="bi bi-circle"></i>
-                  Failed Transactions
-                </a>
-              </li>
             </ul>
           </li>
           <li>
