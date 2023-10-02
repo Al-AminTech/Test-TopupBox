@@ -54,4 +54,17 @@ module.exports = function (app) {
       },
     })
   );
+
+  app.use(
+    createProxyMiddleware('/enterpriseAPI', {
+      target: 'https://sandbox-api.topupbox.com/services', // API endpoint 1
+      changeOrigin: true,
+      pathRewrite: {
+        '^/enterpriseAPI': '',
+      },
+      headers: {
+        Connection: 'keep-alive',
+      },
+    })
+  );
 };

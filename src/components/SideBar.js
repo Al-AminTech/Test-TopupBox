@@ -246,13 +246,13 @@ class SideBar extends React.Component {
               <li>
                 <a href="/enterprise/switch-ratio">
                   <i className="bi bi-circle"></i>
-                  Switch dealer
+                  Switch and Ratio dealer
                 </a>
               </li>
               <li>
-                <a href="/enterprise/ratio">
+                <a href="/enterprise/dealercommissons">
                   <i className="bi bi-circle"></i>
-                  Ratio Dealer
+                  Dealer commissions
                 </a>
               </li>
             </ul>

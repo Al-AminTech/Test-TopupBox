@@ -5,41 +5,68 @@ import "react-toastify/dist/ReactToastify.css";
 import axios from "axios";
 import cookie from "react-cookies";
 import Switch from "react-switch";
-import { UNIFIED_BASE_URL, WEB_BASE_URL } from "../../webbase";
+import { ENTERPRISE_URL, UNIFIED_BASE_URL, WEB_BASE_URL } from "../../webbase";
 class Switche extends React.Component {
   constructor() {
     super();
     this.state = {
       userEmail: cookie.load("useAdmin"),
       token: cookie.load("tokenAdmin"),
+      ratios: [],
+      checked: false,
       users: [],
-      checked: false
+      selectedDealer1: "",
+      selectedDealer2: "",
+      dealer2Ratio: 1,
+      dealer1Ratio: 1,
+      network: [
+        { id: 1, name: "MTN" },
+        { id: 2, name: "Airtel" },
+        { id: 3, name: "Glo" },
+        { id: 4, name: "9mobile" },
+      ],
+
     };
-    console.log(this.state.token);
-    this.onInviteUser = this.onInviteUser.bind(this);
-    this.getUsers = this.getUsers.bind(this);
-    this.onChangeRole = this.onChangeRole.bind(this);
-    this.handleChange = this.handleChange.bind(this);
+    this.getRatios = this.getRatios.bind(this);
+    this.getDealers = this.getDealers.bind(this);
+    this.onSubmit = this.onSubmit.bind(this);
   }
 
-  handleChange(checked) {
-    this.setState({ checked });
-  }
 
-  onInviteUser(event) {
+
+  onSubmit = (event) => {
     event.preventDefault();
-    if (this.state.formEmail !== "" && this.state.formRole !== "") {
-      toast.success("User Role Edited!!!");
-    } else {
-      toast.error("User Role Edit failed!!!");
+    const data = {
+      dealerId: this.state.selectedDealer1 + "," + this.state.selectedDealer2,
+      telconame: this.state.selectedNetwork,
+      merchantId: this.state.merchantId,
+      dealer1Ratio: this.state.dealer1Ratio,
     }
-  }
 
+    axios
+      .post(ENTERPRISE_URL + "/manage/switch-or-ratio-dealer", data, {
+        headers: {
+          authorization: this.state.token,
+        },
+      })
+      .then((res) => {
+        console.log(res.data);
+        if (res.data.status === "2000") {
+          toast.success(res.data.description);
+          this.getRatios();
+        } else {
+          toast.error(res.data.description);
+        }
+      })
+      .catch((err) => {
+        console.log(err);
+      });
+  };
 
   //get all users
-  getUsers() {
+  getRatios() {
     axios
-      .get(UNIFIED_BASE_URL + "/manage/get-dealer", {
+      .get(ENTERPRISE_URL + "/manage/get-dealer-router-config", {
         headers: {
           authorization: this.state.token,
         },
@@ -48,7 +75,7 @@ class Switche extends React.Component {
         console.log(res.data);
         if (res.data.status === "2000") {
           this.setState({
-            users: res.data.data,
+            ratios: res.data.data,
           });
         } else {
           toast.error(res.data.description);
@@ -59,11 +86,32 @@ class Switche extends React.Component {
       });
   }
 
-  //set state for formRole
-  onChangeRole(event) { }
+  getDealers() {
+    axios
+      .get(WEB_BASE_URL + "/admin/get-logical-dealer", {
+        headers: {
+          authorization: this.state.token,
+        },
+      })
+      .then((res) => {
+        console.log(res.data);
+        if (res.data.status === "2000") {
+          this.setState({
+            users: res.data.data.data,
+            selectedDealer1: res.data.data.data[0].dealerId
+          });
+        } else {
+          toast.error(res.data.description);
+        }
+      })
+      .catch((err) => {
+        console.log(err);
+      });
+  }
 
   componentDidMount() {
-    this.getUsers();
+    this.getRatios();
+    this.getDealers();
   }
 
   render() {
@@ -90,83 +138,197 @@ class Switche extends React.Component {
                   </a>
                 </li>
                 <li className="breadcrumb-item active" aria-current="page">
-                  All Dealers
+                  All Dealer Ratios
                 </li>
               </ol>
             </nav>
           </div>
           <div className="ms-auto"></div>
         </div>
+
         <div className="card">
           <div className="card-body">
-            <div className="d-flex align-items-center">
-              <h5 className="mb-0">All Users Under You</h5>
-              <form className="ms-auto position-relative">
-                <div className="position-absolute top-50 translate-middle-y search-icon px-3">
-                  <i className="bi bi-search"></i>
+            <form className="row">
+              <div className="row">
+
+                <div className="col-lg-3 col-6 col-md-3">
+                  <label className="form-label">Dealer</label>
+                  <select
+                    className="form-select"
+                    value={this.state.selectedDealer1}
+                    onChange={(event) => {
+                      this.setState({
+                        selectedDealer1: event.target.value,
+                      });
+                    }}
+                  >
+                    {
+                      this.state.users.map((user, index) => (
+                        <option key={index} value={user?.dealerId}>{user?.dealerId}</option>
+                      ))
+                    }
+                  </select>
                 </div>
-                <input
-                  className="form-control ps-5"
-                  type="text"
-                  placeholder="search"
-                />
-              </form>
+
+                <div className="col-lg-3 col-6 col-md-3">
+                  <label className="form-label">Dealer2</label>
+                  <select
+                    className="form-select"
+                    value={this.state.selectedDealer2}
+                    defaultValue={null}
+                    onChange={(event) => {
+                      this.setState({
+                        selectedDealer2: event.target.value,
+                      });
+                    }}
+                  >
+                    <option value={"None"}>None</option>
+                    {
+                      this.state.users.map((user, index) => (
+                        <option key={index} value={user?.dealerId}>{user?.dealerId}</option>
+                      ))
+                    }
+                  </select>
+                </div>
+
+                <div className="col-3">
+                  <label className="form-label">Network</label>
+                  <select
+                    className="form-select "
+                    aria-label="Default select example"
+                    value={this.state.selectedNetwork}
+                    onChange={(event) => {
+                      this.setState({
+                        selectedNetwork: event.target.value
+                      })
+                    }}
+                  >
+                    {
+                      this.state.network.map((network, index) => (
+                        <option key={index} value={network.id}>{network.name}</option>
+                      ))
+                    }
+                  </select>
+                </div>
+
+                <div className="col-3">
+                  <label className="form-label">Merchant ID</label>
+                  <input
+                    type="text"
+                    className="form-control"
+                    placeholder="Merchant ID"
+                    value={this.state.merchantId}
+                    onChange={(event) => {
+                      this.setState({
+                        merchantId: event.target.value
+                      })
+                    }}
+                  />
+                </div>
+              </div>
+              <div className="row">
+                <div className="col-3 mt-3">
+                  <label className="form-label">Dealer 1 Ratio:</label>
+                  <input
+                    type="text"
+                    className="form-control"
+                    placeholder="Merchant ID"
+                    value={this.state.dealer1Ratio}
+                    onChange={(event) => {
+                      this.setState({
+                        dealer1Ratio: event.target.value
+                      })
+                    }}
+                  />
+                </div>
+                <div className="col-3 mt-3">
+                  <label className="form-label">Dealer 2 Ratio:</label>
+                  <input
+                    type="text"
+                    className="form-control"
+                    placeholder="Merchant ID"
+                    value={this.state.dealer2Ratio}
+                    onChange={(event) => {
+                      this.setState({
+                        dealer2Ratio: event.target.value
+                      })
+                    }}
+                  />
+                </div>
+                <div className="col-3"
+                  style={{
+                    marginTop: "2.7rem"
+                  }}>
+                  <button
+                    className="btn btn-primary d-flex"
+                    type="button"
+                    style={{
+                      width: "100%"
+                    }}
+                    onClick={(event) => {
+                      event.preventDefault();
+                      this.onSubmit(event)
+                    }}
+                  >
+                    <div className="mx-1">
+                      Effect Ratio</div>
+                  </button>
+
+                </div>
+
+              </div>
+            </form>
+          </div>
+        </div >
+
+        <div className="card">
+          <div className="card-header py-3">
+            <div className="row g-3">
+
+              <div className="col-lg-2 col-6 col-md-3">
+                <select className="form-select">
+                  <option>Show 10</option>
+                  <option>Show 30</option>
+                  <option>Show 50</option>
+                </select>
+              </div>
             </div>
-            <div className="table-responsive mt-3">
-              <table className="table align-middle">
-                <thead className="table-secondary">
+          </div>
+          <div class="card-body">
+            <div class="table-responsive">
+              <table
+                id="example"
+                class="table table-striped table-bordered"
+                style={{ width: "100%" }}
+              >
+                <thead>
                   <tr>
-                    <th>#</th>
-                    <th>Name</th>
-                    <th>Email</th>
-                    <th>Wallet</th>
-                    <th>State</th>
-                    <th>Role</th>
-                    <th>Route status</th>
+                    <th>ID</th>
+                    <th>Dealer 1</th>
+                    <th>Dealer 2</th>
+                    <th>Network</th>
+                    <th>Merchant ID</th>
+                    <th>Transaction date</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {this.state.users.map((user, index) => (
-                    <tr key={index}>
-                      <td>{index + 1}</td>
-                      <td>
-                        <div className="d-flex align-items-center gap-3 cursor-pointer">
-                          <img
-                            src="assets/images/dummy.png"
-                            className="rounded-circle"
-                            width="44"
-                            height="44"
-                            alt=""
-                          />
-                          <div className="">
-                            <p className="mb-0"></p>
-                            {user.dealerName}
-                          </div>
-                        </div>
-                      </td>
-                      <td>{user?.businessEmail}</td>
-                      <td></td>
-                      <td>{user?.states}</td>
-                      <td>Dealer</td>
-                      <td>
-                        <div className="table-actions d-flex align-items-center gap-3 fs-6">
-                          <Switch onChange={this.handleChange} checked={user?.activeStatus} checkedIcon={false} uncheckedIcon={false} />
-                        </div>
-                      </td>
-                    </tr>
-                  ))}
+                  {
+                    this.state.ratios.map((user, index) => {
+                      return (
+                        <tr>
+                          <td>{index + 1}</td>
+                          <td>{user.dealerId.split(",")[0]}</td>
+                          <td>{user.dealerId.split(",")[1] ? user.dealerId.split(",")[1] : "None"}</td>
+                          <td>{user.telcoName}</td>
+                          <td>{user.merchantId}</td>
+                          <td>{user?.transaction_date}</td>
+                        </tr>
+                      );
+                    }
+                    )
+                  }
                 </tbody>
               </table>
-              <Modal
-                title="Edit User"
-                id="editModal"
-                buttonText="Effect Role Change"
-                onSubmit={this.onInviteUser}
-                onChangeEmail={this.onChangeEmail}
-                onChangeRole={this.onChangeRole}
-                formEmail={"Thomas@gmail.com"}
-                formRole={this.state.formRole}
-              ></Modal>
             </div>
           </div>
         </div>
