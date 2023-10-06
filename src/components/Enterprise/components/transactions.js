@@ -94,7 +94,6 @@ class Transaction extends React.Component {
 
     setEndDate(date) {
         let datew = this.makeShortDate(date);
-
         this.setState({
             endDate: date,
             toDate: datew,
