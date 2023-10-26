@@ -333,6 +333,12 @@ class SideBar extends React.Component {
             </a>
             <ul className="submenu">
               <li>
+                <a href="/mobile/whitelabel-requests">
+                  <i className="bi bi-circle"></i>
+                  Whitelabel Requests
+                </a>
+              </li>
+              <li>
                 <a href="/mobile/users">
                   <i className="bi bi-circle"></i>
                   List of Users

@@ -91,7 +91,7 @@ class Transaction extends React.Component {
         },
       })
       .then((res) => {
-        //console.log(res.data)
+        console.log(res.data)
         if (res.data.description === "No data available") {
         }
         else {
@@ -255,6 +255,27 @@ class Transaction extends React.Component {
                     <option value="2">Success</option>
                     <option value="3">Failed</option>
                   </select>
+                </div>
+                <div className="col-3">
+                  <CSVLink
+                    data={this.state.transactions}
+                    filename={"Topupbox Admin Report.csv"}
+                    target="_blank"
+                  >
+                    <button
+                      className="btn btn-primary d-flex"
+                      type="button"
+                      style={{
+                        width: "100%",
+                        marginTop: "26px"
+                      }}
+                    >
+                      <div>
+                        <i class="bi bi-cloud-arrow-down-fill"></i>
+                      </div>
+                      <div className="mx-1">Export report as CSV</div>
+                    </button>
+                  </CSVLink>
                 </div>
                 <div className="col-3">
                   <CSVLink
