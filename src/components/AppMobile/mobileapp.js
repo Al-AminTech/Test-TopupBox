@@ -5,6 +5,7 @@ import CreateMerchant from "./components/createMerchant";
 import Transaction from "./components/transaction";
 import Users from "./components/users";
 import Withdrawals from "./components/withdrawals";
+import WhiteLabelRequests from "./components/whitelabelRequests";
 
 class Mobile extends React.Component {
     constructor() {
@@ -23,6 +24,12 @@ class Mobile extends React.Component {
                         path="/mobile/transactions"
                         key={2}
                         render={(routerProps) => <Transaction></Transaction>}
+                    />
+                    <Route
+                        exact
+                        path="/mobile/whitelabel-requests"
+                        key={3}
+                        render={(routerProps) => <WhiteLabelRequests></WhiteLabelRequests>}
                     />
                     <Route
                         exact
