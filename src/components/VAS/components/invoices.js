@@ -3,7 +3,7 @@ import React from "react";
 import DatePicker from "react-datepicker";
 import cookie from "react-cookies";
 import "react-datepicker/dist/react-datepicker.css";
-import { WEB_BASE_URL } from "../../webbase";
+import { UNIFIED_BASE_URL, WEB_BASE_URL } from "../../webbase";
 import queryString from "query-string";
 
 class Invoices extends React.Component {
@@ -32,7 +32,7 @@ class Invoices extends React.Component {
   //write a funtion to get the transactions
   getTransactions() {
     axios
-      .get(WEB_BASE_URL + "/admin/vas-monthly-invoice", {
+      .get(UNIFIED_BASE_URL + "/dealer/fund-wallet-request", {
         headers: {
           authorization: this.state.token,
         },
@@ -42,12 +42,10 @@ class Invoices extends React.Component {
         //check if data isnt null
         if (res.data.data !== null) {
           this.setState({
-            transactions: res.data.data.data,
-            fundingHistory: res.data.data.data2,
+            transactions: res.data.data,
           });
         }
         else {
-
           this.setState({
             transactions: [],
           });
@@ -93,12 +91,20 @@ class Invoices extends React.Component {
           <div className="card-body">
             <form className="row">
               <div className="row">
-                <div className="col-6">
-                  <label className="form-label">Generated Date:</label>
+                <div className="col-4">
+                  <label className="form-label">From:</label>
                   <DatePicker
                     selected={this.state.startDate}
                     onSelect={(date) => this.setStartDate(date)}
                     onChange={(date) => this.setStartDate(date)}
+                  />
+                </div>
+                <div className="col-4">
+                  <label className="form-label">To:</label>
+                  <DatePicker
+                    selected={this.state.startDate}
+                    onSelect={(date) => this.setEndDate(date)}
+                    onChange={(date) => this.setEndDate(date)}
                   />
                 </div>
                 <div className="col-4">
@@ -111,8 +117,8 @@ class Invoices extends React.Component {
                   >
                     <option selected=""> Select Status</option>
                     <option value="1">All</option>
-                    <option value="2">Paid</option>
-                    <option value="3">Unpaid</option>
+                    <option value="2">Pending</option>
+                    <option value="3">Approved</option>
                   </select>
                 </div>
               </div>
@@ -148,14 +154,6 @@ class Invoices extends React.Component {
                   />
                 </div>
               </div>
-
-              <div className="col-lg-2 col-6 col-md-3">
-                <select className="form-select">
-                  <option>Show 10</option>
-                  <option>Show 30</option>
-                  <option>Show 50</option>
-                </select>
-              </div>
             </div>
           </div>
           <div class="card-body">
@@ -169,10 +167,10 @@ class Invoices extends React.Component {
                   <tr>
                     <th>ID</th>
                     <th>Dealer name</th>
-                    <th>No of Merchants</th>
                     <th>Amount</th>
                     <th>Date</th>
                     <th>Status</th>
+                    <th>Action</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -180,11 +178,11 @@ class Invoices extends React.Component {
                     this.state.transactions.map((transaction, index) => (
                       <tr key={index}>
                         <td>{transaction?.id}</td>
-                        <td>{transaction?.narration?.split("/")[3]}</td>
-                        <td>{transaction?.transType == "C" ? "Credit" : "Debit"}</td>
-                        <td>{transaction?.createdDate.split("T")[0]}</td>
-                        <td>{transaction?.network}</td>
+                        <td>{transaction?.dealer}</td>
                         <td>NGN {transaction?.amount}</td>
+                        <td>{transaction?.createdDate.split("T")[0]}</td>
+                        <td>{transaction?.status}</td>
+                        <td></td>
                       </tr>
                     ))
                   }
@@ -192,7 +190,7 @@ class Invoices extends React.Component {
                 </tbody>
               </table>
             </div>
-            <nav class="float-end mt-3">
+            {/* <nav class="float-end mt-3">
               <ul class="pagination">
                 <li class="page-item disabled">
                   <a class="page-link" href="#">
@@ -220,7 +218,7 @@ class Invoices extends React.Component {
                   </a>
                 </li>
               </ul>
-            </nav>
+            </nav> */}
           </div>
         </div>
       </main>

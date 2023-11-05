@@ -4,7 +4,7 @@ import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import axios from "axios";
 import cookie from "react-cookies";
-import { CLIQ_BASE_URL, WEB_BASE_URL } from "../../webbase";
+import { CLIQ_BASE_URL, UNIFIED_BASE_URL, WEB_BASE_URL } from "../../webbase";
 
 class WhiteLabelRequests extends React.Component {
     constructor(props) {
@@ -17,8 +17,7 @@ class WhiteLabelRequests extends React.Component {
         console.log(this.state.token);
         this.onInviteUser = this.onInviteUser.bind(this);
         this.getUsers = this.getUsers.bind(this);
-        this.onChangeRole = this.onChangeRole.bind(this);
-        this.onFundUser = this.onFundUser.bind(this);
+        this.approve = this.approve.bind(this);
     }
 
     onInviteUser(event) {
@@ -30,42 +29,49 @@ class WhiteLabelRequests extends React.Component {
         }
     }
 
-    onFundUser(amount, user) {
+    approve({ dsp, emailAddress, network, secret }) {
         //event.preventDefault();
         const id = toast.loading("Please wait...");
         const data = {
-            "amount": amount,
-            "beneficiaryUsername": user
+            "defaultAccBalance": 0,
+            "dsp": dsp,
+            "emailAddress": emailAddress,
+            "network": network,
+            "secret": secret
         };
         console.log(data);
-        fetch(WEB_BASE_URL + "/admin/direct-funding", {
-            method: "POST",
+        axios.post(UNIFIED_BASE_URL + "/admin/approve-mobile-request", data, {
             headers: {
                 "Content-Type": "application/json",
                 Authorization: this.state.token,
             },
-            body: JSON.stringify(data),
+        }).then((res) => {
+            if (res.status === "2000") {
+                toast.update(id, {
+                    render: "Successfully Approved Mobile App Request",
+                    type: "success",
+                    isLoading: false,
+                });
+                this.props.navigate("/");
+            } else {
+                toast.update(id, {
+                    render: res.description,
+                    type: "error",
+                    isLoading: false,
+                });
+            }
         })
-            .then((res) => res.json())
-            .then((res) => {
-                console.log(res);
-                if (res.status === "2000") {
-                    toast.update(id, {
-                        render: "Successfully funded User",
-                        type: "success",
-                        isLoading: false,
-                    });
-                    this.props.navigate("/");
-                } else {
-                    toast.update(id, {
-                        render: res.description,
-                        type: "error",
-                        isLoading: false,
-                    });
-                }
-            })
             .catch((err) => {
                 console.log(err);
+                toast.update(id, {
+                    render: "Error Approving Mobile App Request",
+                    type: "error",
+                    isLoading: false,
+                });
+            }).finally(() => {
+                setTimeout(() => {
+                    toast.dismiss();
+                }, 2000)
             });
     }
 
@@ -78,6 +84,7 @@ class WhiteLabelRequests extends React.Component {
                 },
             })
             .then((res) => {
+                console.log(res.data.data.data);
                 this.setState({
                     users: res.data.data.data,
                 });
@@ -87,8 +94,6 @@ class WhiteLabelRequests extends React.Component {
             });
     }
 
-    //set state for formRole
-    onChangeRole(event) { }
 
     componentDidMount() {
         this.getUsers();
@@ -159,19 +164,37 @@ class WhiteLabelRequests extends React.Component {
                                                 <td>{user?.status}</td>
                                                 <td>
                                                     <div className="table-actions d-flex align-items-center gap-3 fs-6">
-                                                        <a
-                                                            href="/"
-                                                            className="text-success"
-                                                            title="Approve Requests"
-                                                            onClick={
-                                                                (e) => {
-                                                                    e.preventDefault();
-                                                                    this.onFundUser(user?.amount, user?.emailAddress);
-                                                                }
-                                                            }
-                                                        >
-                                                            Approve
-                                                        </a>
+                                                        {
+                                                            user?.status == "pending" ? (
+                                                                <a
+                                                                    href="/"
+                                                                    className="text-success"
+                                                                    title="Approve Requests"
+                                                                    onClick={
+                                                                        (e) => {
+                                                                            e.preventDefault();
+                                                                            this.approve(user?.dsp, user?.emailAddress, "MTN", user?.secret,);
+                                                                        }
+                                                                    }
+                                                                >
+                                                                    Approve
+                                                                </a>
+                                                            ) : (
+                                                                <a
+                                                                    href="/"
+                                                                    className="text-danger"
+                                                                    title="Disable Mobile App"
+                                                                    onClick={
+                                                                        (e) => {
+                                                                            e.preventDefault();
+                                                                            this.approve(user?.dsp, user?.emailAddress, "MTN", user?.secret);
+                                                                        }
+                                                                    }
+                                                                >
+                                                                    Disable
+                                                                </a>
+                                                            )
+                                                        }
                                                     </div>
                                                 </td>
                                             </tr>
