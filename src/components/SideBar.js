@@ -313,7 +313,7 @@ class SideBar extends React.Component {
               <li>
                 <a href="/bills/invoices">
                   <i className="bi bi-circle"></i>
-                  Dealer Invoices
+                  Funding Requests
                 </a>
               </li>
             </ul>
