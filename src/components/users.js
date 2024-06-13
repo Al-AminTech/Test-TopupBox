@@ -31,11 +31,12 @@ class Users extends React.Component {
   //get all users
   getUsers() {
     axios
-      .get(WEB_BASE_URL + "/v2/w3/get-all-users", {
+      .get(WEB_BASE_URL + "/admin/get-user", {
         headers: {
           authorization: this.state.token,
         },
       })
+
       .then((res) => {
         console.log(res.data);
         this.setState({
@@ -160,7 +161,7 @@ class Users extends React.Component {
                           </div>
                         </div>
                       </td>
-                      <td>{user.bussinessEmail}</td>
+                      <td>{user.emailAddress}</td>
                       <td>Merchant</td>
                       <td>
                         <div className="table-actions d-flex align-items-center gap-3 fs-6">

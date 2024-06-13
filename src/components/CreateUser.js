@@ -19,6 +19,7 @@ class CreateUser extends React.Component {
     this.onChangeRole = this.onChangeRole.bind(this);
   }
 
+  
   onInviteUser(event) {
     event.preventDefault();
     if (

@@ -95,9 +95,9 @@ class Transaction extends React.Component {
         if (res.data.description === "No data available") {
         }
         else {
-          const trans = res.data.data.data.reverse();
-          this.setState({ transactions: trans });
-          this.reduceTransactions(trans);
+          // const trans = res.data.data.data.reverse();
+          this.setState({ transactions: res.data.data.reverse() });
+          this.reduceTransactions(res.data.data.reverse());
         }
       })
       .catch((err) => {
@@ -136,7 +136,17 @@ class Transaction extends React.Component {
   //function to call custom report API for Unicard
   getUnicardReport() {
   }
-
+  handleSelectChange = (event) => {
+    
+    const selectedDealerId = event.target.value;
+    this.setState({ dealerId: selectedDealerId });
+    this.props.onChangeRole(selectedDealerId);
+  };
+  componentDidUpdate(prevProps, prevState) {
+    if (prevState.dealerId !== this.state.dealerId) {
+      this.getEnterpriseReport();
+    }
+  }
   render() {
     var formatter = new Intl.NumberFormat("en-US", {
       style: "currency",
@@ -203,7 +213,7 @@ class Transaction extends React.Component {
                   >
                     <option selected="">Select Product</option>
                     <option value="Enterprise">Enterprise</option>
-                    <option value="Logical">Logical</option>
+                    {/* <option value="Logical">Logical</option> */}
                     <option value="Unicard">Unicard</option>
                   </select>
                 </div>
@@ -213,11 +223,11 @@ class Transaction extends React.Component {
                     className="form-select "
                     aria-label="Default select example"
                     value={this.state.dealerId}
-                    onChange={(event) => this.props.onChangeRole(event)}
+                    onChange={this.handleSelectChange}
                   >
                     <option selected="">Select Dealer</option>
-                    {
-                      this.state.dealers.map((dealer, index) => (
+                     {
+                       this.state.dealers.map((dealer, index) => (
                         <option value={dealer.dealerId}>{dealer.businessName}</option>
                       ))
                     }
@@ -227,16 +237,28 @@ class Transaction extends React.Component {
                   <label className="form-label">From:</label>
                   <DatePicker
                     selected={this.state.startDate}
-                    onSelect={(date) => this.setStartDate(date)}
-                    onChange={(date) => this.setStartDate(date)}
+                    onSelect={(date) =>{ 
+                      this.setStartDate(date)
+                      this.getEnterpriseReport()
+                      }}
+                    onChange={(date) => {
+                      this.setStartDate(date)
+                      this.getEnterpriseReport()
+                      }}
                   />
                 </div>
                 <div className="col-3">
                   <label className="form-label">To:</label>
                   <DatePicker
                     selected={this.state.startDate}
-                    onSelect={(date) => this.setEndDate(date)}
-                    onChange={(date) => this.setEndDate(date)}
+                    onSelect={(date) => {
+                      this.setEndDate(date)
+                      this.getEnterpriseReport()
+                      }}
+                    onChange={(date) => {
+                      this.setEndDate(date)
+                      this.getEnterpriseReport()
+                      }}
                   />
                 </div>
 
@@ -362,7 +384,10 @@ class Transaction extends React.Component {
                             </div>
                           </div>
                         </td>
-                        <td>{voucher?.networkId}</td>
+                        <td>
+                        {voucher?.networkId == '1'? 'MTN':
+                          voucher?.networkId == '2'?'Glo':voucher?.networkId == '3'?'9mobile':voucher?.networkId == '4'?'Airtel':'' }
+                        </td>
                         <td>{voucher?.beneficiary}</td>
                         <td>{formatter.format(voucher.amount)}</td>
                         <td>{voucher.requestType}</td>

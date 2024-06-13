@@ -85,13 +85,7 @@ class Transaction extends React.Component {
               </ol>
             </nav>
           </div>
-          <div className="ms-auto">
-            <div className="btn-group">
-              <button type="button" className="btn btn-primary">
-                Wallet Balance: &#8358;200
-              </button>
-            </div>
-          </div>
+          
         </div>
 
         <div className="card">
@@ -176,7 +170,7 @@ class Transaction extends React.Component {
                     <th>User</th>
                     <th>Type</th>
                     <th>Transaction date</th>
-                    <th>Network</th>
+                    {/* <th>Network</th> */}
                     <th>Amount</th>
                   </tr>
                 </thead>
@@ -188,7 +182,7 @@ class Transaction extends React.Component {
                         <td>{transaction?.narration?.split("/")[3]}</td>
                         <td>{transaction?.transType == "C" ? "Credit" : "Debit"}</td>
                         <td>{transaction?.createdDate.split("T")[0]}</td>
-                        <td>{transaction?.network}</td>
+                        {/* <td>{transaction?.network}</td> */}
                         <td>NGN {transaction?.amount}</td>
                       </tr>
                     ))
