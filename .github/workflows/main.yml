@@ -37,4 +37,4 @@ jobs:
           script: |
              docker login -u ${{ secrets.DOCKER_USERNAME }} -p ${{ secrets.DOCKER_PASSWORD }}
              docker pull ${{ secrets.DOCKER_USERNAME }}/topupboxadmin:dashboard
-             ./docker_startup_script.sh restart ${{ secrets.DOCKER_USERNAME }}/topupboxadmin:dashboard 3003:80 logicaladmin
+             docker service update --force topupboxadmin
