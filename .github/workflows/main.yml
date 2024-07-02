@@ -27,7 +27,7 @@ jobs:
           context: .
           file: ./Dockerfile
           push: true
-          tags: ${{ secrets.DOCKER_USERNAME }}/topupboxadmin:latest
+          tags: ${{ secrets.DOCKER_REGISTRY_URL }}/topupboxadmin:latest
       - name: Deploy application
         uses: appleboy/ssh-action@master
         with:       
