@@ -3,7 +3,7 @@ import axios from "axios";
 import jsPDF from "jspdf";
 import html2canvas from "html2canvas";
 import Voucheritem from "./voucheritem";
-import { WEB_BASE_URL } from "./webbase";
+import { WEB_BASE_URL,UNIFIED_BASE_URL, } from "./webbase";
 import cookie from "react-cookies";
 import { ToastContainer, toast } from "react-toastify";
 import {
@@ -21,7 +21,8 @@ import {
 } from 'chart.js';
 import { Bar, Line, Pie } from 'react-chartjs-2';
 import { BlockLoading } from 'react-loadingg';
-
+import AccountBalanceWalletIcon from '@mui/icons-material/AccountBalanceWallet';
+import PaymentsIcon from '@mui/icons-material/Payments';
 class Main extends React.Component {
   constructor() {
     super();
@@ -29,8 +30,16 @@ class Main extends React.Component {
       token: cookie.load("token"),
       businessName: cookie.load("businessName"),
       vouchers: [],
+      startDate: new Date(),
+      endDate: new Date(),
+      users: [],
+      totalTransactionSum:0,
+      totalTransactionSuccessful:0,
+      totalTransactionFailed:0
     };
     this.getVouchers = this.getVouchers.bind(this);
+    this.getEnterpriseReport = this.getEnterpriseReport.bind(this);
+    this.getUsers = this.getUsers.bind(this);
 
     ChartJS.register(
       ArcElement,
@@ -44,6 +53,35 @@ class Main extends React.Component {
       Legend,
       Filler,
     );
+  }
+
+  makeShortDate(datew) {
+    datew = new Date(datew);
+    let yy = datew.getFullYear();
+    let mm = datew.getMonth();
+    let dd = datew.getDate();
+    let shortDate = `${yy}/${mm < 10 ? 0 : ""}${mm + 1}/${dd < 10 ? 0 : ""
+      }${dd}`;
+    return shortDate;
+  }
+
+  //get all users
+  getUsers() {
+    axios
+      .post(UNIFIED_BASE_URL + "/onboarding/all-merchants", {}, {
+        headers: {
+          authorization: this.state.token,
+        },
+      })
+      .then((res) => {
+        console.log(res.data);
+        this.setState({
+         users: res.data.data.data,
+        });
+      })
+      .catch((err) => {
+        console.log(err);
+      });
   }
 
   getVouchers = () => {
@@ -67,12 +105,52 @@ class Main extends React.Component {
         });
       });
   };
+  getEnterpriseReport() {
+    let api = "";
+    const today = new Date();
+    let datee = this.makeShortDate(this.state.endDate);
+    let yesterday = "";
+    yesterday = this.makeShortDate(this.state.startDate)
+
+    api = "/dealer/dealer-custom-report";
+
+    axios
+      .get(UNIFIED_BASE_URL + api + "?startDate=" +
+        yesterday.split('/').join('-') +
+        "&endDate=" +
+        datee.split('/').join('-') + "&offSet=0&page=1000&network=&dealerId=topupbox" , {
+        headers: {
+          authorization: this.state.token,
+        },
+      })
+      .then((res) => {
+        console.log(res.data)
+        if (res.data.description === "No data available") {
+        }
+        else {
+          // const trans = res.data.data.data.reverse();
+          this.setState({  totalTransactionSum: res.data.summary.totalTransactionCount,
+            totalTransactionSuccessful:res.data.summary.totalCountSuccessful,
+            totalTransactionFailed: res.data.summary.totalCountFailed,} );
+          
+        }
+      })
+      .catch((err) => {
+        toast.error("Error fetching transactions");
+        console.log(err)
+      });
+  }
   componentDidMount() {
-    //  this.getVouchers();
+   this.getEnterpriseReport()
+   this.getUsers();
+
   }
 
   render() {
-
+  //   var formatter = new Intl.NumberFormat("en-US", {
+  //     style: "currency",
+  //     currency: "NGN",
+  // });
     const dates = [];
     const transactions = [];
     for (let i = 6; i >= 0; i--) {
@@ -85,64 +163,93 @@ class Main extends React.Component {
     }
 
     //const labels = Object.keys(this.state.dataByDate);
-    const options = {
-      responsive: true,
-      plugins: [{
-        legend: {
-          position: 'top',
-        },
-        title: {
-          display: false,
-          text: 'Chart.js Line Chart',
-        },
-      },
-      {
-        beforeDraw: (chart) => {
-          if (this.state.isLoading) {
-            const canvas = chart.canvas;
-            const ctx = canvas.getContext('2d');
-            const centerX = canvas.width / 2;
-            const centerY = canvas.height / 2;
+    const labels = ["Total transaction for today on enterprise"];
 
-            ctx.save();
-            ctx.beginPath();
-            ctx.translate(centerX, centerY);
-            BlockLoading.render({
-              size: 50,
-              color: '#263B95',
-              speed: 1,
-              duration: 2000
-            }, ctx);
-            ctx.restore();
-          }
-        }
-      }
-      ],
-      scales: {
-        x: {
-          grid: {
-            display: false
-          }
+    const options = {
+        responsive: true,
+        plugins: [{
+            legend: {
+                position: 'top',
+            },
+            title: {
+                display: false,
+                text: 'Chart.js Line Chart',
+            },
         },
-        y: {
-          grid: {
-            display: false
-          }
+        {
+            beforeDraw: (chart) => {
+                if (this.state.isLoading) {
+                    const canvas = chart.canvas;
+                    const ctx = canvas.getContext('2d');
+                    const centerX = canvas.width / 2;
+                    const centerY = canvas.height / 2;
+
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.translate(centerX, centerY);
+                    BlockLoading.render({
+                        size: 50,
+                        color: '#263B95',
+                        speed: 1,
+                        duration: 2000
+                    }, ctx);
+                    ctx.restore();
+                }
+            }
         }
-      }
+        ],
+        scales: {
+            x: {
+                grid: {
+                    display: false,
+                },
+                scaleLabel: {
+                    display: true,
+                    labelString: "Transaction Type"
+                },
+            },
+            y: {
+                grid: {
+                    display: false,
+                },
+                scaleLabel: {
+                    display: true,
+                    labelString: "Number of transactions"
+                },
+            }
+        }
     };
     const data = {
-      labels: dates,
-      datasets: [
-        {
-          label: 'TopupCliq Transactions - This Week',
-          data: transactions,
-          backgroundColor: '#263B95',
-          borderColor: '#263B95',
-          borderWidth: 2,
-          fill: true, // Add color to the area underneath the line
-        },
-      ],
+        labels,
+        datasets: [
+            {
+                label: "All transactions",
+                data: [this.state.totalTransactionSuccessful + this.state.totalTransactionFailed],
+                backgroundColor: '#263B95',
+                borderColor: '#263B95',
+                borderRadius: 14,
+                borderWidth: 2,
+                fill: true, // Add color to the area underneath the line
+            },
+            {
+                label: "Successful transactions",
+                data: [this.state.totalTransactionSuccessful],
+                backgroundColor: '#76c48b',
+                borderColor: '#76c48b',
+                borderRadius: 14,
+                borderWidth: 2,
+                fill: true, // Add color to the area underneath the line
+            },
+            {
+                label: "Failed transactions",
+                data:[this.state.totalTransactionFailed],
+                backgroundColor: '#e0365e',
+                borderColor: '#e0365e',
+                borderRadius: 14,
+                borderWidth: 2,
+                fill: true, // Add color to the area underneath the line
+            },
+        ],
     };
 
     const pieData = {
@@ -169,7 +276,7 @@ class Main extends React.Component {
                 maxHeight: "40vh",
                 paddingLeft: "7%"
               }}>
-                {/* {this.state.isLoading && <div style={{ width: '100%', height: '100%', display: 'flex', justifyContent: 'center', alignItems: 'center' }}><BlockLoading color="#263B95" /></div>} */}
+                {this.state.isLoading && <div style={{ width: '100%', height: '100%', display: 'flex', justifyContent: 'center', alignItems: 'center' }}><BlockLoading color="#263B95" /></div>} 
                 <Bar options={options} data={data} />
               </div>
             </div>
@@ -187,22 +294,105 @@ class Main extends React.Component {
 
           </div> */}
           <div className="col-sm-3">
-            <div className="row h-100">
+          <div className="row  g-3 ">
+                            <div className="col-md-5  card">
+                                <div className=" overflow-hidden radius-10">
+                                    <div className="  card-body">
+                                        <div className=" align-items-stretch  h-100 justify-content-between overflow-hidden pb-1">
+                                            <div className="">
+                                               {/* <AccountBalanceWalletIcon size={'xl'}/> */}
+                                                <div className="mb-1 mt-4">Total successful transaction</div>
 
-              <div className="card overflow-hidden radius-10">
-                <div className="card-body h-100 align-items-center flex justify-content-between">
-                  <div className="align-items-center flex justify-content-between mt-3">
-                    <div className="">
-                      <Pie data={pieData} style={{
-                        alignSelf: "center"
-                      }} />
-                    </div>
-                    <h5 className="text-center mt-3">Dealer Ratio</h5>
-                  </div>
-                </div>
-              </div>
+                                                <h5 className="" style={{
+                                                    fontSize: "14px",
+                                                    fontWeight: "600",
+                                                }}>
+                                                   {this.state.totalTransactionSuccessful}
+                                                </h5>
+                                            </div>
 
-            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div className="col-md-1 "></div>
+                            <div className="col-md-5  card">
+                                <div className=" overflow-hidden radius-10">
+                                    <div className="card-body">
+                                        <div className="align-items-stretch  h-100 justify-content-between overflow-hidden">
+                                            <div className="">
+                                            {/* <PaymentsIcon/> */}
+                                                <div className="mb-1 mt-4">Total unsuccessful transaction</div>
+                                                <h5 className="" style={{
+                                                    fontSize: "14px",
+                                                    fontWeight: "600",
+                                                }}>{ this.state.totalTransactionFailed}</h5>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            </div>
+
+                            <div className="row   ">
+                            <div className="col-md-5  card ">
+                                <div className=" overflow-hidden radius-10">
+                                    <div className="card-body">
+                                        <div className="align-items-stretch justify-content-between overflow-hidden">
+                                            <div className=" mb-2">
+                                            {/* <img
+                                                    src="assets/images/incoming.png"
+                                                    style={{
+                                                        height: "28px",
+                                                        width: "auto",
+                                                        borderRadius: "32px",
+                                                        marginBottom: "5px"
+                                                    }}
+                                                    className="mb-4"
+                                                    alt=""
+                                                /> */}
+                                                <div className="mb-1">Total transactions</div>
+                                                <h5 className="" style={{
+                                                    fontSize: "14px",
+                                                    fontWeight: "600",
+                                                }}>{this.state.totalTransactionSum}</h5>
+                                               
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        <div className="col-md-1 "></div>
+                            <div className="col-md-5 card">
+                                <div className=" overflow-hidden radius-10">
+                                    <div className="card-body">
+                                        <div className="align-items-stretch justify-content-between overflow-hidden">
+                                            <div className="">
+                                                {/* <img
+                                                    src="assets/images/valid.png"
+                                                    style={{
+                                                        height: "28px",
+                                                        width: "auto",
+                                                        borderRadius: "32px",
+                                                        marginBottom: "5px"
+                                                    }}
+                                                    alt=""
+                                                    className="mb-4"
+                                                /> */}
+                                                <div className="mb-1">Total Transaction Value</div>
+                                                <h5 className="" style={{
+                                                    fontSize: "14px",
+                                                    fontWeight: "600",
+                                                }}>0</h5>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
           </div>
         </div>
         <div className="row row-cols-1 row-cols-lg-2 row-cols-xl-2 row-cols-xxl-4">
@@ -212,7 +402,7 @@ class Main extends React.Component {
                 <div className="d-flex align-items-stretch justify-content-between overflow-hidden">
                   <div className="w-50">
                     <p>Dealers on Platform</p>
-                    <h4 className="">0</h4>
+                    <h4 className="">{this.state.users.length}</h4>
                   </div>
                   <div className="w-50">
                     <p className="mb-3 float-end text-success"></p>
