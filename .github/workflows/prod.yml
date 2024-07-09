@@ -1,0 +1,41 @@
+name: topupbboxadmin prod-deploy
+on:
+  push:
+    tags:    
+      - '*'
+  workflow_dispatch: 
+    inputs: 
+      deployment_notes: 
+        description: "Deployment notes."
+        required: true
+        # username topupboxlogical
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout 
+        uses: actions/checkout@v2
+      - name: Login to Docker Hub 
+        uses: docker/login-action@v1
+        with: 
+          registry: ${{ secrets.DOCKER_REGISTRY_URL }}
+          username: ${{ secrets.DOCKER_REGISTRY_USERNAME }}
+          password: ${{ secrets.DOCKER_REGISTRY_PASSWORD }}  
+      - name: Build the docker image and push 
+        uses: docker/build-push-action@v2
+        with:
+          context: .
+          file: ./Dockerfile
+          push: true
+          tags: ${{ secrets.DOCKER_REGISTRY_URL }}/topupboxadmin:prod
+      - name: Deploy application
+        uses: appleboy/ssh-action@master
+        with:       
+          host: ${{ secrets.SERVER_IP_ADDRESS }}        
+          username: ${{ secrets.SERVER_USERNAME }}      
+          password: ${{ secrets.SERVER_PASSWORD }}
+          port: 22
+          script: |
+             docker login ${{ secrets.DOCKER_REGISTRY_URL }} -u ${{ secrets.DOCKER_REGISTRY_USERNAME }} -p ${{ secrets.DOCKER_REGISTRY_PASSWORD }}
+             docker pull ${{ secrets.DOCKER_REGISTRY_URL }}/topupboxadmin:prod
+             docker service update --force topupboxadminwebprod
