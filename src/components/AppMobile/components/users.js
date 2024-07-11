@@ -73,7 +73,7 @@ class Users extends React.Component {
   //get all users
   getUsers() {
     axios
-      .get(WEB_BASE_URL + "/admin/get-mobile-users-dealer", {
+      .get(CLIQ_BASE_URL + "/api/v3/w3/get-all-users", {
         headers: {
           authorization: this.state.token,
         },
@@ -81,7 +81,7 @@ class Users extends React.Component {
       .then((res) => {
         console.log(res.data);
         this.setState({
-          users: res.data.data.data,
+          users: res.data.data,
         });
       })
       .catch((err) => {

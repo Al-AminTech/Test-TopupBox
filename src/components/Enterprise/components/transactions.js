@@ -123,6 +123,47 @@ class Transaction extends React.Component {
             });
     };
 
+    getDailyTransactions = () => {
+        let api = "";
+        const today = new Date();
+        let datee = this.makeShortDate(today);
+        let yesterday = new Date(today);
+        yesterday = this.makeShortDate(yesterday.setDate(today.getDate() - 1))
+        if (this.state.userGroup == "MERCHANT") {
+            api = "/merchant/merchant-custom-report";
+        } else {
+            api = "/dealer/dealer-custom-report";
+        }
+
+        axios
+            .get(WEB_BASE_URL
+                 + api + 
+                 "?startDate=" +
+                datee.split('/').join('-') +
+                "&endDate=" +
+                datee.split('/').join('-') + "&offSet=0&page=1000&network=&msisdn=&merchantId=&customerRef=&beneficiaryPhone=", {
+                headers: {
+                    authorization: this.state.token,
+                },
+            })
+            .then((res) => {
+                if (res.data.status == "4000") {
+                }
+                else {
+                    const trans = res.data.data;
+                    const filteredTransactions = trans.filter(transaction => 
+                        (transaction.customerReference + transaction.requestType + transaction?.beneficiary).includes(this.state.filterValue)
+                    );
+                    this.setState({ transactions: filteredTransactions });
+                    this.reduceTransactions(filteredTransactions);
+                }
+            })
+            .catch((err) => {
+                toast.error("Error fetching transactions");
+                console.log(err)
+            });
+    };
+
     getCustomReport() {
         this.setState({
             isLoading: true

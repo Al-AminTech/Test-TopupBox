@@ -350,7 +350,7 @@ class SideBar extends React.Component {
                   Transactions
                 </a>
               </li>
-              <li>
+              {/* <li>
                 <a href="/mobile/withdrawals">
                   <i className="bi bi-circle"></i>
                   Withdrawal Requests
@@ -361,7 +361,7 @@ class SideBar extends React.Component {
                   <i className="bi bi-circle"></i>
                   Create Merchant
                 </a>
-              </li>
+              </li> */}
               <li>
                 <a href="/mobile/daily-limit">
                   <i className="bi bi-circle"></i>
@@ -384,12 +384,12 @@ class SideBar extends React.Component {
               <div className="menu-title">USSD</div>
             </a>
             <ul className="submenu">
-              <li>
+              {/* <li>
                 <a href="/ussd/users">
                   <i className="bi bi-circle"></i>
                   List of Users
                 </a>
-              </li>
+              </li> */}
               <li>
                 <a href="/ussd/transactions">
                   <i className="bi bi-circle"></i>

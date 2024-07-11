@@ -48,7 +48,7 @@ class Transaction extends React.Component {
   //write a funtion to get the transactions
   getTransactions() {
     axios
-      .get(CLIQ_BASE_URL + "/api/v3/w3/topupmobile-custom-report?startDate=&endDate", {
+      .get(CLIQ_BASE_URL + "/api/v3/w3/topupmobile-custom-report?startDate=2024-07-10&endDate=2024-07-11&beneficiaryPhone&merchantEmail=merchant@topupcliq.com&network&product&statusCode&customerRef", {
         headers: {
           authorization: this.state.token,
         },

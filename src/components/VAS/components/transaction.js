@@ -3,7 +3,7 @@ import React from "react";
 import DatePicker from "react-datepicker";
 import cookie from "react-cookies";
 import "react-datepicker/dist/react-datepicker.css";
-import { WEB_BASE_URL } from "../../webbase";
+import { WEB_BASE_URL, VAS_BASE_URL } from "../../webbase";
 
 class Transaction extends React.Component {
   constructor() {
@@ -30,7 +30,7 @@ class Transaction extends React.Component {
   //write a funtion to get the transactions
   getTransactions() {
     axios
-      .get(WEB_BASE_URL + "/admin/transaction-history", {
+      .get(VAS_BASE_URL + "/bills/custom-report?endDate=2024-7-10&startDate=2024-7-10", {
         headers: {
           authorization: this.state.token,
         },
@@ -40,8 +40,8 @@ class Transaction extends React.Component {
         //check if data isnt null
         if (res.data.data !== null) {
           this.setState({
-            transactions: res.data.data.data,
-            fundingHistory: res.data.data.data2,
+            transactions: res.data.reportData,
+            // fundingHistory: res.data.data.data2,
           });
         }
         else {

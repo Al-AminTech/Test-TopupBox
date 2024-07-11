@@ -39,7 +39,7 @@ class Mobile extends React.Component {
                     />
                     <Route
                         exact
-                        path="/mobile/create-merchant"
+                        path="/mobile/daily-limit"
                         key={4}
                         render={(routerProps) => <CreateMerchant></CreateMerchant>}
                     />

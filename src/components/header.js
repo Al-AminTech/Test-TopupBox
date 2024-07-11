@@ -51,7 +51,7 @@ class Header extends React.Component {
                     />
                   </div>
                 </a>
-                <ul className="dropdown-menu dropdown-menu-end">
+                {/* <ul className="dropdown-menu dropdown-menu-end">
                   <li>
                     <a className="dropdown-item" href="#">
                       <div className="d-flex align-items-center">
@@ -137,11 +137,11 @@ class Header extends React.Component {
                       </div>
                     </a>
                   </li>
-                </ul>
+                </ul> */}
               </li>
 
               <li className="nav-item dropdown dropdown-large">
-                <a
+                {/* <a
                   className="nav-link dropdown-toggle dropdown-toggle-nocaret"
                   href="#"
                   data-bs-toggle="dropdown"
@@ -150,7 +150,7 @@ class Header extends React.Component {
                     <span className="notify-badge">8</span>
                     <i className="bi bi-bell-fill"></i>
                   </div>
-                </a>
+                </a> */}
                 <div className="dropdown-menu dropdown-menu-end p-0">
                   <div className="p-2 border-bottom m-2">
                     <h5 className="h5 mb-0">Notifications</h5>
