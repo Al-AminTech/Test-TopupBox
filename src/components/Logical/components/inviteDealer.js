@@ -1,6 +1,6 @@
 import React from "react";
 import { toast, ToastContainer } from "react-toastify";
-import { WEB_BASE_URL } from "../../webbase";
+import { WEB_BASE_URL,UNIFIED_BASE_URL } from "../../webbase";
 import cookie from "react-cookies";
 import Select from "react-select";
 import States from "../../../states";
@@ -75,12 +75,12 @@ class InviteDealer extends React.Component {
       businessEmail: businessEmail,
       businessName: this.state.dealerId,
       businessAlias: this.state.dealerId,
-      localGovArea: this.state.localGovsList,
+      localGovArea: [this.state.formState],
       categoryId: 636000,
       states: this.state.formState,
     };
     console.log(data);
-    fetch(WEB_BASE_URL + "/admin/invite-dealer", {
+    fetch(UNIFIED_BASE_URL + "/manage/invite-dealer", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
