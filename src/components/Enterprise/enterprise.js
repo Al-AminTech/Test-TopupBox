@@ -5,6 +5,7 @@ import FailedTransactions from "./components/failedTransactions";
 import Switche from "./components/switchRatio";
 import Transactions from "./components/transactions";
 import DealerCommissions from "./components/dealerCommissions";
+import DealerTransaction from "./components/dealerTransaction";
 
 class Enterprise extends React.Component {
     constructor() {
@@ -24,7 +25,12 @@ class Enterprise extends React.Component {
                         key={40}
                         render={(routerProps) => <Transactions></Transactions>}
                     />
-
+                    <Route
+                        exact
+                        path="/enterprise/dealertransactions"
+                        key={401}
+                        render={(routerProps) => <DealerTransaction></DealerTransaction>}
+                    />
                     <Route
                         exact
                         path="/enterprise/switch-ratio"

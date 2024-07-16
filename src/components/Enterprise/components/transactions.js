@@ -4,7 +4,7 @@ import DatePicker from "react-datepicker";
 
 import "react-datepicker/dist/react-datepicker.css";
 import { toast, ToastContainer } from "react-toastify";
-import { WEB_BASE_URL } from "../../webbase";
+import { WEB_BASE_URL, UNIFIED_BASE_URL } from "../../webbase";
 import cookie from "react-cookies";
 import { CSVLink } from "react-csv";
 import Multiselect from 'multiselect-react-dropdown';
@@ -51,7 +51,7 @@ class Transaction extends React.Component {
         //binding this to event-handler functions
         this.setStartDate = this.setStartDate.bind(this);
         this.setEndDate = this.setEndDate.bind(this);
-        this.getTransactions = this.getTransactions.bind(this);
+        // this.getTransactions = this.getTransactions.bind(this);
         this.getDailyTransactions = this.getDailyTransactions.bind(this);
         this.getWeeklyTransactions = this.getWeeklyTransactions.bind(this);
         this.getCustomReport = this.getCustomReport.bind(this);
@@ -100,48 +100,43 @@ class Transaction extends React.Component {
         });
     }
 
-    getTransactions = () => {
-        let api = "/admin/enterprise-monthly-report?dealerId=" + this.state.selectedDealer;
-        axios
-            .get(WEB_BASE_URL + api, {
-                headers: {
-                    authorization: this.state.token,
-                },
-            })
-            .then((res) => {
-                if (res.data.description === "No data available") {
+    // getTransactions = () => {
+    //     let api = "/admin/enterprise-monthly-report?dealerId=" + this.state.selectedDealer;
+    //     axios
+    //         .get(WEB_BASE_URL + api, {
+    //             headers: {
+    //                 authorization: this.state.token,
+    //             },
+    //         })
+    //         .then((res) => {
+    //             if (res.data.description === "No data available") {
 
-                } else {
-                    console.log(res.data.data);
-                    const trans = res.data.data.data.data;
-                    this.setState({ transactions: trans.reverse() });
-                }
-            })
-            .catch((err) => {
-                console.log(err)
-                toast.error("Error fetching transactions");
-            });
-    };
+    //             } else {
+    //                 console.log(res.data.data);
+    //                 const trans = res.data.data.data.data;
+    //                 this.setState({ transactions: trans.reverse() });
+    //             }
+    //         })
+    //         .catch((err) => {
+    //             console.log(err)
+    //             toast.error("Error fetching transactions");
+    //         });
+    // };
 
     getDailyTransactions = () => {
         let api = "";
-        const today = new Date();
-        let datee = this.makeShortDate(today);
-        let yesterday = new Date(today);
-        yesterday = this.makeShortDate(yesterday.setDate(today.getDate() - 1))
-        if (this.state.userGroup == "MERCHANT") {
+      
             api = "/merchant/merchant-custom-report";
-        } else {
-            api = "/dealer/dealer-custom-report";
-        }
+        
 
         axios
-            .get(WEB_BASE_URL
+            .get(UNIFIED_BASE_URL
                  + api + 
                  "?startDate=" +
-                datee.split('/').join('-') +
+                 this.state.fromDate.split('/').join('-') +
                 "&endDate=" +
-                datee.split('/').join('-') + "&offSet=0&page=1000&network=&msisdn=&merchantId=&customerRef=&beneficiaryPhone=", {
+                this.state.toDate.split('/').join('-') + "&offSet=0&page=1000&network=&msisdn=&"+
+                "merchantEmail=" + this.state.selectedDealer+ "&customerRef=&beneficiaryPhone=", {
                 headers: {
                     authorization: this.state.token,
                 },
@@ -151,11 +146,11 @@ class Transaction extends React.Component {
                 }
                 else {
                     const trans = res.data.data;
-                    const filteredTransactions = trans.filter(transaction => 
-                        (transaction.customerReference + transaction.requestType + transaction?.beneficiary).includes(this.state.filterValue)
-                    );
-                    this.setState({ transactions: filteredTransactions });
-                    this.reduceTransactions(filteredTransactions);
+                    // const filteredTransactions = trans.filter(transaction => 
+                    //     (transaction.customerReference + transaction.requestType + transaction?.beneficiary).includes(this.state.filterValue)
+                    // );
+                    this.setState({ transactions: trans });
+                    this.reduceTransactions(trans);
                 }
             })
             .catch((err) => {
@@ -177,7 +172,7 @@ class Transaction extends React.Component {
                 this.state.toDate.split('/').join('-') + "&beneficiaryPhone=" + this.state.beneficiaryPhone
                 + "&customerRef=" + this.state.customerReference +
                 "&msisdn=" + this.state.msisdn +
-                "&network=" + this.state.selectedNetwork + "&merchantId=" + this.state.merchantId,
+                "&network=" + this.state.selectedNetwork + "&merchantEmail=" + this.state.selectedDealer,
                 {
                     headers: {
                         authorization: this.state.token,
@@ -203,29 +198,7 @@ class Transaction extends React.Component {
             });
     }
 
-    getDailyTransactions = () => {
-        let api = "/admin/enterprise-daily-report";
-
-        axios
-            .get(WEB_BASE_URL + api, {
-                headers: {
-                    authorization: this.state.token,
-                },
-            })
-            .then((res) => {
-                if (res.data.description === "No data available") {
-                }
-                else {
-                    const trans = res.data.data.data;
-                    this.setState({ transactions: trans });
-                    this.reduceTransactions(trans);
-                }
-            })
-            .catch((err) => {
-                toast.error("Error fetching transactions");
-            });
-    };
-
+ 
     getWeeklyTransactions = () => {
         let api = "";
         api = "/admin/enterprise-weekly-report";
@@ -267,7 +240,7 @@ class Transaction extends React.Component {
 
     getDealers() {
         axios
-            .get(WEB_BASE_URL + "/admin/get-logical-dealer", {
+            .post(UNIFIED_BASE_URL + "/onboarding/all-merchants", {},{
                 headers: {
                     authorization: this.state.token,
                 },
@@ -277,10 +250,10 @@ class Transaction extends React.Component {
                 if (res.data.status === "2000") {
                     this.setState({
                         users: res.data.data.data,
-                        selectedDealer: res.data.data.data[0].dealerId
+                        selectedDealer: res.data.data.data[0].businessEmail
                     });
 
-                    this.getTransactions();
+                    // this.getTransactions();
                 } else {
                     toast.error(res.data.description);
                 }
@@ -291,9 +264,16 @@ class Transaction extends React.Component {
     }
 
     componentDidMount() {
-        this.getDealers()
+        this.getDealers();
+        this.getDailyTransactions()
     }
 
+    componentDidUpdate(prevProps, prevState) {
+        // Check if merchantEmail has changed
+        if (prevState.selectedDealer !== this.state.selectedDealer ||prevState.fromDate !== this.state.fromDate ||prevState.toDate !== this.state.toDate ) {
+          this.getDailyTransactions();
+        }
+      }
     render() {
         var formatter = new Intl.NumberFormat("en-US", {
             style: "currency",
@@ -362,7 +342,7 @@ class Transaction extends React.Component {
                                         onChange={(date) => this.setEndDate(date)}
                                     />
                                 </div>
-                                <div className="col-3">
+                                {/* <div className="col-3">
                                     <label className="form-label">Transaction Status</label>
                                     <select
                                         className="form-select "
@@ -377,8 +357,8 @@ class Transaction extends React.Component {
                                         <option value="200">Success</option>
                                         <option value="5010">Failed</option>
                                     </select>
-                                </div>
-                                <div className="col-3">
+                                </div> */}
+                                {/* <div className="col-3">
                                     <label className="form-label">Filter</label>
                                     <Multiselect
                                         options={this.state.filterOptions} // Options to display in the dropdown
@@ -400,9 +380,9 @@ class Transaction extends React.Component {
                                             }}></i>
                                         }
                                     />
-                                </div>
+                                </div> */}
                             </div>
-                            <div className="row mt-3">
+                            {/* <div className="row mt-3">
                                 {
                                     this.state.selectedFilters.find(filter => filter.name === "Network") &&
                                     <div className="col-3">
@@ -519,7 +499,7 @@ class Transaction extends React.Component {
                                         </button>
                                     </CSVLink>
                                 </div>
-                            </div>
+                            </div> */}
                         </form>
                     </div>
                 </div >
@@ -527,7 +507,7 @@ class Transaction extends React.Component {
                 <div className="card">
                     <div className="card-header py-3">
                         <div className="row g-3">
-                            <div className="col-lg-3 col-6 col-md-3">
+                            {/* <div className="col-lg-3 col-6 col-md-3">
                                 <select
                                     className="form-select"
                                     value={this.state.selectedTable}
@@ -542,7 +522,7 @@ class Transaction extends React.Component {
                                             this.getWeeklyTransactions();
                                         }
                                         else if (event.target.value === "Monthly") {
-                                            this.getTransactions();
+                                            // this.getTransactions();
                                         }
                                     }}
                                 >
@@ -550,20 +530,20 @@ class Transaction extends React.Component {
                                     <option value="Weekly">Weekly</option>
                                     <option value="Monthly">Monthly</option>
                                 </select>
-                            </div>
+                            </div> */}
                             <div className="col-lg-3 col-6 col-md-3">
                                 <select
                                     className="form-select"
-                                    value={this.state.selectedTable}
+                                    value={this.state.selectedDealer}
                                     onChange={(event) => {
                                         this.setState({
-                                            selectedTable: event.target.value,
+                                            selectedDealer: event.target.value,
                                         });
                                     }}
                                 >
                                     {
                                         this.state.users.map((user, index) => (
-                                            <option key={index} value={user?.dealerId}>{user?.dealerId}</option>
+                                            <option key={index} value={user?.businessEmail}>{user?.businessName}</option>
                                         ))
                                     }
                                 </select>
