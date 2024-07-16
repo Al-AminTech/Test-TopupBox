@@ -5,6 +5,7 @@ import cookie from "react-cookies";
 import "react-datepicker/dist/react-datepicker.css";
 import { UNIFIED_BASE_URL, WEB_BASE_URL } from "../../webbase";
 import queryString from "query-string";
+import { toast, ToastContainer } from "react-toastify";
 
 class Invoices extends React.Component {
   constructor(props) {
@@ -56,6 +57,36 @@ class Invoices extends React.Component {
       });
   }
 
+  getFundingDirect(amount, name, email) {
+    axios
+      .post(UNIFIED_BASE_URL + "/manage/fund-vas-direct",{
+        "amount": amount,
+        "merchantEmail": email,
+        "narration": `vasfunding/${name}/${amount}`,
+        "reciepientAccountName": name,
+        "referenceNumber": "1234567"
+      }, {
+        headers: {
+          authorization: this.state.token,
+        },
+      })
+      .then((res) => {
+        console.log(res.data);
+        //check if data isnt null
+        if (res.data.data !== null) {
+         toast.success(res.data.description)
+         window.location.reload()
+        }
+        else {
+          toast.error(res.data.description)
+
+        }
+      })
+      .catch((err) => {
+        console.log(err);
+      });
+  }
+
 
   setEndDate(date) {
     this.setState({
@@ -86,8 +117,8 @@ class Invoices extends React.Component {
             </nav>
           </div>
         </div>
-
-        <div className="card">
+        <ToastContainer/>
+        {/* <div className="card">
           <div className="card-body">
             <form className="row">
               <div className="row">
@@ -137,7 +168,7 @@ class Invoices extends React.Component {
               </div>
             </form>
           </div>
-        </div>
+        </div> */}
 
         <div className="card">
           <div className="card-header py-3">
@@ -182,7 +213,7 @@ class Invoices extends React.Component {
                         <td>NGN {transaction?.amount}</td>
                         <td>{transaction?.createdDate.split("T")[0]}</td>
                         <td>{transaction?.status}</td>
-                        <td></td>
+                        <td onClick={this.getFundingDirect(transaction?.amount,transaction?.name,transaction?.email)}> Approve</td>
                       </tr>
                     ))
                   }

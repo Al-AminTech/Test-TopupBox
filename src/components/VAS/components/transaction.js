@@ -3,7 +3,7 @@ import React from "react";
 import DatePicker from "react-datepicker";
 import cookie from "react-cookies";
 import "react-datepicker/dist/react-datepicker.css";
-import { WEB_BASE_URL, VAS_BASE_URL } from "../../webbase";
+import { WEB_BASE_URL, VAS_BASE_URL, UNIFIED_BASE_URL } from "../../webbase";
 
 class Transaction extends React.Component {
   constructor() {
@@ -14,12 +14,16 @@ class Transaction extends React.Component {
       endDate: new Date(),
       transactions: [],
       fundingHistory: [],
+      marchantList:[],
+      merchantId: "",
+      merchantEmail:'mobile@topupcliq.com',
       token: cookie.load("token"),
     };
     //binding this to event-handler functions
     this.setStartDate = this.setStartDate.bind(this);
     this.setEndDate = this.setEndDate.bind(this);
     this.getTransactions = this.getTransactions.bind(this);
+    this.getMerchant = this.getMerchant.bind(this);
   }
   setStartDate(date) {
     this.setState({
@@ -30,7 +34,8 @@ class Transaction extends React.Component {
   //write a funtion to get the transactions
   getTransactions() {
     axios
-      .get(VAS_BASE_URL + "/bills/custom-report?endDate=2024-7-10&startDate=2024-7-10", {
+      .get(VAS_BASE_URL + "/bills/custom-report"+
+        "?endDate=2024-10-20" + "&startDate=2023-10-18" +"&merchantEmail=" + this.state.merchantEmail + "&product&serviceType&status&statusCode=200", {
         headers: {
           authorization: this.state.token,
         },
@@ -56,16 +61,41 @@ class Transaction extends React.Component {
       });
   }
 
+  getMerchant() {
+    axios
+        .post(UNIFIED_BASE_URL + "/onboarding/all-merchants", {},{
+            headers: {
+                authorization: this.state.token,
+            },
+        })
+        .then((res) => {
+
+            this.setState({ marchantList: res.data.data.data });
+        })
+        .catch((err) => { console.log(UNIFIED_BASE_URL + " " + err); })
+}
 
   setEndDate(date) {
     this.setState({
       endDate: date,
     });
   }
-
+  handleSelectChange = (event) => {
+    const selectedBusinessEmail = event.target.value;
+      this.setState({
+        merchantEmail: selectedBusinessEmail
+      });
+      
+  };
+  componentDidUpdate(prevProps, prevState) {
+    // Check if merchantEmail has changed
+    if (prevState.merchantEmail !== this.state.merchantEmail) {
+      this.getTransactions();
+    }
+  }
   componentDidMount() {
     this.getTransactions();
-  }
+    this.getMerchant() }
 
   render() {
     return (
@@ -88,7 +118,7 @@ class Transaction extends React.Component {
           
         </div>
 
-        <div className="card">
+        {/* <div className="card">
           <div className="card-body">
             <form className="row">
               <div className="row">
@@ -130,7 +160,7 @@ class Transaction extends React.Component {
               </div>
             </form>
           </div>
-        </div>
+        </div> */}
 
         <div className="card">
           <div className="card-header py-3">
@@ -147,7 +177,21 @@ class Transaction extends React.Component {
                   />
                 </div>
               </div>
-
+              <div className="col-3">
+                   {/* <label className="form-label">Select merchant:</label> */}
+                                  
+                   <select
+                    className="form-select "
+                     required
+                     aria-label="Default select example"
+                     onChange={this.handleSelectChange}
+                     >
+                                     <option value="">Select marchant</option>
+                                     {this.state.marchantList.map((e) =>{
+                                        return <option value={e.businessEmail} key={e.id}>{e.businessName}</option>
+                                     })}
+                    </select>
+                    </div>
               <div className="col-lg-2 col-6 col-md-3">
                 <select className="form-select">
                   <option>Show 10</option>

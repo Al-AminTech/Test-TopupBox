@@ -40,13 +40,13 @@ class WhiteLabelRequests extends React.Component {
             "secret": secret
         };
         console.log(data);
-        axios.post(UNIFIED_BASE_URL + "/admin/approve-mobile-request", data, {
+        axios.post(UNIFIED_BASE_URL + "/manage/approve-mobile-request", data, {
             headers: {
                 "Content-Type": "application/json",
                 Authorization: this.state.token,
             },
         }).then((res) => {
-            if (res.status === "2000") {
+            if (res.data.status === "2000") {
                 toast.update(id, {
                     render: "Successfully Approved Mobile App Request",
                     type: "success",
@@ -55,7 +55,7 @@ class WhiteLabelRequests extends React.Component {
                 this.props.navigate("/");
             } else {
                 toast.update(id, {
-                    render: res.description,
+                    render: res.data.description,
                     type: "error",
                     isLoading: false,
                 });

@@ -33,7 +33,7 @@ class ViewDealer extends React.Component {
     console.log(email);
     axios
       .post(
-        WEB_BASE_URL + "/admin/re-invite-dealer?emailAddress=" + email,
+        UNIFIED_BASE_URL + "/manage/re-inviteDealer?emailAddress=" + email,
         {},
         {
           headers: {
