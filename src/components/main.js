@@ -21,8 +21,6 @@ import {
 } from 'chart.js';
 import { Bar, Line, Pie } from 'react-chartjs-2';
 import { BlockLoading } from 'react-loadingg';
-import AccountBalanceWalletIcon from '@mui/icons-material/AccountBalanceWallet';
-import PaymentsIcon from '@mui/icons-material/Payments';
 class Main extends React.Component {
   constructor() {
     super();

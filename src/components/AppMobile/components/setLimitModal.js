@@ -1,11 +1,7 @@
 import  React, {useState} from 'react';
-import Backdrop from '@mui/material/Backdrop';
-import Box from '@mui/material/Box';
-import Modal from '@mui/material/Modal';
-import Fade from '@mui/material/Fade';
+
 import {  toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
-import CancelIcon from '@mui/icons-material/Cancel'
 import axios from 'axios';
 import cookie from "react-cookies";
 const style = {
@@ -29,7 +25,7 @@ export default function SetLimitModal({open, handleClose, main = {}}) {
 
   return (
     <div>
-      <Modal
+      {/* <Modal
         aria-labelledby="transition-modal-title"
         aria-describedby="transition-modal-description"
         open={open}
@@ -46,7 +42,7 @@ export default function SetLimitModal({open, handleClose, main = {}}) {
           
           </Box>
         </Fade>
-      </Modal>
+      </Modal> */}
     </div>
   );
 }
