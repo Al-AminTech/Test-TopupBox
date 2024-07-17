@@ -1,8 +1,8 @@
 import React from "react";
 import axios from "axios";
-import jsPDF from "jspdf";
-import html2canvas from "html2canvas";
-import Voucheritem from "./voucheritem";
+// import jsPDF from "jspdf";
+// import html2canvas from "html2canvas";
+// import Voucheritem from "./voucheritem";
 import { WEB_BASE_URL,UNIFIED_BASE_URL, } from "./webbase";
 import cookie from "react-cookies";
 import { ToastContainer, toast } from "react-toastify";
