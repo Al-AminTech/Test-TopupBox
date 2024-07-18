@@ -20,7 +20,7 @@ class Transaction extends React.Component {
       transactions: [],
       dataByDate: {},
       currentPage: 1,
-      dealerId: "topupbox",
+      dealerId: "dealer@topupbox.com",
       product: "Enterprise",
       dealers: [],
     };
@@ -79,13 +79,13 @@ class Transaction extends React.Component {
     let yesterday = "";
     yesterday = this.makeShortDate(this.state.startDate)
 
-    api = "/dealer/dealer-custom-report";
+    api = "/merchant/unicard-custom-report";
 
     axios
       .get(UNIFIED_BASE_URL + api + "?startDate=" +
-        yesterday.split('/').join('-') +
+        this.state.toDate.split('/').join('-') +
         "&endDate=" +
-        datee.split('/').join('-') + "&offSet=0&page=1000&network=&dealerId=" + this.state.dealerId, {
+        this.state.fromDate.split('/').join('-') + "&username=" + this.state.dealerId, {
         headers: {
           authorization: this.state.token,
         },
@@ -113,7 +113,7 @@ class Transaction extends React.Component {
 
   getDealersList() {
     axios
-      .get(UNIFIED_BASE_URL + "/manage/get-dealer", {
+      .post(UNIFIED_BASE_URL + "/onboarding/all-merchants", {},{
         headers: {
           authorization: this.state.token,
         },
@@ -121,7 +121,7 @@ class Transaction extends React.Component {
       .then((res) => {
         console.log(res.data);
         this.setState({
-          dealers: res.data.data,
+          dealers: res.data.data.data,
         });
       })
       .catch((err) => {
@@ -188,7 +188,7 @@ class Transaction extends React.Component {
                   </a>
                 </li>
                 <li className="breadcrumb-item active" aria-current="page">
-                  Transactions
+                Unicard  Transactions
                 </li>
               </ol>
             </nav>
@@ -203,20 +203,7 @@ class Transaction extends React.Component {
           <div className="card-body">
             <form className="row">
               <div className="row">
-                <div className="col-3">
-                  <label className="form-label">Product</label>
-                  <select
-                    className="form-select "
-                    aria-label="Default select example"
-                    value={this.state.product}
-                    onChange={(event) => this.props.onChangeRole(event)}
-                  >
-                    <option selected="">Select Product</option>
-                    <option value="Enterprise">Enterprise</option>
-                    {/* <option value="Logical">Logical</option> */}
-                    <option value="Unicard">Unicard</option>
-                  </select>
-                </div>
+                
                 <div className="col-3">
                   <label className="form-label">Dealer:</label>
                   <select
@@ -228,13 +215,13 @@ class Transaction extends React.Component {
                     <option selected="">Select Dealer</option>
                      {
                        this.state.dealers.map((dealer, index) => (
-                        <option value={dealer.dealerId}>{dealer.businessName}</option>
+                        <option value={dealer.businessEmail}>{dealer.businessName}</option>
                       ))
                     }
                   </select>
                 </div>
                 <div className="col-3">
-                  <label className="form-label">From:</label>
+                  <p className="form-label">From:</p>
                   <DatePicker
                     selected={this.state.startDate}
                     onSelect={(date) =>{ 
@@ -248,7 +235,7 @@ class Transaction extends React.Component {
                   />
                 </div>
                 <div className="col-3">
-                  <label className="form-label">To:</label>
+                  <p className="form-label">To:</p>
                   <DatePicker
                     selected={this.state.startDate}
                     onSelect={(date) => {
@@ -278,7 +265,7 @@ class Transaction extends React.Component {
                     <option value="3">Failed</option>
                   </select>
                 </div>
-                <div className="col-3">
+                {/* <div className="col-3">
                   <CSVLink
                     data={this.state.transactions}
                     filename={"Topupbox Admin Report.csv"}
@@ -298,7 +285,7 @@ class Transaction extends React.Component {
                       <div className="mx-1">Export report as CSV</div>
                     </button>
                   </CSVLink>
-                </div>
+                </div> */}
                 <div className="col-3">
                   <CSVLink
                     data={this.state.transactions}

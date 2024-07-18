@@ -12,12 +12,17 @@ class ViewMerchants extends React.Component {
             userEmail: cookie.load("useAdmin"),
             token: cookie.load("tokenAdmin"),
             users: [],
+            users2: [],
+            selectedDealer: "topupbox",
+            activeCount:0,
+            inactiveCount:0
         };
         console.log(this.state.token);
         this.onInviteUser = this.onInviteUser.bind(this);
         this.getUsers = this.getUsers.bind(this);
         this.onChangeRole = this.onChangeRole.bind(this);
         this.reInvite = this.reInvite.bind(this);
+        this.getDealers = this.getDealers.bind(this);
     }
 
     onInviteUser(event) {
@@ -61,7 +66,7 @@ class ViewMerchants extends React.Component {
     getUsers() {
         console.log(this.state.token);
         axios
-            .post(UNIFIED_BASE_URL + "/onboarding/all-merchants", {}, {
+            .get(UNIFIED_BASE_URL + "/onboarding/stp-users?dealerId="+ this.state.selectedDealer, {
                 headers: {
                     authorization: this.state.token,
                 },
@@ -70,7 +75,9 @@ class ViewMerchants extends React.Component {
                 console.log(res.data);
                 if (res.data.status === "2000") {
                     this.setState({
-                        users: res.data.data.data,
+                        users: res.data.data.merchants,
+                        activeCount: res.data.data.activeCount,
+                        inactiveCount:res.data.data.inactiveCount,
                     });
                 } else {
                     toast.error(res.data.description);
@@ -80,14 +87,43 @@ class ViewMerchants extends React.Component {
                 console.log(err);
             });
     }
+    getDealers() {
+        axios
+            .get(WEB_BASE_URL + "/admin/get-logical-dealer", {
+                headers: {
+                    authorization: this.state.token,
+                },
+            })
+            .then((res) => {
+                console.log(res.data);
+                if (res.data.status === "2000") {
+                    this.setState({
+                        users2: res.data.data.data,
+                        selectedDealer: res.data.data.data[0].dealerId
+                    });
 
+                    // this.getTransactions();
+                } else {
+                    toast.error(res.data.description);
+                }
+            })
+            .catch((err) => {
+                console.log(err);
+            });
+    }
     //set state for formRole
     onChangeRole(event) { }
 
     componentDidMount() {
         this.getUsers();
+        this.getDealers()
     }
-
+    componentDidUpdate(prevProps, prevState) {
+        // Check if merchantEmail has changed
+        if (prevState.selectedDealer !== this.state.selectedDealer  ) {
+            this.getUsers();
+        }
+      }
     render() {
         return (
             <main className="page-content">
@@ -117,11 +153,33 @@ class ViewMerchants extends React.Component {
                             </ol>
                         </nav>
                     </div>
-                    <div className="ms-auto"></div>
+                    <div className="ms-auto">
+                  
+                    </div>
+                    <div className="col-lg-3 col-6 col-md-3">
+                                <select
+                                    className="form-select"
+                                    value={this.state.selectedDealer}
+                                    onChange={(event) => {
+                                        this.setState({
+                                            selectedDealer: event.target.value,
+                                        });
+                                    }}
+                                >
+                                    {
+                                        this.state.users2.map((user, index) => (
+                                            <option key={index} value={user?.dealerId}>{user?.dealerId}</option>
+                                        ))
+                                    }
+                                </select>
+                            </div>
                 </div>
                 <div className="card">
                     <div className="card-body">
+                    <h4>Active Marchant: {this.state.activeCount}</h4>
+                        <h4>Inactive Marchant: {this.state.inactiveCount}</h4>
                         <div className="d-flex align-items-center">
+                        
                             <h5 className="mb-0">All Users Under You</h5>
                             <form className="ms-auto position-relative">
                                 <div className="position-absolute top-50 translate-middle-y search-icon px-3">

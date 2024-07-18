@@ -46,7 +46,7 @@ class DealerTransaction extends React.Component {
             selectedNetwork: "MTN",
             merchantId: "",
             status: "200",
-            selectedDealer: "",
+            selectedDealer: "topupbox",
         };
         //binding this to event-handler functions
         this.setStartDate = this.setStartDate.bind(this);
@@ -139,7 +139,7 @@ class DealerTransaction extends React.Component {
                  "?startDate=" +
                  this.state.fromDate.split('/').join('-') +
                 "&endDate=" +
-                this.state.toDate.split('/').join('-') + "&offSet=0&page=1000&network=&msisdn=&merchantId=&customerRef=&beneficiaryPhone=", {
+                this.state.toDate.split('/').join('-') + "&offSet=0&page=1000&network=&msisdn= &merchantId="+ this.state.selectedDealer +"&customerRef=&beneficiaryPhone=", {
                 headers: {
                     authorization: this.state.token,
                 },
@@ -244,6 +244,13 @@ class DealerTransaction extends React.Component {
         this.getDealers()
         this.getDailyTransactions()
     }
+
+    componentDidUpdate(prevProps, prevState) {
+        // Check if merchantEmail has changed
+        if (prevState.selectedDealer !== this.state.selectedDealer ||prevState.fromDate !== this.state.fromDate ||prevState.toDate !== this.state.toDate ) {
+          this.getDailyTransactions();
+        }
+      }
 
     render() {
         var formatter = new Intl.NumberFormat("en-US", {
@@ -505,10 +512,10 @@ class DealerTransaction extends React.Component {
                             <div className="col-lg-3 col-6 col-md-3">
                                 <select
                                     className="form-select"
-                                    value={this.state.selectedTable}
+                                    value={this.state.selectedDealer}
                                     onChange={(event) => {
                                         this.setState({
-                                            selectedTable: event.target.value,
+                                            selectedDealer: event.target.value,
                                         });
                                     }}
                                 >
