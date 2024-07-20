@@ -1,10 +1,8 @@
 import React, { useState, useEffect } from "react";
-import Modal from "../../modal";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import axios from "axios";
 import cookie from "react-cookies";
-import Switch from "react-switch";
 import { ENTERPRISE_URL, WEB_BASE_URL } from "../../webbase";
 import SetCommissionModal from "./setCommissionModal";
 
@@ -148,7 +146,7 @@ const DealerCommissions = () => {
         <div className="card-body">
           <form className="row">
             <div className="row">
-              <div className="col-lg-3 col-6 col-md-3">
+              {/* <div className="col-lg-3 col-6 col-md-3">
                 <label className="form-label">Dealer</label>
                 <select
                   className="form-select"
@@ -163,7 +161,7 @@ const DealerCommissions = () => {
                     </option>
                   ))}
                 </select>
-              </div>
+              </div> */}
 
               <div className="col-3">
                 <label className="form-label">Network</label>
@@ -196,7 +194,7 @@ const DealerCommissions = () => {
                 />
               </div>
             </div>
-            <div className="row">
+            {/* <div className="row">
               <div className="col-3" style={{ marginTop: "2.7rem" }}>
                 <button
                   className="btn btn-primary d-flex"
@@ -210,7 +208,7 @@ const DealerCommissions = () => {
                   <div className="mx-1">Effect Commission</div>
                 </button>
               </div>
-            </div>
+            </div> */}
           </form>
         </div>
       </div>

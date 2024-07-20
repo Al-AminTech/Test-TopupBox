@@ -316,12 +316,12 @@ class SideBar extends React.Component {
                   Transactions
                 </a>
               </li>
-              <li>
+              {/* <li>
                 <a href="/bills/invoices">
                   <i className="bi bi-circle"></i>
                   Funding Requests
                 </a>
-              </li>
+              </li> */}
             </ul>
           </li>
           <li>
@@ -433,7 +433,7 @@ class SideBar extends React.Component {
             </ul>
           </li>
 
-          <li>
+          {/* <li>
             <a
               href="void(0)"
               onClick={(e) => {
@@ -447,7 +447,7 @@ class SideBar extends React.Component {
               <div className="menu-title">API Documentation</div>
             </a>
             <ul className="submenu"></ul>
-          </li>
+          </li> */}
           <li>
             <a
               href="/logout"

@@ -47,6 +47,11 @@ class DealerTransaction extends React.Component {
             merchantId: "",
             status: "200",
             selectedDealer: "topupbox",
+            totalTransactionFailed:'',
+            totalTransactionCount:"",
+            totalTransactionSuccessful:"",
+            totalCountFailed:"",
+            totalCountSuccessful:""
         };
         //binding this to event-handler functions
         this.setStartDate = this.setStartDate.bind(this);
@@ -152,7 +157,13 @@ class DealerTransaction extends React.Component {
                     // const filteredTransactions = trans.filter(transaction => 
                     //     (transaction.customerReference + transaction.requestType + transaction?.beneficiary).includes(this.state.filterValue)
                     // );
-                    this.setState({ transactions:  trans });
+                    this.setState({ transactions:  trans,
+                        totalCountSuccessful:  res.data.summary.totalCountSuccessful,
+                        totalTransactionFailed:res.data.summary.totalTransactionFailed,
+                        totalTransactionCount:res.data.summary.totalTransactionCount,
+                        totalTransactionSuccessful:res.data.summary.totalTransactionSuccessful,
+                        totalCountFailed: res.data.summary.totalCountFailed,
+                     });
                     this.reduceTransactions(trans);
                 }
             })
@@ -526,7 +537,13 @@ class DealerTransaction extends React.Component {
                                     }
                                 </select>
                             </div>
-                            <div className="col-lg-3 col-md-6 me-auto">
+                            
+                        </div>
+                        <div className="col-lg-3 col-md-6 my-3 me-auto">
+                                    <h6>Total transaction successful: {this.state.totalTransactionSuccessful}</h6>
+                                    <h6>Total transaction Failed: {this.state.totalTransactionFailed}</h6>
+                                    <h6>Transaction failed count: {this.state.totalCountFailed}</h6>
+                                    <h6>Transaction successful count: {this.state.totalCountSuccessful}</h6>
                                 {/* <div className="ms-auto position-relative">
                                     <div className="position-absolute top-50 translate-middle-y search-icon px-3">
                                         <i className="bi bi-search"></i>
@@ -538,7 +555,6 @@ class DealerTransaction extends React.Component {
                                     />
                                 </div> */}
                             </div>
-                        </div>
                     </div>
                     <div class="card-body">
                         <div class="table-responsive">

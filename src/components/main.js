@@ -31,6 +31,7 @@ class Main extends React.Component {
       startDate: new Date(),
       endDate: new Date(),
       users: [],
+      transactions: [],
       totalTransactionSum:0,
       totalTransactionSuccessful:0,
       totalTransactionFailed:0
@@ -127,7 +128,9 @@ class Main extends React.Component {
         }
         else {
           // const trans = res.data.data.data.reverse();
-          this.setState({  totalTransactionSum: res.data.summary.totalTransactionCount,
+          this.setState({  
+            transactions: res.data.data,
+            totalTransactionSum: res.data.summary.totalTransactionCount,
             totalTransactionSuccessful:res.data.summary.totalCountSuccessful,
             totalTransactionFailed: res.data.summary.totalCountFailed,} );
           
@@ -263,7 +266,10 @@ class Main extends React.Component {
         },
       ],
     };
-
+    var formatter = new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: "NGN",
+  });
     return (
       <div className="page-content">
         <div className="row">
@@ -459,6 +465,58 @@ class Main extends React.Component {
             </div>
           </div>
         </div>
+        <div class="card-body">
+                        <div class="table-responsive">
+                            <table className="table align-middle mb-0">
+                                <thead className="table-light">
+                                    <tr>
+                                        <th>Merchant</th>
+                                        <th>Network</th>
+                                        <th>Beneficiary</th>
+                                        <th>Amount</th>
+                                        <th>Type</th>
+                                        <th>Date</th>
+                                        <th>Current Balance</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {this.state.transactions.length !== 0 ? (
+                                      this.state.transactions.slice(0, 10).map((voucher, index) => (
+                                            <tr key={index}>
+
+                                                <td>
+                                                    <div className="d-flex align-items-center gap-3">
+                                                        <div className="product-info">
+                                                            <h6 className="product-name mb-1">
+                                                                {voucher.accountId}
+                                                            </h6>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>{voucher?.networkId}</td>
+                                                <td>{voucher?.beneficiary}</td>
+                                                <td>{formatter.format(voucher.amount)}</td>
+                                                <td>{voucher.requestType}</td>
+                                                <td>
+                                                    {voucher.requestDate !== undefined
+                                                        ? voucher.requestDate.split("T")[0]
+                                                        : 0}
+                                                </td>
+                                                <td>{formatter.format(voucher.newBalance)}</td>
+                                                <td>{voucher.statusMessage}</td>
+                                            </tr>
+                                        ))
+                                    ) : (
+                                        <tr colSpan="7">
+                                            <td>No Transaction Record.</td>
+                                        </tr>
+                                    )}
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                    </div>
       </div >
     );
   }

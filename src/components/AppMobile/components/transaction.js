@@ -3,7 +3,8 @@ import React from "react";
 import DatePicker from "react-datepicker";
 import cookie from "react-cookies";
 import "react-datepicker/dist/react-datepicker.css";
-import { CLIQ_BASE_URL, WEB_BASE_URL } from "../../webbase";
+import { CLIQ_BASE_URL, WEB_BASE_URL, UNIFIED_BASE_URL } from "../../webbase";
+import { toast } from "react-toastify";
 
 class Transaction extends React.Component {
   constructor() {
@@ -13,6 +14,8 @@ class Transaction extends React.Component {
       startDate: new Date(),
       endDate: new Date(),
       transactions: [],
+      users:[],
+      selectedDealer:'',
       fundingHistory: [],
       token: cookie.load("token"),
       networks: [
@@ -38,6 +41,7 @@ class Transaction extends React.Component {
     this.setStartDate = this.setStartDate.bind(this);
     this.setEndDate = this.setEndDate.bind(this);
     this.getTransactions = this.getTransactions.bind(this);
+    this.getDealers = this.getDealers.bind(this);
   }
   setStartDate(date) {
     this.setState({
@@ -45,10 +49,22 @@ class Transaction extends React.Component {
     });
   }
 
+  makeShortDate(datew) {
+    datew = new Date(datew);
+    let yy = datew.getFullYear();
+    let mm = datew.getMonth();
+    let dd = datew.getDate();
+    let shortDate = `${yy}/${mm < 10 ? 0 : ""}${mm + 1}/${dd < 10 ? 0 : ""
+      }${dd}`;
+    return shortDate;
+  }
   //write a funtion to get the transactions
   getTransactions() {
+    let datee = this.makeShortDate(this.state.endDate);
+    let yesterday = "";
+    yesterday = this.makeShortDate(this.state.startDate)
     axios
-      .get(CLIQ_BASE_URL + "/api/v3/w3/topupmobile-custom-report?startDate=2024-07-10&endDate=2024-07-11&beneficiaryPhone&merchantEmail=merchant@topupcliq.com&network&product&statusCode&customerRef", {
+      .get(CLIQ_BASE_URL + "/api/v3/w3/topupmobile-custom-report?startDate="+yesterday.split('/').join('-') +"&endDate=" +  datee.split('/').join('-') +  "&beneficiaryPhone&merchantEmail="+ this.state.selectedDealer+ "&network&product&statusCode&customerRef", {
         headers: {
           authorization: this.state.token,
         },
@@ -73,6 +89,30 @@ class Transaction extends React.Component {
       });
   }
 
+  getDealers() {
+    axios
+        .post(UNIFIED_BASE_URL + "/onboarding/all-merchants", {},{
+            headers: {
+                authorization: this.state.token,
+            },
+        })
+        .then((res) => {
+            console.log(res.data);
+            if (res.data.status === "2000") {
+                this.setState({
+                    users: res.data.data.data,
+                    selectedDealer: res.data.data.data[0].businessEmail
+                });
+
+                // this.getTransactions();
+            } else {
+                toast.error(res.data.description);
+            }
+        })
+        .catch((err) => {
+            console.log(err);
+        });
+}
 
   setEndDate(date) {
     this.setState({
@@ -82,6 +122,14 @@ class Transaction extends React.Component {
 
   componentDidMount() {
     this.getTransactions();
+    this.getDealers();
+  }
+
+  componentDidUpdate(prevProps, prevState) {
+    // Check if merchantEmail has changed
+    if (prevState.selectedDealer !== this.state.selectedDealer ||prevState.startDate !== this.state.startDate ||prevState.endDate !== this.state.endDate ) {
+      this.getTransactions();
+    }
   }
 
   render() {
@@ -102,13 +150,7 @@ class Transaction extends React.Component {
               </ol>
             </nav>
           </div>
-          <div className="ms-auto">
-            <div className="btn-group">
-              <button type="button" className="btn btn-primary">
-                Wallet Balance: &#8358;200
-              </button>
-            </div>
-          </div>
+         
         </div>
 
         <div className="card">
@@ -116,11 +158,11 @@ class Transaction extends React.Component {
             <form className="row">
               <div className="row">
                 <div className="col-6">
-                  <label className="form-label">Transaction Date:</label>
+                  <p className="form-label">Transaction Date:</p>
                   <DatePicker
-                    selected={this.state.startDate}
-                    onSelect={(date) => this.setStartDate(date)}
-                    onChange={(date) => this.setStartDate(date)}
+                    selected={this.state.endDate}
+                    onSelect={(date) => this.setEndDate(date)}
+                    onChange={(date) => this.setEndDate(date)}
                   />
                 </div>
                 <div className="col-4">
@@ -139,6 +181,25 @@ class Transaction extends React.Component {
                 </div>
               </div>
               <div className="row">
+              <div className="col-lg-3 col-6 mt-4 col-md-3">
+                                <select
+                                    className="form-select"
+                                    value={this.state.selectedDealer}
+                                    onChange={(event) => {
+                                        this.setState({
+                                            selectedDealer: event.target.value,
+                                        });
+                                        
+                                    }}
+                                >
+                                    {
+                                        this.state.users.map((user, index) => (
+                                            <option key={index} value={user?.businessEmail}>{user?.businessName}</option>
+                                        ))
+                                    }
+                                </select>
+                          
+                </div>
                 <div className="col-4">
                   <button
                     style={{ marginTop: 29 }}

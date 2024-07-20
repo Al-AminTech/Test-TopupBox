@@ -12,6 +12,7 @@ import Enterprise from "./Enterprise/enterprise";
 import Vas from "./VAS/vas";
 import CreateUser from "./CreateUser";
 import Users from "./users";
+import Sme from "./SME";
 
 class Dashboard extends React.Component {
   constructor(props) {
@@ -91,6 +92,11 @@ class Dashboard extends React.Component {
             path="/bills"
             key={30}
             render={(routerProps) => <Vas {...this.props}></Vas>}
+          />
+           <Route
+            path="/ussd/transactions"
+            key={130}
+            render={(routerProps) => <Sme {...this.props}></Sme>}
           />
         </Switch>
       </div >
