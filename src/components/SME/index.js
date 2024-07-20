@@ -583,7 +583,7 @@ class Sme extends React.Component {
                                                 </td>
                                                 <td>{voucher?.value}</td>
                                                 <td>{formatter.format(voucher.unitPrice)}</td>
-                                                <td></td>
+                                               
                                                 <td>{voucher.userId}</td>
                                                 <td>
                                                     {voucher.dateCreated !== undefined
