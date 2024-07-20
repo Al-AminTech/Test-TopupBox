@@ -465,7 +465,7 @@ class SideBar extends React.Component {
         </ul>
 
         <div class="breadcrumb-item active px-4 mt-4 pt-4 mb-4">
-          Copyright © 2022 TopUpBox. All rights reserved.
+          Copyright © 2024 TopUpBox. All rights reserved.
         </div>
       </aside>
     );
