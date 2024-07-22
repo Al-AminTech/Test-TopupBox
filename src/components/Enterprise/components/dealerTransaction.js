@@ -316,7 +316,7 @@ class DealerTransaction extends React.Component {
                         <form className="row">
                             <div className="row">
                                 <div className="col-3">
-                                    <label className="form-label">From:</label>
+                                    <p className="form-label">From:</p>
                                     <DatePicker
                                         selected={this.state.startDate}
                                         onSelect={(date) => this.setStartDate(date)}
@@ -324,7 +324,7 @@ class DealerTransaction extends React.Component {
                                     />
                                 </div>
                                 <div className="col-3">
-                                    <label className="form-label">To:</label>
+                                    <p className="form-label">To:</p>
                                     <DatePicker
                                         selected={this.state.endDate}
                                         onSelect={(date) => this.setEndDate(date)}
@@ -539,22 +539,73 @@ class DealerTransaction extends React.Component {
                             </div>
                             
                         </div>
-                        <div className="col-lg-3 col-md-6 my-3 me-auto">
-                                    <h6>Total transaction successful: {this.state.totalTransactionSuccessful}</h6>
-                                    <h6>Total transaction Failed: {this.state.totalTransactionFailed}</h6>
-                                    <h6>Transaction failed count: {this.state.totalCountFailed}</h6>
-                                    <h6>Transaction successful count: {this.state.totalCountSuccessful}</h6>
-                                {/* <div className="ms-auto position-relative">
-                                    <div className="position-absolute top-50 translate-middle-y search-icon px-3">
-                                        <i className="bi bi-search"></i>
-                                    </div>
-                                    <input
-                                        className="form-control ps-5"
-                                        type="text"
-                                        placeholder="Search Payment"
-                                    />
-                                </div> */}
-                            </div>
+                        <div className="row row-cols-1 my-3 row-cols-lg-2 row-cols-xl-2 row-cols-xxl-4">
+          <div className="col">
+            <div className="card overflow-hidden radius-10">
+              <div className="card-body">
+                <div className="d-flex align-items-stretch justify-content-between overflow-hidden">
+                  <div className="w-50">
+                    <p>Total transaction successful</p>
+                    <h4 className="">{this.state.totalTransactionSuccessful}</h4>
+                  </div>
+                  <div className="w-50">
+                    <p className="mb-3 float-end text-success"></p>
+                    <div id="chart4"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="col">
+            <div className="card overflow-hidden radius-10">
+              <div className="card-body">
+                <div className="d-flex align-items-stretch justify-content-between overflow-hidden">
+                  <div className="w-50">
+                    <p>Total transaction Failed</p>
+                    <h4 className="">{this.state.totalTransactionFailed}</h4>
+                  </div>
+                  <div className="w-50">
+                    <p className="mb-3 float-end text-success"></p>
+                    <div id="chart1"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="col">
+            <div className="card overflow-hidden radius-10">
+              <div className="card-body">
+                <div className="d-flex align-items-stretch justify-content-between overflow-hidden">
+                  <div className="w-50">
+                    <p>Transaction failed <br></br> count</p>
+                    <h4 className="">{this.state.totalCountFailed}</h4>
+                  </div>
+                  <div className="w-50">
+                    <p className="mb-3 float-end text-success"></p>
+                    <div id="chart2"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="col">
+            <div className="card overflow-hidden radius-10">
+              <div className="card-body">
+                <div className="d-flex align-items-stretch justify-content-between overflow-hidden">
+                  <div className="w-50">
+                    <p>Transaction successful count</p>
+                    <h4 className="">{this.state.totalCountSuccessful}</h4>
+                  </div>
+                  <div className="w-50">
+                    <p className="mb-3 float-end text-success"></p>
+                    <div id="chart3"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+                        
                     </div>
                     <div class="card-body">
                         <div class="table-responsive">

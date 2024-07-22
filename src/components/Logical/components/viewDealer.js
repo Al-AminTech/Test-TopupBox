@@ -56,7 +56,33 @@ class ViewDealer extends React.Component {
         console.log(err);
       });
   }
+  toggleUser(email) {
+    console.log(email);
+    axios
+      .post(
+        UNIFIED_BASE_URL + "/dealer/activate-merchant?emailAddress=" + email,
+        {},
+        {
+          headers: {
+            authorization: this.state.token,
+            emailAddress: email,
+          },
+        }
+      )
+      .then((res) => {
+        console.log(res);
+        if (res.data.status === "2000") {
+          toast.success("Dealer Reinvited successfully");
+        } else {
+          toast.error(res.data.description);
+        }
 
+        this.getUsers();
+      })
+      .catch((err) => {
+        console.log(err);
+      });
+  }
   //get all users
   getUsers() {
     axios
@@ -199,6 +225,16 @@ class ViewDealer extends React.Component {
                             title="Disable"
                           >
                             <i className="bi bi-x-circle-fill"></i>
+                          </a>
+                          <a
+                            href="javascript:;"
+                            className="text-danger"
+                            data-bs-toggle="tooltip"
+                            data-bs-placement="bottom"
+                             title="Toggle user"
+                             onClick={(e) => this.toggleUser(user?.businessEmail)}
+                          >
+                              <i className="bi bi-toggle-on"></i>
                           </a>
                         </div>
                       </td>

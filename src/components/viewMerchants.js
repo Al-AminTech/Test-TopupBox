@@ -61,6 +61,33 @@ class ViewMerchants extends React.Component {
                 console.log(err);
             });
     }
+    toggleUser(email) {
+        console.log(email);
+        axios
+            .post(
+                WEB_BASE_URL + "/manage/activate-dealer?dealerId=" + email,
+                {},
+                {
+                    headers: {
+                        authorization: this.state.token,
+                        emailAddress: email,
+                    },
+                }
+            )
+            .then((res) => {
+                console.log(res);
+                if (res.data.status === "2000") {
+                    toast.success(res.data.description);
+                } else {
+                    toast.error(res.data.description);
+                }
+
+                this.getUsers();
+            })
+            .catch((err) => {
+                console.log(err);
+            });
+    }
 
     //get all users
     getUsers() {
@@ -176,8 +203,42 @@ class ViewMerchants extends React.Component {
                 </div>
                 <div className="card">
                     <div className="card-body">
-                    <h4>Active Marchant: {this.state.activeCount}</h4>
-                        <h4>Inactive Marchant: {this.state.inactiveCount}</h4>
+                    <div className="row row-cols-1 my-3 row-cols-lg-2 row-cols-xl-2 row-cols-xxl-4">
+          <div className="col">
+            <div className="card overflow-hidden radius-10">
+              <div className="card-body">
+                <div className="d-flex align-items-stretch justify-content-between overflow-hidden">
+                  <div className="w-50">
+                    <p>Active <br></br> Marchant</p>
+                    <h4 className="">{this.state.activeCount}</h4>
+                  </div>
+                  <div className="w-50">
+                    <p className="mb-3 float-end text-success"></p>
+                    <div id="chart4"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="col">
+            <div className="card overflow-hidden radius-10">
+              <div className="card-body">
+                <div className="d-flex align-items-stretch justify-content-between overflow-hidden">
+                  <div className="w-50">
+                    <p>Inactive Marchant</p>
+                    <h4 className="">{this.state.inactiveCount}</h4>
+                  </div>
+                  <div className="w-50">
+                    <p className="mb-3 float-end text-success"></p>
+                    <div id="chart1"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+         
+        </div>
                         <div className="d-flex align-items-center">
                         
                             <h5 className="mb-0">All Users Under You</h5>
@@ -230,7 +291,7 @@ class ViewMerchants extends React.Component {
                                                 <div className="table-actions d-flex align-items-center gap-3 fs-6">
                                                     <a
                                                         href="javascript:void(0);"
-                                                        class="text-success mx-2"
+                                                        className="text-success mx-2"
                                                         title="ReInvite Dealer"
                                                         data-bs-original-title="Reprint"
                                                         aria-label="Reprint"
@@ -246,6 +307,16 @@ class ViewMerchants extends React.Component {
                                                         title="Delete"
                                                     >
                                                         <i className="bi bi-trash-fill"></i>
+                                                    </a>
+                                                    <a
+                                                        href="javascript:;"
+                                                        className="text-danger"
+                                                        data-bs-toggle="tooltip"
+                                                        data-bs-placement="bottom"
+                                                        title="Toggle user"
+                                                        onClick={(e) => this.toggleUser(user?.businessEmail)}
+                                                    >
+                                                        <i className="bi bi-toggle-on"></i>
                                                     </a>
                                                 </div>
                                             </td>

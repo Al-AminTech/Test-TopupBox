@@ -45,7 +45,7 @@ class Transaction extends React.Component {
         //check if data isnt null
         if (res.data.data !== null) {
           this.setState({
-            transactions: res.data.reportData,
+            transactions: res.data.data,
             // fundingHistory: res.data.data.data2,
           });
         }

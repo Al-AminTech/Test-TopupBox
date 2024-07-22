@@ -4,7 +4,7 @@ import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import axios from "axios";
 import cookie from "react-cookies";
-import { VAS_BASE_URL, WEB_BASE_URL } from "../../webbase";
+import { VAS_BASE_URL, WEB_BASE_URL, UNIFIED_BASE_URL } from "../../webbase";
 class Users extends React.Component {
   constructor(props) {
     super(props);
@@ -12,12 +12,15 @@ class Users extends React.Component {
       userEmail: cookie.load("user"),
       token: cookie.load("token"),
       users: [],
+      users2: [],
+      selectedDealer: "topupbox",
     };
     console.log(this.state.token);
     this.onInviteUser = this.onInviteUser.bind(this);
     this.getUsers = this.getUsers.bind(this);
     this.onChangeRole = this.onChangeRole.bind(this);
     this.onFundUser = this.onFundUser.bind(this);
+    this.getDealers = this.getDealers.bind(this);
   }
 
   onInviteUser(event) {
@@ -71,7 +74,7 @@ class Users extends React.Component {
   //get all users
   getUsers() {
     axios
-      .get(VAS_BASE_URL + "/bills/get-user", {
+      .get(VAS_BASE_URL + "/bills/get-all-users?dealerId="+this.state.selectedDealer, {
         headers: {
           authorization: this.state.token,
         },
@@ -87,13 +90,43 @@ class Users extends React.Component {
       });
   }
 
+  getDealers() {
+    axios
+    .post(UNIFIED_BASE_URL + "/onboarding/all-merchants", {},{
+            headers: {
+                authorization: this.state.token,
+            },
+        })
+        .then((res) => {
+            console.log(res.data);
+            if (res.data.status === "2000") {
+                this.setState({
+                    users2: res.data.data.data,
+                   
+                });
+
+                // this.getTransactions();
+            } else {
+                toast.error(res.data.description);
+            }
+        })
+        .catch((err) => {
+            console.log(err);
+        });
+}
   //set state for formRole
   onChangeRole(event) { }
 
   componentDidMount() {
     this.getUsers();
+    this.getDealers()
   }
-
+  componentDidUpdate(prevProps, prevState) {
+    // Check if merchantEmail has changed
+    if (prevState.selectedDealer !== this.state.selectedDealer  ) {
+        this.getUsers();
+    }
+  }
   render() {
     return (
       <main className="page-content">
@@ -139,7 +172,40 @@ class Users extends React.Component {
                   placeholder="search"
                 />
               </form>
+              <div className="row">
+              
+                {/* <div className="col-4">
+                  <button
+                    style={{ marginTop: 29 }}
+                    className="btn btn-primary d-flex"
+                  >
+                    <div>
+                      <i class="bi bi-cloud-arrow-down-fill"></i>
+                    </div>
+                    <div className="mx-3">Download Report</div>
+                  </button>
+                </div> */}
+              </div>
             </div>
+            <div className="col-lg-3 col-6 mt-4 col-md-3">
+                                <select
+                                    className="form-select"
+                                    value={this.state.selectedDealer}
+                                    onChange={(event) => {
+                                        this.setState({
+                                            selectedDealer: event.target.value,
+                                        });
+                                        
+                                    }}
+                                >
+                                    {
+                                        this.state.users2.map((user, index) => (
+                                            <option key={index} value={user?.businessEmail}>{user?.businessName}</option>
+                                        ))
+                                    }
+                                </select>
+                          
+                </div>
             <div className="table-responsive mt-3">
               <table className="table align-middle">
                 <thead className="table-secondary">
