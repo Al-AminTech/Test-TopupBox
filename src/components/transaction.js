@@ -74,18 +74,14 @@ class Transaction extends React.Component {
   //function to call custom report API for Enterprise
   getEnterpriseReport() {
     let api = "";
-    const today = new Date();
-    let datee = this.makeShortDate(this.state.endDate);
-    let yesterday = "";
-    yesterday = this.makeShortDate(this.state.startDate)
-
+   
     api = "/merchant/unicard-custom-report";
 
     axios
       .get(UNIFIED_BASE_URL + api + "?startDate=" +
-        this.state.toDate.split('/').join('-') +
+        this.makeShortDate(this.state.startDate).split('/').join('-') +
         "&endDate=" +
-        this.state.fromDate.split('/').join('-') + "&username=" + this.state.dealerId, {
+        this.makeShortDate(this.state.endDate).split('/').join('-') + "&username=" + this.state.dealerId, {
         headers: {
           authorization: this.state.token,
         },
@@ -143,7 +139,7 @@ class Transaction extends React.Component {
     this.props.onChangeRole(selectedDealerId);
   };
   componentDidUpdate(prevProps, prevState) {
-    if (prevState.dealerId !== this.state.dealerId) {
+    if (prevState.dealerId !== this.state.dealerId || prevState.startDate !== this.state.startDate || prevState.endDate !== this.state.endDate  ) {
       this.getEnterpriseReport();
     }
   }
@@ -226,18 +222,17 @@ class Transaction extends React.Component {
                     selected={this.state.startDate}
                     onSelect={(date) =>{ 
                       this.setStartDate(date)
-                      this.getEnterpriseReport()
+                      
                       }}
                     onChange={(date) => {
                       this.setStartDate(date)
-                      this.getEnterpriseReport()
                       }}
                   />
                 </div>
                 <div className="col-3">
                   <p className="form-label">To:</p>
                   <DatePicker
-                    selected={this.state.startDate}
+                    selected={this.state.endDate}
                     onSelect={(date) => {
                       this.setEndDate(date)
                       this.getEnterpriseReport()
