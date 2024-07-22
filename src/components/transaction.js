@@ -20,7 +20,7 @@ class Transaction extends React.Component {
       transactions: [],
       dataByDate: {},
       currentPage: 1,
-      dealerId: "dealer@topupbox.com",
+      dealerId: "mobile@topupcliq.com",
       product: "Enterprise",
       dealers: [],
     };
@@ -88,16 +88,17 @@ class Transaction extends React.Component {
       })
       .then((res) => {
         console.log(res.data)
-        if (res.data.description === "No data available") {
+        if (res.data.status === "2000") {
+          this.setState({ transactions: res.data.report.reverse() });
+          this.reduceTransactions(res.data.report.reverse());
         }
         else {
           // const trans = res.data.data.data.reverse();
-          this.setState({ transactions: res.data.data.reverse() });
-          this.reduceTransactions(res.data.data.reverse());
+       
         }
       })
       .catch((err) => {
-        toast.error("Error fetching transactions");
+        // toast.error("Error fetching transactions");
         console.log(err)
       });
   }
@@ -342,13 +343,10 @@ class Transaction extends React.Component {
                 <thead className="table-light">
                   <tr>
                     <th>ID</th>
-                    <th>Dealer ID</th>
-                    <th>Network</th>
-                    <th>Beneficiary</th>
-                    <th>Amount</th>
-                    <th>Type</th>
+                    <th>Value</th>
+                    <th>Unit Price</th>
+                    <th>User id</th>
                     <th>Date</th>
-                    <th>Current Balance</th>
                     <th>Status</th>
                   </tr>
                 </thead>
@@ -356,30 +354,26 @@ class Transaction extends React.Component {
                   {transactionsToDisplay.length !== 0 ? (
                     transactionsToDisplay.map((voucher, index) => (
                       <tr key={index}>
-                        <td>{index + 1}- ({voucher.id})</td>
+                        <td>{voucher.id}</td>
                         <td>
                           <div className="d-flex align-items-center gap-3">
                             <div className="product-info">
                               <h6 className="product-name mb-1">
-                                {voucher.dealerId}
+                                {voucher.value}
                               </h6>
                             </div>
                           </div>
                         </td>
                         <td>
-                        {voucher?.networkId == '1'? 'MTN':
-                          voucher?.networkId == '2'?'Glo':voucher?.networkId == '3'?'9mobile':voucher?.networkId == '4'?'Airtel':'' }
+                        {formatter.format(voucher.unitPrice)}
                         </td>
-                        <td>{voucher?.beneficiary}</td>
-                        <td>{formatter.format(voucher.amount)}</td>
-                        <td>{voucher.requestType}</td>
+                        <td>{voucher?.userId}</td>
                         <td>
-                          {voucher.requestDate !== undefined
-                            ? voucher.requestDate.split("T")[0]
+                          {voucher.dateCreated !== undefined
+                            ? voucher.dateCreated.split("T")[0]
                             : 0}
                         </td>
-                        <td>{formatter.format(voucher.newBalance)}</td>
-                        <td>{voucher.statusMessage}</td>
+                        <td>{voucher.used?'Used':"Unused"}</td>
                       </tr>
                     ))
                   ) : (
