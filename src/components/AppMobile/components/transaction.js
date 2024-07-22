@@ -15,7 +15,7 @@ class Transaction extends React.Component {
       endDate: new Date(),
       transactions: [],
       users:[],
-      selectedDealer:'',
+      selectedDealer:'topupbox',
       fundingHistory: [],
       token: cookie.load("token"),
       networks: [

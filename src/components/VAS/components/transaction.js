@@ -12,11 +12,15 @@ class Transaction extends React.Component {
       someKey: "someValue",
       startDate: new Date(),
       endDate: new Date(),
+      fromDate: this.makeShortDate(new Date()),
+      toDate: this.makeShortDate(new Date()),
       transactions: [],
       fundingHistory: [],
+      users:[],
       marchantList:[],
+      merchantEmail:'topupbox',
       merchantId: "",
-      merchantEmail:'mobile@topupcliq.com',
+      selectedDealer:'topupbox',
       token: cookie.load("token"),
     };
     //binding this to event-handler functions
@@ -24,18 +28,26 @@ class Transaction extends React.Component {
     this.setEndDate = this.setEndDate.bind(this);
     this.getTransactions = this.getTransactions.bind(this);
     this.getMerchant = this.getMerchant.bind(this);
+   
   }
   setStartDate(date) {
     this.setState({
       startDate: date,
     });
   }
-
+  makeShortDate(datew) {
+    datew = new Date(datew);
+    let yy = datew.getFullYear();
+    let mm = datew.getMonth();
+    let dd = datew.getDate();
+    let shortDate = `${yy}/${mm < 10 ? 0 : ""}${mm + 1}/${dd < 10 ? 0 : ""
+      }${dd}`;
+    return shortDate;
+  }
   //write a funtion to get the transactions
   getTransactions() {
     axios
-      .get(VAS_BASE_URL + "/bills/custom-report"+
-        "?endDate=2024-10-20" + "&startDate=2023-10-18" +"&merchantEmail=" + this.state.merchantEmail + "&product&serviceType&status&statusCode=200", {
+      .get(VAS_BASE_URL + "/bills/custom-report?endDate="+this.makeShortDate(this.state.endDate).split('/').join('-') +"&startDate="+this.makeShortDate(this.state.startDate).split('/').join('-') +"&merchantEmail="+this.state.merchantEmail+"&product&statusCode=200", {
         headers: {
           authorization: this.state.token,
         },
@@ -70,7 +82,7 @@ class Transaction extends React.Component {
         })
         .then((res) => {
 
-            this.setState({ marchantList: res.data.data.data });
+            this.setState({marchantList: res.data.data.data });
         })
         .catch((err) => { console.log(UNIFIED_BASE_URL + " " + err); })
 }
@@ -87,9 +99,9 @@ class Transaction extends React.Component {
       });
       
   };
-  componentDidUpdate(prevProps, prevState) {
+  componentDidUpdate(prevProps, prevState ) {
     // Check if merchantEmail has changed
-    if (prevState.merchantEmail !== this.state.merchantEmail) {
+    if (prevState.merchantEmail !== this.state.merchantEmail || prevState.endDate !== this.state.endDate || prevState.startDate !== this.state.startDate) {
       this.getTransactions();
     }
   }
@@ -201,6 +213,36 @@ class Transaction extends React.Component {
               </div>
             </div>
           </div>
+          <div className=" row m-3">
+          <div className="col-3">
+                  <p className="form-label">From:</p>
+                  <DatePicker
+                    selected={this.state.startDate}
+                    onSelect={(date) =>{ 
+                      this.setStartDate(date)
+                      
+                      }}
+                    onChange={(date) => {
+                      this.setStartDate(date)
+                      }}
+                  />
+                </div>
+                <div className="col-3">
+                  <p className="form-label">To:</p>
+                  <DatePicker
+                    selected={this.state.endDate}
+                    onSelect={(date) => {
+                      this.setEndDate(date)
+                      
+                      }}
+                    onChange={(date) => {
+                      this.setEndDate(date)
+                      
+                      }}
+                  />
+                </div>
+               
+          </div>
           <div class="card-body">
             <div class="table-responsive">
               <table
@@ -235,7 +277,7 @@ class Transaction extends React.Component {
                 </tbody>
               </table>
             </div>
-            <nav class="float-end mt-3">
+            {/* <nav class="float-end mt-3">
               <ul class="pagination">
                 <li class="page-item disabled">
                   <a class="page-link" href="#">
@@ -263,7 +305,7 @@ class Transaction extends React.Component {
                   </a>
                 </li>
               </ul>
-            </nav>
+            </nav> */}
           </div>
         </div>
       </main>
