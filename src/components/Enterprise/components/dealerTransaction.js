@@ -46,7 +46,7 @@ class DealerTransaction extends React.Component {
             selectedNetwork: "MTN",
             merchantId: "",
             status: "200",
-            selectedDealer: "topupbox",
+            selectedDealer: "dealer@topupbox.com",
             totalTransactionFailed:'',
             totalTransactionCount:"",
             totalTransactionSuccessful:"",
@@ -144,7 +144,7 @@ class DealerTransaction extends React.Component {
                  "?startDate=" +
                  this.state.fromDate.split('/').join('-') +
                 "&endDate=" +
-                this.state.toDate.split('/').join('-') + "&offSet=0&page=1000&network=&msisdn= &merchantId="+ this.state.selectedDealer +"&customerRef=&beneficiaryPhone=", {
+                this.state.toDate.split('/').join('-') + "&offSet=0&page=1000&network=&msisdn=&dealerEmail="+ this.state.selectedDealer +"&customerRef=&beneficiaryPhone=", {
                 headers: {
                     authorization: this.state.token,
                 },
@@ -168,7 +168,7 @@ class DealerTransaction extends React.Component {
                 }
             })
             .catch((err) => {
-                toast.error("Error fetching transactions");
+                // toast.error("Error fetching transactions");
                 console.log(err)
             });
     };
@@ -243,7 +243,7 @@ class DealerTransaction extends React.Component {
 
                     // this.getTransactions();
                 } else {
-                    toast.error(res.data.description);
+                    // toast.error(res.data.description);
                 }
             })
             .catch((err) => {
@@ -532,7 +532,7 @@ class DealerTransaction extends React.Component {
                                 >
                                     {
                                         this.state.users.map((user, index) => (
-                                            <option key={index} value={user?.dealerId}>{user?.dealerId}</option>
+                                            <option key={index} value={user?.businessEmail}>{user?.dealerId}</option>
                                         ))
                                     }
                                 </select>

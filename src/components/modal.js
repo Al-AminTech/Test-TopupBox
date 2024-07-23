@@ -40,6 +40,7 @@ class Modal extends React.Component {
                     value={this.props.formEmail}
                     disabled={ifEmailEditable}
                   />
+
                 </div>
                 <div className="col-12">
                   <label className="form-label">Role</label>
@@ -50,8 +51,8 @@ class Modal extends React.Component {
                     onChange={(event) => this.props.onChangeRole(event)}
                   >
                     <option selected=""> Select Role</option>
-                    <option value="1">Operator</option>
-                    <option value="2">Agent</option>
+                     <option value="TOPUPBOX_MANAGER">TOPUPBOX_MANAGER</option>
+                    <option value="TOPUPBOX_ADMIN">TOPUPBOX_ADMIN</option>
                   </select>
                 </div>
               </form>

@@ -2,7 +2,7 @@ import axios from "axios";
 import React from "react";
 import cookie from "react-cookies";
 import { ToastContainer, toast } from "react-toastify";
-import { WEB_BASE_URL } from "./webbase";
+import { UNIFIED_BASE_URL, WEB_BASE_URL } from "./webbase";
 
 class CreateUser extends React.Component {
   constructor() {
@@ -11,12 +11,31 @@ class CreateUser extends React.Component {
       token: cookie.load("token"),
       formEmail: "",
       formRole: "",
+      users:[],
       formName: "",
     };
     this.onInviteUser = this.onInviteUser.bind(this);
 
     this.onChangeEmail = this.onChangeEmail.bind(this);
     this.onChangeRole = this.onChangeRole.bind(this);
+    this.getRoleList = this.getRoleList.bind(this);
+  }
+  getRoleList() {
+    axios
+      .get(WEB_BASE_URL+ "/admin/get-roles",{
+        headers: {
+          authorization: this.state.token,
+        },
+      })
+      .then((res) => {
+        console.log(res.data);
+        this.setState({
+          users: res.data.data,
+        });
+      })
+      .catch((err) => {
+        console.log(err);
+      });
   }
 
   
@@ -88,7 +107,9 @@ class CreateUser extends React.Component {
       formRole: event.target.value,
     });
   }
-
+  componentDidMount() {
+    this.getRoleList();
+  }
   render() {
     return (
       <main className="page-content">
@@ -118,13 +139,7 @@ class CreateUser extends React.Component {
               </ol>
             </nav>
           </div>
-          <div className="ms-auto">
-            <div className="btn-group">
-              <button type="button" className="btn btn-primary">
-                Wallet Balance: &#8358;200
-              </button>
-            </div>
-          </div>
+        
         </div>
 
         <div className="card">
@@ -171,9 +186,12 @@ class CreateUser extends React.Component {
                     required
                   >
                     <option selected=""> Select Role</option>
-                    <option value="TOPUPBOX_OPERATOR">TOPUPBOX_OPERATOR</option>
+                    {this.state.users.map((e, index) =>{
+                      return <option key={index} value={e.inviteRole}>{e.inviteRole}</option>
+                    })}
+                    {/* <option value="TOPUPBOX_OPERATOR">TOPUPBOX_OPERATOR</option>
                     <option value="TOPUPBOX_MANAGER">TOPUPBOX_MANAGER</option>
-                    <option value="TOPUPBOX_ADMIN">TOPUPBOX_ADMIN</option>
+                    <option value="TOPUPBOX_ADMIN">TOPUPBOX_ADMIN</option> */}
                   </select>
                 </div>
                 <div className="col-4">
@@ -196,11 +214,11 @@ class CreateUser extends React.Component {
     );
   }
 
-  componentDidMount() {
-    this.setState({
-      someKey: "otherValue",
-    });
-  }
+  // componentDidMount() {
+  //   this.setState({
+  //     someKey: "otherValue",
+  //   });
+  // }
 }
 
 export default CreateUser;
