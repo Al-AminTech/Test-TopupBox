@@ -167,7 +167,7 @@ class Sme extends React.Component {
                 }
             })
             .catch((err) => {
-                toast.error("Error fetching transactions");
+                // toast.error("Error fetching transactions");
                 console.log(err)
             });
     };
@@ -538,21 +538,58 @@ class Sme extends React.Component {
                             </div>
                             
                         </div>
-                        <div className="col-lg-3 col-md-6 my-3 me-auto">
-                                    <h6>Sales value: {this.state.totalCountSuccessful}</h6>
-                                    <h6>Total generated: {this.state.totalTransactionFailed}</h6>
-                                    <h6>Sales unit: {this.state.totalTransactionCount}</h6>
-                                {/* <div className="ms-auto position-relative">
-                                    <div className="position-absolute top-50 translate-middle-y search-icon px-3">
-                                        <i className="bi bi-search"></i>
-                                    </div>
-                                    <input
-                                        className="form-control ps-5"
-                                        type="text"
-                                        placeholder="Search Payment"
-                                    />
-                                </div> */}
-                            </div>
+                        <div className="row my-4 row-cols-1 row-cols-lg-2 row-cols-xl-2 row-cols-xxl-4">
+          <div className="col">
+            <div className="card overflow-hidden radius-10">
+              <div className="card-body">
+                <div className="d-flex align-items-stretch justify-content-between overflow-hidden">
+                  <div className="w-50">
+                    <p>Sales <br></br> value</p>
+                    <h4 className=""> {this.state.totalCountSuccessful}</h4>
+                  </div>
+                  <div className="w-50">
+                    <p className="mb-3 float-end text-success"></p>
+                    <div id="chart4"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="col">
+            <div className="card overflow-hidden radius-10">
+              <div className="card-body">
+                <div className="d-flex align-items-stretch justify-content-between overflow-hidden">
+                  <div className="w-50">
+                    <p>Total generated:</p>
+                    <h4 className="">{this.state.totalTransactionFailed}</h4>
+                  </div>
+                  <div className="w-50">
+                    <p className="mb-3 float-end text-success"></p>
+                    <div id="chart1"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="col">
+            <div className="card overflow-hidden radius-10">
+              <div className="card-body">
+                <div className="d-flex align-items-stretch justify-content-between overflow-hidden">
+                  <div className="w-50">
+                    <p>Sales <br></br> unit</p>
+                    <h4 className="">{this.state.totalTransactionCount}</h4>
+                  </div>
+                  <div className="w-50">
+                    <p className="mb-3 float-end text-success"></p>
+                    <div id="chart2"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+         
+                          </div>
+                        
                     </div>
                     <div class="card-body">
                         <div class="table-responsive">

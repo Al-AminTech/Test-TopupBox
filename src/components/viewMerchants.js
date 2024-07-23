@@ -62,6 +62,7 @@ class ViewMerchants extends React.Component {
             });
     }
     toggleUser(email) {
+        const id = toast.loading("Please wait...");
         console.log(email);
         axios
             .post(
@@ -77,9 +78,18 @@ class ViewMerchants extends React.Component {
             .then((res) => {
                 console.log(res);
                 if (res.data.status === "2000") {
-                    toast.success(res.data.description);
+                    toast.update(id, {
+                        render: res.data.description,
+                        type: "success",
+                        isLoading: false,
+                      });
+                   
                 } else {
-                    toast.error(res.data.description);
+                    toast.update(id, {
+                        render:  res.data.description,
+                        type: "error",
+                        isLoading: false,
+                      });
                 }
 
                 this.getUsers();

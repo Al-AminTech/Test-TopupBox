@@ -23,6 +23,9 @@ class Transaction extends React.Component {
       dealerId: "mobile@topupcliq.com",
       product: "Enterprise",
       dealers: [],
+      salesValue: 0,
+      totalGenerated: 0,
+      salesUnits: 0
     };
     //binding this to event-handler functions
     this.setStartDate = this.setStartDate.bind(this);
@@ -89,7 +92,11 @@ class Transaction extends React.Component {
       .then((res) => {
         console.log(res.data)
         if (res.data.status === "2000") {
-          this.setState({ transactions: res.data.report.reverse() });
+          this.setState({ transactions: res.data.report.reverse(),
+            salesValue:  res.data.data.salesValue,
+            totalGenerated:res.data.data["total generated"],
+            salesUnits:res.data.data.salesUnits,
+           });
           this.reduceTransactions(res.data.report.reverse());
         }
         else {
@@ -324,14 +331,60 @@ class Transaction extends React.Component {
                 </div>
               </div>
 
-              <div className="col-lg-2 col-6 col-md-3">
-                <select className="form-select">
-                  <option>Show 10</option>
-                  <option>Show 30</option>
-                  <option>Show 50</option>
-                </select>
+             
+            </div>
+            <div className="row my-4 row-cols-1 row-cols-lg-2 row-cols-xl-2 row-cols-xxl-4">
+          <div className="col">
+            <div className="card overflow-hidden radius-10">
+              <div className="card-body">
+                <div className="d-flex align-items-stretch justify-content-between overflow-hidden">
+                  <div className="w-50">
+                    <p>Sales <br></br> value</p>
+                    <h4 className=""> {this.state.salesValue}</h4>
+                  </div>
+                  <div className="w-50">
+                    <p className="mb-3 float-end text-success"></p>
+                    <div id="chart4"></div>
+                  </div>
+                </div>
               </div>
             </div>
+          </div>
+          <div className="col">
+            <div className="card overflow-hidden radius-10">
+              <div className="card-body">
+                <div className="d-flex align-items-stretch justify-content-between overflow-hidden">
+                  <div className="w-50">
+                    <p>Total generated:</p>
+                    <h4 className="">{this.state.totalGenerated}</h4>
+                  </div>
+                  <div className="w-50">
+                    <p className="mb-3 float-end text-success"></p>
+                    <div id="chart1"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="col">
+            <div className="card overflow-hidden radius-10">
+              <div className="card-body">
+                <div className="d-flex align-items-stretch justify-content-between overflow-hidden">
+                  <div className="w-50">
+                    <p>Sales <br></br> unit</p>
+                    <h4 className="">{this.state.salesUnits}</h4>
+                  </div>
+                  <div className="w-50">
+                    <p className="mb-3 float-end text-success"></p>
+                    <div id="chart2"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+         
+                          </div>
+                        
           </div>
           <div class="card-body">
             <div class="table-responsive">

@@ -58,6 +58,7 @@ class ViewDealer extends React.Component {
   }
   toggleUser(email) {
     console.log(email);
+    const id = toast.loading("Please wait...");
     axios
       .post(
         UNIFIED_BASE_URL + "/dealer/activate-merchant?emailAddress=" + email,
@@ -72,9 +73,17 @@ class ViewDealer extends React.Component {
       .then((res) => {
         console.log(res);
         if (res.data.status === "2000") {
-          toast.success("Dealer Reinvited successfully");
+          toast.update(id, {
+            render: res.data.description,
+            type: "success",
+            isLoading: false,
+          });
         } else {
-          toast.error(res.data.description);
+          toast.update(id, {
+            render:  res.data.description,
+            type: "error",
+            isLoading: false,
+          });
         }
 
         this.getUsers();

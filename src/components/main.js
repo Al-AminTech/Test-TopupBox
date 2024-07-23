@@ -3,7 +3,7 @@ import axios from "axios";
 // import jsPDF from "jspdf";
 // import html2canvas from "html2canvas";
 // import Voucheritem from "./voucheritem";
-import { WEB_BASE_URL,UNIFIED_BASE_URL, } from "./webbase";
+import { WEB_BASE_URL,UNIFIED_BASE_URL, CLIQ_BASE_URL} from "./webbase";
 import cookie from "react-cookies";
 import { ToastContainer, toast } from "react-toastify";
 import {
@@ -34,7 +34,9 @@ class Main extends React.Component {
       transactions: [],
       totalTransactionSum:0,
       totalTransactionSuccessful:0,
-      totalTransactionFailed:0
+      totalTransactionFailed:0,
+      totalNoOfUser: 0,
+      totalTransaction:0
     };
     this.getVouchers = this.getVouchers.bind(this);
     this.getEnterpriseReport = this.getEnterpriseReport.bind(this);
@@ -133,6 +135,32 @@ class Main extends React.Component {
             totalTransactionSum: res.data.summary.totalTransactionCount,
             totalTransactionSuccessful:res.data.summary.totalCountSuccessful,
             totalTransactionFailed: res.data.summary.totalCountFailed,} );
+          
+        }
+      })
+      .catch((err) => {
+        toast.error("Error fetching transactions");
+        console.log(err)
+      });
+      axios
+      .get(CLIQ_BASE_URL + '/api/v3/w3/sumarry-trans-report?merchantEmail=mobile@topupcliq.com&startDate=' +
+        yesterday.split('/').join('-') +
+        "&endDate=" +
+        datee.split('/').join('-') , {
+        headers: {
+          authorization: this.state.token,
+        },
+      })
+      .then((res) => {
+        console.log(res.data)
+        if (res.data.description === "No data available") {
+        }
+        else {
+          // const trans = res.data.data.data.reverse();
+          this.setState({  
+            totalNoOfUser:res.data.userData.activeUsersCount + res.data.userData.inactiveUsersCount,
+            totalTransaction:res.data.transactionsLog.totalTransactionCount
+          } );
           
         }
       })
@@ -438,7 +466,7 @@ class Main extends React.Component {
                 <div className="d-flex align-items-stretch justify-content-between overflow-hidden">
                   <div className="w-50">
                     <p>Topupcliq App Users</p>
-                    <h4 className="">0</h4>
+                    <h4 className="">{this.state.totalNoOfUser}</h4>
                   </div>
                   <div className="w-50">
                     <p className="mb-3 float-end text-success"></p>
@@ -454,7 +482,7 @@ class Main extends React.Component {
                 <div className="d-flex align-items-stretch justify-content-between overflow-hidden">
                   <div className="w-50">
                     <p>TopupCliq Transactions</p>
-                    <h4 className="">0</h4>
+                    <h4 className="">{this.state.totalTransaction}</h4>
                   </div>
                   <div className="w-50">
                     <p className="mb-3 float-end text-success"></p>
