@@ -46,7 +46,7 @@ class Transaction extends React.Component {
             selectedNetwork: "MTN",
             merchantId: "",
             status: "200",
-            selectedDealer: "",
+            selectedDealer: "mobile@topupcliq.com",
         };
         //binding this to event-handler functions
         this.setStartDate = this.setStartDate.bind(this);
@@ -250,7 +250,7 @@ class Transaction extends React.Component {
                 if (res.data.status === "2000") {
                     this.setState({
                         users: res.data.data.data,
-                        selectedDealer: res.data.data.data[0].businessEmail
+                       
                     });
 
                     // this.getTransactions();
