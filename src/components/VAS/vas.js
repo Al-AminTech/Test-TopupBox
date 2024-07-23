@@ -6,6 +6,7 @@ import Transaction from "./components/transaction";
 import Users from "./components/users";
 import Withdrawals from "./components/withdrawals";
 import Invoices from "./components/invoices";
+import DirectFunding from "./components/directFunding";
 
 class Vas extends React.Component {
     constructor() {
@@ -36,6 +37,12 @@ class Vas extends React.Component {
                         path="/bills/invoices"
                         key={26}
                         render={(routerProps) => <Invoices {...routerProps}></Invoices>}
+                    />
+                     <Route
+                        exact
+                        path="/bills/fund"
+                        key={280}
+                        render={(routerProps) => <DirectFunding {...routerProps}></DirectFunding>}
                     />
                 </Switch>
             </div>

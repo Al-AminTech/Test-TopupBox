@@ -119,7 +119,7 @@ class Main extends React.Component {
       .get(UNIFIED_BASE_URL + api + "?startDate=" +
         yesterday.split('/').join('-') +
         "&endDate=" +
-        datee.split('/').join('-') + "&offSet=0&page=1000&network=&dealerId=topupbox" , {
+        datee.split('/').join('-') + "&offSet=0&page=1000&network=&dealerId=topupbox&dealerEmail=dealer@topupbox.com" , {
         headers: {
           authorization: this.state.token,
         },
