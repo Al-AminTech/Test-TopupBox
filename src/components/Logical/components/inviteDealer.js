@@ -174,7 +174,7 @@ class InviteDealer extends React.Component {
                   </a>
                 </li>
                 <li className="breadcrumb-item active" aria-current="page">
-                  Invite Merchant
+                  Invite Dealer
                 </li>
               </ol>
             </nav>
@@ -259,7 +259,7 @@ class InviteDealer extends React.Component {
                 <input
                   type="submit"
                   class="btn btn-primary px-4"
-                  value="Invite Merchant"
+                  value="Invite Dealer"
                 />
               </div>
             </form>
