@@ -304,7 +304,7 @@ class ViewMerchants extends React.Component {
                                                     >
                                                         <i class="bi  bi-arrow-repeat"></i>
                                                     </a>
-                                                    <a
+                                                    {/* <a
                                                         href="javascript:;"
                                                         className="text-danger"
                                                         data-bs-toggle="tooltip"
@@ -312,10 +312,10 @@ class ViewMerchants extends React.Component {
                                                         title="Delete"
                                                     >
                                                         <i className="bi bi-trash-fill"></i>
-                                                    </a>
+                                                    </a> */}
                                                     <a
                                                         href="javascript:;"
-                                                        className="text-danger"
+                                                        className= {user?.status === "active"? `text-success `:`text-danger`}
                                                         data-bs-toggle="tooltip"
                                                         data-bs-placement="bottom"
                                                         title="Toggle user"

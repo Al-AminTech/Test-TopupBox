@@ -210,7 +210,7 @@ class ViewDealer extends React.Component {
                           >
                             <i class="bi  bi-arrow-repeat"></i>
                           </a>
-                          <a
+                          {/* <a
                             href="javascript:void(0);"
                             class="text-success mx-2"
                             title="Get Reports"
@@ -219,8 +219,8 @@ class ViewDealer extends React.Component {
                             onClick={(e) => { }}
                           >
                             <i class="bi bi-bar-chart-fill"></i>
-                          </a>
-                          <a
+                          </a> */}
+                          {/* <a
                             href="javascript:;"
                             className="text-danger"
                             data-bs-toggle="tooltip"
@@ -228,10 +228,10 @@ class ViewDealer extends React.Component {
                             title="Disable"
                           >
                             <i className="bi bi-x-circle-fill"></i>
-                          </a>
+                          </a> */}
                           <a
                             href="javascript:;"
-                            className="text-danger"
+                            className= {user?.status === "active"? `text-success `:`text-danger`}
                             data-bs-toggle="tooltip"
                             data-bs-placement="bottom"
                              title="Toggle user"
