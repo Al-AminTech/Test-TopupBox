@@ -37,37 +37,10 @@ class ViewMerchants extends React.Component {
 
     reInvite(email) {
         console.log(email);
+        const id = toast.loading("Please wait...");
         axios
             .post(
                 WEB_BASE_URL + "/admin/re-invite-merchant?emailAddress=" + email,
-                {},
-                {
-                    headers: {
-                        authorization: this.state.token,
-                        emailAddress: email,
-                    },
-                }
-            )
-            .then((res) => {
-                console.log(res);
-                if (res.data.status === "2000") {
-                    toast.success("merchant Reinvited successfully");
-                } else {
-                    toast.error(res.data.description);
-                }
-
-                this.getUsers();
-            })
-            .catch((err) => {
-                console.log(err);
-            });
-    }
-    toggleUser(email) {
-        const id = toast.loading("Please wait...");
-        console.log(email);
-        axios
-            .post(
-                WEB_BASE_URL + "/manage/activate-dealer?dealerId=" + email,
                 {},
                 {
                     headers: {
@@ -84,7 +57,44 @@ class ViewMerchants extends React.Component {
                         type: "success",
                         isLoading: false,
                       });
-                   
+                      window.location.reload()
+                } else {
+                    toast.update(id, {
+                        render:  res.data.description,
+                        type: "error",
+                        isLoading: false,
+                      });
+                }
+
+                this.getUsers();
+            })
+            .catch((err) => {
+                console.log(err);
+            });
+    }
+    toggleUser(email) {
+        const id = toast.loading("Please wait...");
+        console.log(email);
+        axios
+            .post(
+                UNIFIED_BASE_URL + "/dealer/activate-merchant?emailAddress=" + email,
+                {},
+                {
+                    headers: {
+                        authorization: this.state.token,
+                        emailAddress: email,
+                    },
+                }
+            )
+            .then((res) => {
+                console.log(res);
+                if (res.data.status === "2000") {
+                    toast.update(id, {
+                        render: res.data.description,
+                        type: "success",
+                        isLoading: false,
+                      });
+                   window.location.reload()
                 } else {
                     toast.update(id, {
                         render:  res.data.description,

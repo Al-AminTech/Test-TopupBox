@@ -31,37 +31,10 @@ class ViewDealer extends React.Component {
 
   reInvite(email) {
     console.log(email);
-    axios
-      .post(
-        UNIFIED_BASE_URL + "/manage/re-inviteDealer?emailAddress=" + email,
-        {},
-        {
-          headers: {
-            authorization: this.state.token,
-            emailAddress: email,
-          },
-        }
-      )
-      .then((res) => {
-        console.log(res);
-        if (res.data.status === "2000") {
-          toast.success("Dealer Reinvited successfully");
-        } else {
-          toast.error(res.data.description);
-        }
-
-        this.getUsers();
-      })
-      .catch((err) => {
-        console.log(err);
-      });
-  }
-  toggleUser(email) {
-    console.log(email);
     const id = toast.loading("Please wait...");
     axios
       .post(
-        UNIFIED_BASE_URL + "/dealer/activate-merchant?emailAddress=" + email,
+        UNIFIED_BASE_URL + "/manage/re-inviteDealer?emailAddress=" + email,
         {},
         {
           headers: {
@@ -78,6 +51,43 @@ class ViewDealer extends React.Component {
             type: "success",
             isLoading: false,
           });
+        } else {
+          toast.update(id, {
+            render:  res.data.description,
+            type: "error",
+            isLoading: false,
+          });
+        }
+
+        this.getUsers();
+      })
+      .catch((err) => {
+        console.log(err);
+      });
+  }
+  toggleUser(email) {
+    console.log(email);
+    const id = toast.loading("Please wait...");
+    axios
+      .post(
+        UNIFIED_BASE_URL + "/manage/activate-dealer?dealerId=" + email,
+        {},
+        {
+          headers: {
+            authorization: this.state.token,
+            emailAddress: email,
+          },
+        }
+      )
+      .then((res) => {
+        console.log(res);
+        if (res.data.status === "2000") {
+          toast.update(id, {
+            render: res.data.description,
+            type: "success",
+            isLoading: false,
+          });
+          window.location.reload()
         } else {
           toast.update(id, {
             render:  res.data.description,
@@ -204,9 +214,7 @@ class ViewDealer extends React.Component {
                             title="ReInvite Dealer"
                             data-bs-original-title="Reprint"
                             aria-label="Reprint"
-                            onClick={(e) => {
-
-                            }}
+                            onClick={(e) => this.reInvite(user?.businessEmail)}
                           >
                             <i class="bi  bi-arrow-repeat"></i>
                           </a>
@@ -235,7 +243,7 @@ class ViewDealer extends React.Component {
                             data-bs-toggle="tooltip"
                             data-bs-placement="bottom"
                              title="Toggle user"
-                             onClick={(e) => this.toggleUser(user?.businessEmail)}
+                             onClick={(e) => this.toggleUser(user?.dealerId)}
                           >
                               <i className="bi bi-toggle-on"></i>
                           </a>
