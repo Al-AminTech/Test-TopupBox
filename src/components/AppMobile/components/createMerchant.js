@@ -276,7 +276,7 @@ function DailyLimit() {
   const onSubmit = (e) =>{
     e.preventDefault();
     const id = toast.loading("Please wait...");
-   axios.post(CLIQ_BASE_URL + "api/v3/w3/daily-limits",
+   axios.post(CLIQ_BASE_URL + "/api/v3/w3/daily-limits",
     {
      
       "dailyUnits": unit,
