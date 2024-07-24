@@ -251,7 +251,7 @@ function DailyLimit() {
 
   useEffect(() =>{
     axios
-    .get(CLIQ_BASE_URL + "api/v3/w3/daily-limits", {
+    .get(CLIQ_BASE_URL + "/api/v3/w3/daily-limits", {
       headers: {
         authorization: token,
       },
