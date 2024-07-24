@@ -33,6 +33,7 @@ class Main extends React.Component {
       users: [],
       transactions: [],
       totalTransactionSum:0,
+      totalTransactionSum2:0,
       totalTransactionSuccessful:0,
       totalTransactionFailed:0,
       totalNoOfUser: 0,
@@ -133,6 +134,7 @@ class Main extends React.Component {
           this.setState({  
             transactions: res.data.data,
             totalTransactionSum: res.data.summary.totalTransactionCount,
+            totalTransactionSum2: res.data.summary.totalTransactionSum,
             totalTransactionSuccessful:res.data.summary.totalTransactionSuccessful,
             totalTransactionFailed: res.data.summary.totalTransactionFailed,} );
           
@@ -417,7 +419,7 @@ class Main extends React.Component {
                                                 <h5 className="" style={{
                                                     fontSize: "14px",
                                                     fontWeight: "600",
-                                                }}>0</h5>
+                                                }}>{this.state.totalTransactionSum2}</h5>
                                             </div>
 
                                         </div>

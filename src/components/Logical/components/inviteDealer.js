@@ -259,7 +259,7 @@ class InviteDealer extends React.Component {
                 <input
                   type="submit"
                   class="btn btn-primary px-4"
-                  value="Invite Dealer"
+                  value="Invite Merchant"
                 />
               </div>
             </form>

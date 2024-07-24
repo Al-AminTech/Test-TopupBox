@@ -15,7 +15,7 @@ class Transaction extends React.Component {
       endDate: new Date(),
       transactions: [],
       users:[],
-      selectedDealer:'topupbox',
+      selectedDealer:'mobile@topupcliq.com',
       fundingHistory: [],
       token: cookie.load("token"),
       networks: [
@@ -100,8 +100,7 @@ class Transaction extends React.Component {
             console.log(res.data);
             if (res.data.status === "2000") {
                 this.setState({
-                    users: res.data.data.data,
-                    selectedDealer: res.data.data.data[0].businessEmail
+                    users: res.data.data.data
                 });
 
                 // this.getTransactions();
