@@ -47,6 +47,11 @@ class Transaction extends React.Component {
             merchantId: "",
             status: "200",
             selectedDealer: "mobile@topupcliq.com",
+            totalTransactionFailed:'',
+            totalTransactionCount:"",
+            totalTransactionSuccessful:"",
+            totalCountFailed:"",
+            totalCountSuccessful:""
         };
         //binding this to event-handler functions
         this.setStartDate = this.setStartDate.bind(this);
@@ -149,7 +154,13 @@ class Transaction extends React.Component {
                     // const filteredTransactions = trans.filter(transaction => 
                     //     (transaction.customerReference + transaction.requestType + transaction?.beneficiary).includes(this.state.filterValue)
                     // );
-                    this.setState({ transactions: trans });
+                    this.setState({ transactions: trans,
+                        totalCountSuccessful:  res.data.summary.totalCountSuccessful,
+                        totalTransactionFailed:res.data.summary.totalTransactionFailed,
+                        totalTransactionCount:res.data.summary.totalTransactionCount,
+                        totalTransactionSuccessful:res.data.summary.totalTransactionSuccessful,
+                        totalCountFailed: res.data.summary.totalCountFailed,
+                     });
                     this.reduceTransactions(trans);
                 }
             })
@@ -503,7 +514,72 @@ class Transaction extends React.Component {
                         </form>
                     </div>
                 </div >
-
+                <div className="row row-cols-1 my-3 row-cols-lg-2 row-cols-xl-2 row-cols-xxl-4">
+                    <div className="col">
+                        <div className="card overflow-hidden radius-10">
+                        <div className="card-body">
+                            <div className="d-flex align-items-stretch justify-content-between overflow-hidden">
+                            <div className="w-50">
+                                <p>Total <br></br>transaction successful</p>
+                                <h4 className="">{this.state.totalTransactionSuccessful}</h4>
+                            </div>
+                            <div className="w-50">
+                                <p className="mb-3 float-end text-success"></p>
+                                <div id="chart4"></div>
+                            </div>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+                    <div className="col">
+                        <div className="card overflow-hidden radius-10">
+                        <div className="card-body">
+                            <div className="d-flex align-items-stretch justify-content-between overflow-hidden">
+                            <div className="w-50">
+                                <p>Total <br></br> transaction Failed</p>
+                                <h4 className="">{this.state.totalTransactionFailed}</h4>
+                            </div>
+                            <div className="w-50">
+                                <p className="mb-3 float-end text-success"></p>
+                                <div id="chart1"></div>
+                            </div>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+                    <div className="col">
+                        <div className="card overflow-hidden radius-10">
+                        <div className="card-body">
+                            <div className="d-flex align-items-stretch justify-content-between overflow-hidden">
+                            <div className="w-50">
+                                <p>Transaction failed <br></br> count</p>
+                                <h4 className="">{this.state.totalCountFailed}</h4>
+                            </div>
+                            <div className="w-50">
+                                <p className="mb-3 float-end text-success"></p>
+                                <div id="chart2"></div>
+                            </div>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+                    <div className="col">
+                        <div className="card overflow-hidden radius-10">
+                        <div className="card-body">
+                            <div className="d-flex align-items-stretch justify-content-between overflow-hidden">
+                            <div className="w-50">
+                                <p>Transaction successful count</p>
+                                <h4 className="">{this.state.totalCountSuccessful}</h4>
+                            </div>
+                            <div className="w-50">
+                                <p className="mb-3 float-end text-success"></p>
+                                <div id="chart3"></div>
+                            </div>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+                        </div>
                 <div className="card">
                     <div className="card-header py-3">
                         <div className="row g-3">
@@ -549,7 +625,7 @@ class Transaction extends React.Component {
                                 </select>
                             </div>
                             <div className="col-lg-3 col-md-6 me-auto">
-                                <div className="ms-auto position-relative">
+                                {/* <div className="ms-auto position-relative">
                                     <div className="position-absolute top-50 translate-middle-y search-icon px-3">
                                         <i className="bi bi-search"></i>
                                     </div>
@@ -558,7 +634,7 @@ class Transaction extends React.Component {
                                         type="text"
                                         placeholder="Search Payment"
                                     />
-                                </div>
+                                </div> */}
                             </div>
                         </div>
                     </div>

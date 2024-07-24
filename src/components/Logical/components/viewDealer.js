@@ -186,16 +186,10 @@ class ViewDealer extends React.Component {
                       <td>{index + 1}</td>
                       <td>
                         <div className="d-flex align-items-center gap-3 cursor-pointer">
-                          <img
-                            src="assets/images/dummy.png"
-                            className="rounded-circle"
-                            width="44"
-                            height="44"
-                            alt=""
-                          />
+                         
                           <div className="">
                             <p className="mb-0"></p>
-                            {user.dealerName}
+                            {user.businessName}
                           </div>
                         </div>
                       </td>

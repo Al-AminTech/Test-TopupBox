@@ -15,7 +15,8 @@ class ViewMerchants extends React.Component {
             users2: [],
             selectedDealer: "topupbox",
             activeCount:0,
-            inactiveCount:0
+            inactiveCount:0,
+            email:''
         };
         console.log(this.state.token);
         this.onInviteUser = this.onInviteUser.bind(this);
@@ -281,16 +282,10 @@ class ViewMerchants extends React.Component {
                                             <td>{index + 1}</td>
                                             <td>
                                                 <div className="d-flex align-items-center gap-3 cursor-pointer">
-                                                    <img
-                                                        src="assets/images/dummy.png"
-                                                        className="rounded-circle"
-                                                        width="44"
-                                                        height="44"
-                                                        alt=""
-                                                    />
+                                                   
                                                     <div className="">
                                                         <p className="mb-0"></p>
-                                                        {user.dealerName}
+                                                        {user.businessName}
                                                     </div>
                                                 </div>
                                             </td>

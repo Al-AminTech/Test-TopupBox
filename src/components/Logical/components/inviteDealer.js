@@ -174,7 +174,7 @@ class InviteDealer extends React.Component {
                   </a>
                 </li>
                 <li className="breadcrumb-item active" aria-current="page">
-                  Invite Dealer to Logical
+                  Invite Merchant
                 </li>
               </ol>
             </nav>

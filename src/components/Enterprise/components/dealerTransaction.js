@@ -604,7 +604,7 @@ class DealerTransaction extends React.Component {
               </div>
             </div>
           </div>
-        </div>
+                        </div>
                         
                     </div>
                     <div class="card-body">

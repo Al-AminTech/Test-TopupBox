@@ -12,6 +12,7 @@ class Users extends React.Component {
       userEmail: cookie.load("user"),
       token: cookie.load("token"),
       users: [],
+      email:''
     };
     console.log(this.state.token);
     this.onInviteUser = this.onInviteUser.bind(this);
@@ -31,7 +32,7 @@ class Users extends React.Component {
   //get all users
   getUsers() {
     axios
-      .get(WEB_BASE_URL + "/admin/get-user", {
+      .get(WEB_BASE_URL + "/admin/get-all-users", {
         headers: {
           authorization: this.state.token,
         },
@@ -147,13 +148,7 @@ class Users extends React.Component {
                       <td>{index + 1}</td>
                       <td>
                         <div className="d-flex align-items-center gap-3 cursor-pointer">
-                          <img
-                            src="assets/images/dummy.png"
-                            className="rounded-circle"
-                            width="44"
-                            height="44"
-                            alt=""
-                          />
+                          
                           <div className="">
                             <p className="mb-0">
                               {user.firstName} {user.lastName}
@@ -162,7 +157,7 @@ class Users extends React.Component {
                         </div>
                       </td>
                       <td>{user.emailAddress}</td>
-                      <td>Merchant</td>
+                      <td>{user.userRole}</td>
                       <td>
                         <div className="table-actions d-flex align-items-center gap-3 fs-6">
                           <a
@@ -171,6 +166,11 @@ class Users extends React.Component {
                             data-bs-toggle="modal"
                             data-bs-target="#editModal"
                             title="Edit"
+                            onClick={()=>{
+                              this.setState({
+                                 email: user.emailAddress,
+                                });
+                            }}
                           >
                             <i className="bi bi-pencil-fill"></i>
                           </a>
@@ -196,7 +196,7 @@ class Users extends React.Component {
                 onSubmit={this.onInviteUser}
                 onChangeEmail={this.onChangeEmail}
                 onChangeRole={this.onChangeRole}
-                formEmail={"Thomas@gmail.com"}
+                formEmail={this.state.email}
                 formRole={this.state.formRole}
               ></Modal>
             </div>

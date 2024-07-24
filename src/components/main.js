@@ -133,8 +133,8 @@ class Main extends React.Component {
           this.setState({  
             transactions: res.data.data,
             totalTransactionSum: res.data.summary.totalTransactionCount,
-            totalTransactionSuccessful:res.data.summary.totalCountSuccessful,
-            totalTransactionFailed: res.data.summary.totalCountFailed,} );
+            totalTransactionSuccessful:res.data.summary.totalTransactionSuccessful,
+            totalTransactionFailed: res.data.summary.totalTransactionFailed,} );
           
         }
       })
@@ -158,8 +158,8 @@ class Main extends React.Component {
         else {
           // const trans = res.data.data.data.reverse();
           this.setState({  
-            totalNoOfUser:res.data.userData.activeUsersCount + res.data.userData.inactiveUsersCount,
-            totalTransaction:res.data.transactionsLog.totalTransactionCount
+            totalNoOfUser:res.data.data.userData.activeUsersCount + res.data.data.userData.inactiveUsersCount,
+            totalTransaction:res.data.data.transactionsLog.totalTransactionCount
           } );
           
         }
