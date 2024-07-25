@@ -40,7 +40,7 @@ class ViewMerchants extends React.Component {
         const id = toast.loading("Please wait...");
         axios
             .post(
-                UNIFIED_BASE_URL + "/admin/re-invite-merchant?emailAddress=" + email,
+                UNIFIED_BASE_URL + "/onboarding/re-invite-user?emailAddress=" + email,
                 {},
                 {
                     headers: {
