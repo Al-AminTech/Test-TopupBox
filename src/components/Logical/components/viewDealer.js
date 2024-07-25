@@ -69,13 +69,12 @@ class ViewDealer extends React.Component {
     console.log(email);
     const id = toast.loading("Please wait...");
     axios
-      .post(
-        UNIFIED_BASE_URL + "/manage/activate-dealer?dealerId=" + email,
-        {},
+      .get(
+        UNIFIED_BASE_URL + "/manage/activate-dealer?dealerId="+email ,
         {
           headers: {
             authorization: this.state.token,
-            emailAddress: email,
+            dealerId: email,
           },
         }
       )

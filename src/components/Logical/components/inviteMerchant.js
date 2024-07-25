@@ -66,10 +66,10 @@ class InviteMerchant extends React.Component {
     event.preventDefault();
     const id = toast.loading("Please wait...");
     const { businessEmail, businessName } = this.state;
-    if (this.state.formState == "") {
-      alert("State is invalid. Select a state");
-      return;
-    }
+    // if (this.state.formState == "") {
+    //   alert("State is invalid. Select a state");
+    //   return;
+    // }
     const { history } = this.props;
     const data = {
       businessEmail: businessEmail,
@@ -77,10 +77,15 @@ class InviteMerchant extends React.Component {
       businessAlias: this.state.dealerId,
       merchantEmail:businessEmail,
       emailAddress:businessEmail,
-      localGovArea: [this.state.formState],
+      firstName:this.state.firstName,
+      lastName:this.state.lastName,
+      address:this.state.address,
+      localGovArea:[
+        "surulere"
+      ],
       categoryId: 636000,
       states: this.state.formState,
-       userRole: "MANAGER"
+       userRole: "MERCHANT"
     };
     console.log(data);
     fetch(UNIFIED_BASE_URL + "/onboarding/invite-user", {
@@ -192,6 +197,34 @@ class InviteMerchant extends React.Component {
                 this.onSubmit(event);
               }}
             >
+             <div class="col-6">
+                <label class="form-label">Firstname</label>
+                <input
+                  type="text"
+                  name="firstname"
+                  class="form-control"
+                  style={{ borderRadius: "17px" }}
+                  value={this.state.firstName}
+                  onChange={(event) => {
+                    this.setState({ firstName: event.target.value });
+                  }}
+                  required
+                />
+              </div>
+              <div class="col-6">
+                <label class="form-label">Lastname</label>
+                <input
+                  type="text"
+                  name="dealerId"
+                  class="form-control"
+                  style={{ borderRadius: "17px" }}
+                  value={this.state.lastName}
+                  onChange={(event) => {
+                    this.setState({ lastName: event.target.value });
+                  }}
+                  required
+                />
+              </div>
               <div class="col-6">
                 <label class="form-label">Business Name</label>
                 <input
@@ -224,7 +257,7 @@ class InviteMerchant extends React.Component {
                 />
               </div>
 
-              <div className="col-6">
+              {/* <div className="col-6">
                 <label className="form-label">State</label>
                 <div className="ms-auto position-relative">
                   <div className="position-absolute top-50 translate-middle-y search-icon px-3"></div>
@@ -237,7 +270,7 @@ class InviteMerchant extends React.Component {
                     borderRadius="17px"
                   />
                 </div>
-              </div>
+              </div> */}
               {
                 this.state.formState != "" ?
                   <div div className="col-6">
@@ -257,6 +290,23 @@ class InviteMerchant extends React.Component {
                     </div>
                   </div> : <></>
               }
+              <div class="col-6">
+                <label class="form-label">Address</label>
+                <input
+                  type="text"
+                  name="Address"
+                  class="form-control"
+                  style={{ borderRadius: "17px" }}
+                  value={this.state.address}
+                  onChange={(event) => {
+                    this.setState({
+                      address: event.target.value,
+                    });
+                  }}
+                  required
+                />
+              </div>
+
 
               <div class="text-start">
                 <input
