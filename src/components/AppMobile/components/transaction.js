@@ -64,7 +64,7 @@ class Transaction extends React.Component {
     let yesterday = "";
     yesterday = this.makeShortDate(this.state.startDate)
     axios
-      .get(CLIQ_BASE_URL + "/api/v3/w3/topupmobile-custom-report?startDate="+ datee.split('/').join('-')+"&endDate=" + yesterday.split('/').join('-')  +  "&beneficiaryPhone&merchantEmail="+ this.state.selectedDealer+ "&network&product&statusCode&customerRef", {
+      .get(CLIQ_BASE_URL + "/api/v3/w3/mobile-custom-report?startDate="+ datee.split('/').join('-') +"&endDate=" +   yesterday.split('/').join('-')  +  "&beneficiaryPhone&merchantEmail="+ this.state.selectedDealer+ "&network&product&statusCode&customerRef", {
         headers: {
           authorization: this.state.token,
         },
