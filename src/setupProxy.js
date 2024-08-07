@@ -18,7 +18,7 @@ module.exports = function (app) {
   app.use(
     "/admin",
     createProxyMiddleware({
-      target: "https://sandbox.adminapi.topupbox.com/services",
+      target: "https://adminapi.topupbox.com/services",
       changeOrigin: true,
       pathRewrite: {
         '^/admin': '',
@@ -31,7 +31,7 @@ module.exports = function (app) {
 
   app.use(
     createProxyMiddleware('/cliq', {
-      target: 'https://sandbox.api.topupcliq.com/services', // API endpoint 1
+      target: 'https://api.topupcliq.com/services', // API endpoint 1
       changeOrigin: true,
       pathRewrite: {
         '^/cliq': '',

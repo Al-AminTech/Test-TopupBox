@@ -73,7 +73,7 @@ class Transaction extends React.Component {
         //check if data isnt null
         if (res.data.data !== null) {
           this.setState({
-            transactions: res.data.data?.reverse(),
+            transactions: res.data.data?.data.reverse(),
             fundingHistory: res.data.data2,
           });
         }
@@ -92,6 +92,7 @@ class Transaction extends React.Component {
   getDealers() {
     axios
         .post(UNIFIED_BASE_URL + "/onboarding/all-merchants", {},{
+          
             headers: {
                 authorization: this.state.token,
             },
