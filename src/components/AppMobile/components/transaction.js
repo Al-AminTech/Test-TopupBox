@@ -64,7 +64,7 @@ class Transaction extends React.Component {
     let yesterday = "";
     yesterday = this.makeShortDate(this.state.startDate)
     axios
-      .get(CLIQ_BASE_URL + "/api/v3/w3/mobile-custom-report?startDate="+ datee.split('/').join('-') +"&endDate=" +   yesterday.split('/').join('-')  +  "&beneficiaryPhone&merchantEmail="+ this.state.selectedDealer+ "&network&product&statusCode&customerRef", {
+      .get(CLIQ_BASE_URL + "/api/v3/w3/mobile-custom-report?startDate="+ datee.split('/').join('-') +"&endDate=" +   yesterday.split('/').join('-')  +  "&merchantEmail="+ this.state.selectedDealer+ "&statusCode=2000", {
         headers: {
           authorization: this.state.token,
         },
@@ -73,8 +73,8 @@ class Transaction extends React.Component {
         //check if data isnt null
         if (res.data.data !== null) {
           this.setState({
-            transactions: res.data.data?.data.reverse(),
-            fundingHistory: res.data.data2,
+            transactions: res.data.data,
+            fundingHistory: res.data.data,
           });
         }
         else {
@@ -133,6 +133,10 @@ class Transaction extends React.Component {
   }
 
   render() {
+    var formatter = new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: "NGN",
+    });
     return (
       <main className="page-content">
         <div className="page-breadcrumb d-none d-sm-flex align-items-center mb-3">
@@ -200,7 +204,7 @@ class Transaction extends React.Component {
                                 </select>
                           
                 </div>
-                <div className="col-4">
+                {/* <div className="col-4">
                   <button
                     style={{ marginTop: 29 }}
                     className="btn btn-primary d-flex"
@@ -210,7 +214,7 @@ class Transaction extends React.Component {
                     </div>
                     <div className="mx-3">Download Report</div>
                   </button>
-                </div>
+                </div> */}
               </div>
             </form>
           </div>
@@ -250,11 +254,14 @@ class Transaction extends React.Component {
               >
                 <thead>
                   <tr>
-                    <th>ID</th>
-                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Product</th>
+                    <th>Business name</th>
                     <th>Network</th>
                     <th>Amount</th>
-                    <th>Type</th>
+                    <th>Current balance</th>
+                    <th>Refund status</th>
+                    <th>Beneficiary Phone</th>
                     <th>Transaction date</th>
                   </tr>
                 </thead>
@@ -262,12 +269,15 @@ class Transaction extends React.Component {
                   {
                     this.state.transactions.map((transaction, index) => (
                       <tr key={index}>
-                        <td>{transaction?.id}</td>
-                        <td>{transaction?.username}</td>
-                        <td>{this.state.networks.find(item => item.id == transaction?.narration?.split("/")[1])?.name}</td>
-                        <td>NGN {transaction?.amount}</td>
-                        <td>{transaction?.transType == "C" ? "Credit" : "Debit"}</td>
-                        <td>{transaction?.createdDate.split("T")[0]}</td>
+                        <td>{transaction?.emailAddress}</td>
+                        <td>{transaction?.product}</td>
+                        <td>{transaction?.businessName}</td>
+                        <td>{transaction?.network}</td>
+                        <td> {formatter.format(transaction?.amount)}</td>
+                        <td>{formatter.format(transaction?.amountAfter)} </td>
+                        <td>{transaction?.refundStatus}</td>
+                        <td>{transaction?.beneficiaryPhone}</td>
+                        <td>{transaction?.date.split("T")[0]}</td>
                       </tr>
                     ))
                   }
@@ -275,7 +285,7 @@ class Transaction extends React.Component {
                 </tbody>
               </table>
             </div>
-            <nav class="float-end mt-3">
+            {/* <nav class="float-end mt-3">
               <ul class="pagination">
                 <li class="page-item disabled">
                   <a class="page-link" href="#">
@@ -303,7 +313,7 @@ class Transaction extends React.Component {
                   </a>
                 </li>
               </ul>
-            </nav>
+            </nav> */}
           </div>
         </div>
       </main>
