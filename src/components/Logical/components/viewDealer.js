@@ -101,6 +101,42 @@ class ViewDealer extends React.Component {
         console.log(err);
       });
   }
+  toggleUser2(email) {
+    console.log(email);
+    const id = toast.loading("Please wait...");
+    axios
+      .get(
+        UNIFIED_BASE_URL + "/manage/toggle-dealer?emailAddress="+email ,
+        {
+          headers: {
+            authorization: this.state.token,
+            dealerId: email,
+          },
+        }
+      )
+      .then((res) => {
+        console.log(res);
+        if (res.data.status === "2000") {
+          toast.update(id, {
+            render: res.data.description,
+            type: "success",
+            isLoading: false,
+          });
+          window.location.reload()
+        } else {
+          toast.update(id, {
+            render:  res.data.description,
+            type: "error",
+            isLoading: false,
+          });
+        }
+
+        this.getUsers();
+      })
+      .catch((err) => {
+        console.log(err);
+      });
+  }
   //get all users
   getUsers() {
     axios
@@ -186,6 +222,7 @@ class ViewDealer extends React.Component {
                     <th>Email</th>
                     <th>States</th>
                     <th>Role</th>
+                    <th> Dashboard</th>
                     <th>Actions</th>
                   </tr>
                 </thead>
@@ -205,6 +242,21 @@ class ViewDealer extends React.Component {
                       <td>{user?.businessEmail}</td>
                       <td>{user?.states}</td>
                       <td>Dealer</td>
+                      <td>
+                        <div className="table-actions d-flex align-items-center gap-3 ">
+                        <div></div>
+                        <a
+                            href="javascript:;"
+                            className= {user?.status === "active"? `text-success `:`text-danger`}
+                            data-bs-toggle="tooltip"
+                            data-bs-placement="bottom"
+                             title="Toggle user"
+                             onClick={(e) => this.toggleUser2(user?.businessEmail)}
+                          >
+                              <i className="bi bi-toggle-on"></i>
+                          </a>
+                        </div>
+                      </td>
                       <td>
                         <div className="table-actions d-flex align-items-center gap-3 fs-6">
                           <a

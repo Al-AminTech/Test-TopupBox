@@ -91,7 +91,7 @@ class Transaction extends React.Component {
 
   getDealers() {
     axios
-        .post(UNIFIED_BASE_URL + "/onboarding/all-merchants", {},{
+        .get(CLIQ_BASE_URL + "/api/v3/w3/topupcliq-get-merchant",{
           
             headers: {
                 authorization: this.state.token,
@@ -101,7 +101,7 @@ class Transaction extends React.Component {
             console.log(res.data);
             if (res.data.status === "2000") {
                 this.setState({
-                    users: res.data.data.data
+                    users: res.data.data
                 });
 
                 // this.getTransactions();
