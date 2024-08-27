@@ -2,6 +2,7 @@ import React from "react";
 import Modal from "../../modal";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import Swal from "sweetalert2";
 import axios from "axios";
 import cookie from "react-cookies";
 import { UNIFIED_BASE_URL, WEB_BASE_URL } from "../../webbase";
@@ -66,77 +67,101 @@ class ViewDealer extends React.Component {
       });
   }
   toggleUser(email) {
-    console.log(email);
-    const id = toast.loading("Please wait...");
-    axios
-      .get(
-        UNIFIED_BASE_URL + "/manage/activate-dealer?dealerId="+email ,
-        {
-          headers: {
-            authorization: this.state.token,
-            dealerId: email,
-          },
-        }
-      )
-      .then((res) => {
-        console.log(res);
-        if (res.data.status === "2000") {
-          toast.update(id, {
-            render: res.data.description,
-            type: "success",
-            isLoading: false,
-          });
-          window.location.reload()
-        } else {
-          toast.update(id, {
-            render:  res.data.description,
-            type: "error",
-            isLoading: false,
-          });
-        }
+    Swal.fire({
+      title: 'Are you sure?',
+      text: "You are about to toggle the status of this user!",
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#3085d6',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'Yes, toggle it!'
+    }).then((result) => {
+      if (result.isConfirmed) {
+        const id = toast.loading("Please wait...");
+        axios
+          .get(
+            UNIFIED_BASE_URL + "/manage/activate-dealer?dealerId=" + email,
+            {
+              headers: {
+                authorization: this.state.token,
+                dealerId: email,
+              },
+            }
+          )
+          .then((res) => {
+            console.log(res);
+            if (res.data.status === "2000") {
+              toast.update(id, {
+                render: res.data.description,
+                type: "success",
+                isLoading: false,
+              });
+              window.location.reload();
+            } else {
+              toast.update(id, {
+                render: res.data.description,
+                type: "error",
+                isLoading: false,
+              });
+            }
 
-        this.getUsers();
-      })
-      .catch((err) => {
-        console.log(err);
-      });
+            this.getUsers();
+          })
+          .catch((err) => {
+            console.log(err);
+          });
+      }
+    });
   }
+
   toggleUser2(email) {
-    console.log(email);
-    const id = toast.loading("Please wait...");
-    axios
-      .get(
-        UNIFIED_BASE_URL + "/manage/toggle-dealer?emailAddress="+email ,
-        {
-          headers: {
-            authorization: this.state.token,
-            dealerId: email,
-          },
-        }
-      )
-      .then((res) => {
-        console.log(res);
-        if (res.data.status === "2000") {
-          toast.update(id, {
-            render: res.data.description,
-            type: "success",
-            isLoading: false,
-          });
-          window.location.reload()
-        } else {
-          toast.update(id, {
-            render:  res.data.description,
-            type: "error",
-            isLoading: false,
-          });
-        }
+    Swal.fire({
+      title: 'Are you sure?',
+      text: "You are about to toggle the status of this user!",
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#3085d6',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'Yes, toggle it!'
+    }).then((result) => {
+      if (result.isConfirmed) {
+        const id = toast.loading("Please wait...");
+        axios
+          .get(
+            UNIFIED_BASE_URL + "/manage/toggle-dealer?emailAddress=" + email,
+            {
+              headers: {
+                authorization: this.state.token,
+                dealerId: email,
+              },
+            }
+          )
+          .then((res) => {
+            console.log(res);
+            if (res.data.status === "2000") {
+              toast.update(id, {
+                render: res.data.description,
+                type: "success",
+                isLoading: false,
+              });
+              window.location.reload();
+            } else {
+              toast.update(id, {
+                render: res.data.description,
+                type: "error",
+                isLoading: false,
+              });
+            }
 
-        this.getUsers();
-      })
-      .catch((err) => {
-        console.log(err);
-      });
+            this.getUsers();
+          })
+          .catch((err) => {
+            console.log(err);
+          });
+      }
+    });
   }
+
   //get all users
   getUsers() {
     axios

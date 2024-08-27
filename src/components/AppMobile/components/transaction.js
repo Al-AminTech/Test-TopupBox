@@ -5,7 +5,7 @@ import cookie from "react-cookies";
 import "react-datepicker/dist/react-datepicker.css";
 import { CLIQ_BASE_URL, WEB_BASE_URL, UNIFIED_BASE_URL } from "../../webbase";
 import { toast } from "react-toastify";
-
+import { CSVLink } from "react-csv";
 class Transaction extends React.Component {
   constructor() {
     super();
@@ -204,17 +204,27 @@ class Transaction extends React.Component {
                                 </select>
                           
                 </div>
-                {/* <div className="col-4">
-                  <button
-                    style={{ marginTop: 29 }}
-                    className="btn btn-primary d-flex"
+                <div className="col-4 mt-4">
+                
+                <CSVLink
+                    data={this.state.transactions}
+                    filename={"transaction Report.csv"}
+                    target="_blank"
                   >
-                    <div>
-                      <i class="bi bi-cloud-arrow-down-fill"></i>
-                    </div>
-                    <div className="mx-3">Download Report</div>
-                  </button>
-                </div> */}
+                    <button
+                      className="btn btn-primary d-flex"
+                      type="button"
+                      style={{
+                        width: "100%"
+                      }}
+                    >
+                      <div>
+                        <i class="bi bi-cloud-arrow-down-fill"></i>
+                      </div>
+                      <div className="mx-3">Download Report</div>
+                    </button>
+                  </CSVLink>
+                </div>
               </div>
             </form>
           </div>
@@ -236,13 +246,13 @@ class Transaction extends React.Component {
                 </div>
               </div>
 
-              <div className="col-lg-2 col-6 col-md-3">
+              {/* <div className="col-lg-2 col-6 col-md-3">
                 <select className="form-select">
                   <option>Show 10</option>
                   <option>Show 30</option>
                   <option>Show 50</option>
                 </select>
-              </div>
+              </div> */}
             </div>
           </div>
           <div class="card-body">
