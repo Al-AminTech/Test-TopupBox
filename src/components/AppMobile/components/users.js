@@ -97,6 +97,10 @@ class Users extends React.Component {
   }
 
   render() {
+    var formatter = new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: "NGN",
+    });
     return (
       <main className="page-content">
         <ToastContainer
@@ -150,6 +154,11 @@ class Users extends React.Component {
                     <th>Name</th>
                     <th>Email</th>
                     <th>Phone Number</th>
+                    <th>Current Balance</th>
+                    <th>Bvn status</th>
+                    <th>PIN status</th>
+                    <th>Date created</th>
+                    <th>Last Login</th>
                     <th>Status</th>
                     <th>Actions</th>
                   </tr>
@@ -177,6 +186,11 @@ class Users extends React.Component {
                         </td>
                         <td>{user?.emailAddress}</td>
                         <td>{user?.phoneNumber}</td>
+                        <td> {formatter.format(user?.currentBal)}{}</td>
+                        <td>{user?.bvnStatus ?' Active':'Pending'}</td>
+                        <td>{user?.pinStatus ?' Active':'Pending'}</td>
+                        <td>{user?.dateCreated.split("T")[0]}</td>
+                        <td>{user?.lastLogin.split("T")[0]}</td>
                         <td>{user?.status}</td>
                         <td>
                           <div className="table-actions d-flex align-items-center gap-3 fs-6">
@@ -194,7 +208,7 @@ class Users extends React.Component {
                               className="text-danger"
                               data-bs-toggle="tooltip"
                               data-bs-placement="bottom"
-                              title="Delete"
+                              title="Deactivate"
                             >
                               <i className="bi bi-trash-fill"></i>
                             </a>
