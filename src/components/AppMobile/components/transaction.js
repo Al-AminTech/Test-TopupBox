@@ -198,7 +198,7 @@ class Transaction extends React.Component {
                                 >
                                     {
                                         this.state.users.map((user, index) => (
-                                            <option key={index} value={user?.businessEmail}>{user?.businessName}</option>
+                                            <option key={index} value={user?.emailAddress}>{user?.businessName}</option>
                                         ))
                                     }
                                 </select>
