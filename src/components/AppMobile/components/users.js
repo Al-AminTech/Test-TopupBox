@@ -5,12 +5,14 @@ import "react-toastify/dist/ReactToastify.css";
 import axios from "axios";
 import cookie from "react-cookies";
 import { CLIQ_BASE_URL, WEB_BASE_URL } from "../../webbase";
+import Base64Image from "./Base64Image";
 class Users extends React.Component {
   constructor(props) {
     super(props);
     this.state = {
       userEmail: cookie.load("user"),
       token: cookie.load("token"),
+      role:cookie.load("role"),
       users: [],
     };
     console.log(this.state.token);
@@ -154,13 +156,24 @@ class Users extends React.Component {
                     <th>Name</th>
                     <th>Email</th>
                     <th>Phone Number</th>
+                    <th>Address</th>
+                    <th>Referral code</th>
+                    <th>Marchant name</th>
+                    {this.state.role === "TOPUPBOX_ADMIN" ?
+                      <th>BVN</th>
+                    :null}
+                    
+                    <th>Image</th>
                     <th>Current Balance</th>
                     <th>Bvn status</th>
                     <th>PIN status</th>
                     <th>Date created</th>
                     <th>Last Login</th>
                     <th>Status</th>
-                    <th>Actions</th>
+                    {this.state.role === "TOPUPBOX_ADMIN" ?
+                      <th>Actions</th>
+                    :null}
+                   
                   </tr>
                 </thead>
                 <tbody>
@@ -179,22 +192,31 @@ class Users extends React.Component {
                             />
                             <div className="">
                               <p className="mb-0">
-                                {user?.firstName} {user?.lastName}
+                                {user?.firstName} {user?.middleName} {user?.lastName}
                               </p>
                             </div>
                           </div>
                         </td>
                         <td>{user?.emailAddress}</td>
                         <td>{user?.phoneNumber}</td>
+                        <td>{user?.contactAddress}</td>
+                        <td>{user?.referralCode}</td>
+                        <td>{user?.merchantName}</td>
+                        {this.state.role === "TOPUPBOX_ADMIN" ?
+                          <td>{user?.bvn}</td>
+                         :null}
+                        
+                        <td>{user?.base64Image === ""?"":Base64Image(user?.base64Image)}</td>
                         <td> {formatter.format(user?.currentBal)}{}</td>
                         <td>{user?.bvnStatus ?' Active':'Pending'}</td>
                         <td>{user?.pinStatus ?' Active':'Pending'}</td>
                         <td>{user?.dateCreated.split("T")[0]}</td>
                         <td>{user?.lastLogin.split("T")[0]}</td>
                         <td>{user?.status}</td>
-                        <td>
+                        {this.state.role === "TOPUPBOX_ADMIN" ?
+                          <td>
                           <div className="table-actions d-flex align-items-center gap-3 fs-6">
-                            <a
+                            {/* <a
                               href="javascript:;"
                               className="text-success"
                               data-bs-toggle="modal"
@@ -202,18 +224,21 @@ class Users extends React.Component {
                               title="Add Funds"
                             >
                               <i className="bi bi-piggy-bank-fill"></i>
-                            </a>
+                            </a> */}
                             <a
                               href="javascript:;"
-                              className="text-danger"
+                              
                               data-bs-toggle="tooltip"
                               data-bs-placement="bottom"
                               title="Deactivate"
                             >
-                              <i className="bi bi-trash-fill"></i>
+                            {user?.blocked? <i className="bi bi-toggle2-on"></i>: <i className="bi bi-toggle2-off"></i>} 
+                             
                             </a>
                           </div>
                         </td>
+                         :null}
+                       
                       </tr>
                       <Modal
                         title="Fund User"

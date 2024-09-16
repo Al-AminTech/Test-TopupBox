@@ -45,8 +45,12 @@ class AuthPage extends React.Component {
     });
   };
 
-  saveCookies = (token, user) => {
+  saveCookies = (token, user, userRole) => {
     cookie.save("tokenAdmin", token, {
+      path: "/",
+      expires: new Date(Date.now() + 60 * 27 * 1000),
+    });
+    cookie.save("role", userRole, {
       path: "/",
       expires: new Date(Date.now() + 60 * 27 * 1000),
     });
@@ -98,10 +102,10 @@ class AuthPage extends React.Component {
               comingFrom: "verifyEmail",
             });
           } else {
-            this.saveCookies(this.state.token, this.state.user);
+            this.saveCookies(this.state.token, this.state.user, this.state.userRole);
           }
         } else {
-          this.saveCookies(this.state.token, this.state.user);
+          this.saveCookies(this.state.token, this.state.user, this.state.userRole);
           console.log({
             token: this.state.token,
             totp: this.state.authCode,

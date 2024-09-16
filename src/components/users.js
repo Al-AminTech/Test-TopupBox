@@ -10,6 +10,7 @@ class Users extends React.Component {
     super();
     this.state = {
       userEmail: cookie.load("user"),
+      role:cookie.load("role"),
       token: cookie.load("token"),
       users: [],
       email:''
@@ -139,7 +140,8 @@ class Users extends React.Component {
                     <th>Name</th>
                     <th>Email</th>
                     <th>Role</th>
-                    <th>Actions</th>
+                    {this.state.role === "TOPUPBOX_ADMIN"? <th>Actions</th>:null }
+                   
                   </tr>
                 </thead>
                 <tbody>
@@ -158,7 +160,8 @@ class Users extends React.Component {
                       </td>
                       <td>{user.emailAddress}</td>
                       <td>{user.userRole}</td>
-                      <td>
+                      {this.state.role === "TOPUPBOX_ADMIN"? 
+                        <td>
                         <div className="table-actions d-flex align-items-center gap-3 fs-6">
                           <a
                             href="javascript:;"
@@ -185,6 +188,8 @@ class Users extends React.Component {
                           </a>
                         </div>
                       </td>
+                      :null }
+                     
                     </tr>
                   ))}
                 </tbody>
