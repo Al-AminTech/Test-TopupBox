@@ -272,7 +272,7 @@ class ViewDealer extends React.Component {
                         <div></div>
                         <a
                             href="javascript:;"
-                            className= {user?.status === "active"? `text-success `:`text-danger`}
+                            className= {user?.status !== "active"? `text-success `:`text-danger`}
                             data-bs-toggle="tooltip"
                             data-bs-placement="bottom"
                              title="Toggle user"
@@ -315,7 +315,7 @@ class ViewDealer extends React.Component {
                           </a> */}
                           <a
                             href="javascript:;"
-                            className= {user?.status === "active"? `text-success `:`text-danger`}
+                            className= {user?.status !== "active"? `text-success `:`text-danger`}
                             data-bs-toggle="tooltip"
                             data-bs-placement="bottom"
                              title="Toggle user"
