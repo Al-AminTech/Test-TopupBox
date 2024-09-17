@@ -227,7 +227,7 @@ class Users extends React.Component {
                             </a> */}
                             <a
                               href="javascript:;"
-                              
+                            
                               data-bs-toggle="tooltip"
                               data-bs-placement="bottom"
                               title="Deactivate"
