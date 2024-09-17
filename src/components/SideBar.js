@@ -356,6 +356,12 @@ class SideBar extends React.Component {
                   Transactions
                 </a>
               </li>
+              <li>
+                <a href="/mobile/wallet-history">
+                  <i className="bi bi-circle"></i>
+                  Wallet History
+                </a>
+              </li>
               {/* <li>
                 <a href="/mobile/withdrawals">
                   <i className="bi bi-circle"></i>

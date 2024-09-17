@@ -18,6 +18,10 @@ class Transaction extends React.Component {
       selectedDealer:'mobile@topupcliq.com',
       fundingHistory: [],
       token: cookie.load("token"),
+      vtuFailed: 0,
+      vtuSuccessfull:0,
+      vasFailed:0,
+      vasSuccessfull:0,
       networks: [
         {
           id: 1,
@@ -73,9 +77,15 @@ class Transaction extends React.Component {
         //check if data isnt null
         if (res.data.data !== null) {
           this.setState({
+            vasFailed:  res.data.summaryData.vasTransLog.failedSum,
+            vtuFailed:res.data.summaryData.vtuTransLog.failedSum,
+            vasSuccess:  res.data.summaryData.vasTransLog.successfulSum,
+            vtuSuccess:res.data.summaryData.vtuTransLog.successfulSum,
             transactions: res.data.data,
             fundingHistory: res.data.data,
+            
           });
+          console.log(res.data.summaryData.vtuTransLog.successfulSum)
         }
         else {
 
@@ -101,7 +111,8 @@ class Transaction extends React.Component {
             console.log(res.data);
             if (res.data.status === "2000") {
                 this.setState({
-                    users: res.data.data
+                    users: res.data.data,
+                    
                 });
 
                 // this.getTransactions();
@@ -229,7 +240,72 @@ class Transaction extends React.Component {
             </form>
           </div>
         </div>
-
+        <div className="row row-cols-1 my-3 row-cols-lg-2 row-cols-xl-2 row-cols-xxl-4">
+          <div className="col">
+            <div className="card overflow-hidden radius-10">
+              <div className="card-body">
+                <div className="d-flex align-items-stretch justify-content-between overflow-hidden">
+                  <div className="w-50">
+                    <p>VTU transaction successful</p>
+                    <h4 className="">{this.state.vtuSuccess}</h4>
+                  </div>
+                  <div className="w-50">
+                    <p className="mb-3 float-end text-success"></p>
+                    <div id="chart4"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="col">
+            <div className="card overflow-hidden radius-10">
+              <div className="card-body">
+                <div className="d-flex align-items-stretch justify-content-between overflow-hidden">
+                  <div className="w-50">
+                    <p>VTU transaction Failed</p>
+                    <h4 className="">{this.state.vtuFailed}</h4>
+                  </div>
+                  <div className="w-50">
+                    <p className="mb-3 float-end text-success"></p>
+                    <div id="chart1"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="col">
+            <div className="card overflow-hidden radius-10">
+              <div className="card-body">
+                <div className="d-flex align-items-stretch justify-content-between overflow-hidden">
+                  <div className="w-50">
+                    <p>VAS transaction successful</p>
+                    <h4 className="">{this.state.vasSuccess}</h4>
+                  </div>
+                  <div className="w-50">
+                    <p className="mb-3 float-end text-success"></p>
+                    <div id="chart2"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="col">
+            <div className="card overflow-hidden radius-10">
+              <div className="card-body">
+                <div className="d-flex align-items-stretch justify-content-between overflow-hidden">
+                  <div className="w-50">
+                    <p>VAS transaction Failed</p>
+                    <h4 className="">{this.state.vasFailed}</h4>
+                  </div>
+                  <div className="w-50">
+                    <p className="mb-3 float-end text-success"></p>
+                    <div id="chart3"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+                        </div>
         <div className="card">
           <div className="card-header py-3">
             <div className="row g-3">

@@ -182,9 +182,9 @@ class Users extends React.Component {
                             className="text-danger"
                             data-bs-toggle="tooltip"
                             data-bs-placement="bottom"
-                            title="Delete"
+                            title="deactivate"
                           >
-                            <i className="bi bi-trash-fill"></i>
+                            <i className="bi bi-toggle-on"></i>
                           </a>
                         </div>
                       </td>
