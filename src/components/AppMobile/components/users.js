@@ -177,7 +177,20 @@ class Users extends React.Component {
                   </tr>
                 </thead>
                 <tbody>
-                  {this.state.users.map((user, index) => (
+                  {this.state.users.map((user, index) => {
+                    const transactionDate = new Date(user?.lastLogin);
+                      const formattedDate = transactionDate.toLocaleDateString("en-US", {
+                        year: "numeric",
+                        month: "long",
+                        day: "numeric",
+                      });
+
+                      const formattedTime = transactionDate.toLocaleTimeString("en-US", {
+                        hour: "2-digit",
+                        minute: "2-digit",
+                        second: "2-digit",
+                      });
+                    return (
                     <>
                       <tr key={index}>
                         <td>{index + 1}</td>
@@ -199,7 +212,7 @@ class Users extends React.Component {
                         </td>
                         <td>{user?.emailAddress}</td>
                         <td>{user?.phoneNumber}</td>
-                        <td>{user?.contactAddress}</td>
+                        <td width={50}>{user?.contactAddress}</td>
                         <td>{user?.referralCode}</td>
                         <td>{user?.merchantName}</td>
                         {this.state.role === "TOPUPBOX_ADMIN" ?
@@ -211,7 +224,7 @@ class Users extends React.Component {
                         <td>{user?.bvnStatus ?' Active':'Pending'}</td>
                         <td>{user?.pinStatus ?' Active':'Pending'}</td>
                         <td>{user?.dateCreated.split("T")[0]}</td>
-                        <td>{user?.lastLogin.split("T")[0]}</td>
+                        <td>{formattedDate} {formattedTime}</td>
                         <td>{user?.status}</td>
                         {this.state.role === "TOPUPBOX_ADMIN" ?
                           <td>
@@ -250,7 +263,7 @@ class Users extends React.Component {
                         formEmail={user?.emailAddress}
                       ></Modal>
                     </>
-                  ))}
+                  )})}
                 </tbody>
               </table>
             </div>

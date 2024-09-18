@@ -3,7 +3,7 @@ import React from "react";
 import DatePicker from "react-datepicker";
 import cookie from "react-cookies";
 import "react-datepicker/dist/react-datepicker.css";
-import { CLIQ_BASE_URL, WEB_BASE_URL, UNIFIED_BASE_URL } from "../../webbase";
+import { CLIQ_BASE_URL } from "../../webbase";
 import { toast } from "react-toastify";
 import { CSVLink } from "react-csv";
 class WalletHistory extends React.Component {
@@ -15,6 +15,7 @@ class WalletHistory extends React.Component {
       endDate: new Date(),
       transactions: [],
       users:[],
+      searchQuery: "",
       selectedDealer:'mobile@topupcliq.com',
       fundingHistory: [],
       token: cookie.load("token"),
@@ -42,12 +43,18 @@ class WalletHistory extends React.Component {
     this.setEndDate = this.setEndDate.bind(this);
     this.getTransactions = this.getTransactions.bind(this);
     this.getDealers = this.getDealers.bind(this);
+    this.handleSearchChange = this.handleSearchChange.bind(this);
   }
   setStartDate(date) {
     this.setState({
       startDate: date,
     });
   }
+
+  handleSearchChange(event) {
+    this.setState({ searchQuery: event.target.value });
+  }
+
 
   makeShortDate(datew) {
     datew = new Date(datew);
@@ -136,6 +143,25 @@ class WalletHistory extends React.Component {
     var formatter = new Intl.NumberFormat("en-US", {
       style: "currency",
       currency: "NGN",
+    });
+    const filteredTransactions = this.state.transactions.filter((transaction) => {
+      // Check messageFromParty, handle null, and filter by searchQuery
+      const messageMatches = transaction.messageFromParty
+        ? transaction.messageFromParty
+            .toLowerCase()
+            .includes(this.state.searchQuery.toLowerCase())
+        : false;
+
+      // Check if the status matches (if a filter is applied)
+      const statusMatches = transaction.status
+      ? transaction.status
+          .toLowerCase()
+          .includes(this.state.searchQuery.toLowerCase())
+      : false;
+        
+
+      // Return true if both conditions are met
+      return messageMatches|| statusMatches;
     });
     return (
       <main className="page-content">
@@ -228,7 +254,9 @@ class WalletHistory extends React.Component {
                   <input
                     className="form-control ps-5"
                     type="text"
-                    placeholder="Search Payment"
+                    placeholder="Search by Message and status"
+                    value={this.state.searchQuery}
+                    onChange={this.handleSearchChange}
                   />
                 </div>
               </div>
@@ -263,19 +291,33 @@ class WalletHistory extends React.Component {
                 </thead>
                 <tbody>
                   {
-                    this.state.transactions.map((transaction, index) => (
+                    filteredTransactions.map((transaction, index) =>{ 
+                      const transactionDate = new Date(transaction?.transactionDate);
+                      const formattedDate = transactionDate.toLocaleDateString("en-US", {
+                        year: "numeric",
+                        month: "long",
+                        day: "numeric",
+                      });
+
+                      const formattedTime = transactionDate.toLocaleTimeString("en-US", {
+                        hour: "2-digit",
+                        minute: "2-digit",
+                        second: "2-digit",
+                      });
+                      return(
+                      
                       <tr key={index}>
                         <td>{transaction?.emailAddress}</td>
-                        <td>{transaction?.fee}</td>
+                        <td>{formatter.format(transaction?.fees) }</td>
                         <td>{transaction?.businessName}</td>
                         <td>{transaction?.messageFromParty}</td>
                         <td> {  formatter.format(transaction?.debitAmount)}</td>
                         <td>{formatter.format(transaction?.creditAmount)} </td>
                         
-                        <td>{transaction?.transactionDate.split("T")[0]}</td>
+                        <td>{formattedDate} {formattedTime}</td>
                         <td>{transaction?.status}</td>
                       </tr>
-                    ))
+                    )})
                   }
                   <tr></tr>
                 </tbody>

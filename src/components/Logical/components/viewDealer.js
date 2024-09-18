@@ -272,10 +272,10 @@ class ViewDealer extends React.Component {
                         <div></div>
                         <a
                             href="javascript:;"
-                            className= {user?.status !== "active"? `text-success `:`text-danger`}
+                            className= {user?.status === "active"? `text-success `:`text-danger`}
                             data-bs-toggle="tooltip"
                             data-bs-placement="bottom"
-                             title="Toggle user"
+                             title= {user?.status === "active"? `Deactivate user Dashboard `:`Activate user Dashboard`}
                              onClick={(e) => this.toggleUser2(user?.businessEmail)}
                           >
                               <i className="bi bi-toggle-on"></i>
@@ -315,10 +315,10 @@ class ViewDealer extends React.Component {
                           </a> */}
                           <a
                             href="javascript:;"
-                            className= {user?.status !== "active"? `text-success `:`text-danger`}
+                            className= {user?.status === "active"? `text-success`:`text-danger`}
                             data-bs-toggle="tooltip"
                             data-bs-placement="bottom"
-                             title="Toggle user"
+                             title={user?.status === "active"? `Deactivate user`:`Activate user`}
                              onClick={(e) => this.toggleUser(user?.dealerId)}
                           >
                               <i className="bi bi-toggle-on"></i>
