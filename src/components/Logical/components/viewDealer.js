@@ -69,7 +69,7 @@ class ViewDealer extends React.Component {
   toggleUser(email) {
     Swal.fire({
       title: 'Are you sure?',
-      text: "You are about to toggle the status of this user!",
+      text: "You are about to toggle the status of this user on enterprise!",
       icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: '#3085d6',
@@ -117,7 +117,7 @@ class ViewDealer extends React.Component {
   toggleUser2(email) {
     Swal.fire({
       title: 'Are you sure?',
-      text: "You are about to toggle the status of this user!",
+      text: "You are about to toggle the status of this user dashboard!",
       icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: '#3085d6',
@@ -315,10 +315,10 @@ class ViewDealer extends React.Component {
                           </a> */}
                           <a
                             href="javascript:;"
-                            className= {user?.status === "active"? `text-success`:`text-danger`}
+                            className= {user?.enterprise? `text-success`:`text-danger`}
                             data-bs-toggle="tooltip"
                             data-bs-placement="bottom"
-                             title={user?.status === "active"? `Deactivate user`:`Activate user`}
+                             title={user?.enterprise? `Deactivate Enterprise user`:`Activate Enterprise user`}
                              onClick={(e) => this.toggleUser(user?.dealerId)}
                           >
                               <i className="bi bi-toggle-on"></i>

@@ -5,6 +5,7 @@ import "react-toastify/dist/ReactToastify.css";
 import axios from "axios";
 import cookie from "react-cookies";
 import { UNIFIED_BASE_URL, WEB_BASE_URL } from "./webbase";
+import Swal from "sweetalert2";
 class ViewMerchants extends React.Component {
     constructor() {
         super();
@@ -73,7 +74,17 @@ class ViewMerchants extends React.Component {
             });
     }
     toggleUser(email) {
-        const id = toast.loading("Please wait...");
+        Swal.fire({
+          title: 'Are you sure?',
+          text: "You are about to toggle the status of this user on enterprise!",
+          icon: 'warning',
+          showCancelButton: true,
+          confirmButtonColor: '#3085d6',
+          cancelButtonColor: '#d33',
+          confirmButtonText: 'Yes, toggle it!'
+        }).then((result) => {
+          if (result.isConfirmed) {
+            const id = toast.loading("Please wait...");
         console.log(email);
         axios
             .post(
@@ -108,8 +119,93 @@ class ViewMerchants extends React.Component {
             .catch((err) => {
                 console.log(err);
             });
-    }
+          }
+        });
+      }
+    // toggleUser(email) {
+    //     const id = toast.loading("Please wait...");
+    //     console.log(email);
+    //     axios
+    //         .post(
+    //             UNIFIED_BASE_URL + "/dealer/activate-merchant?emailAddress=" + email,
+    //             {},
+    //             {
+    //                 headers: {
+    //                     authorization: this.state.token,
+    //                     emailAddress: email,
+    //                 },
+    //             }
+    //         )
+    //         .then((res) => {
+    //             console.log(res);
+    //             if (res.data.status === "2000") {
+    //                 toast.update(id, {
+    //                     render: res.data.description,
+    //                     type: "success",
+    //                     isLoading: false,
+    //                   });
+    //                window.location.reload()
+    //             } else {
+    //                 toast.update(id, {
+    //                     render:  res.data.description,
+    //                     type: "error",
+    //                     isLoading: false,
+    //                   });
+    //             }
 
+    //             this.getUsers();
+    //         })
+    //         .catch((err) => {
+    //             console.log(err);
+    //         });
+    // }
+    toggleUser2(email) {
+        Swal.fire({
+          title: 'Are you sure?',
+          text: "You are about to toggle the status of this user dashboard!",
+          icon: 'warning',
+          showCancelButton: true,
+          confirmButtonColor: '#3085d6',
+          cancelButtonColor: '#d33',
+          confirmButtonText: 'Yes, toggle it!'
+        }).then((result) => {
+          if (result.isConfirmed) {
+            const id = toast.loading("Please wait...");
+            axios
+              .get(
+                UNIFIED_BASE_URL + "/manage/toggle-dealer?emailAddress=" + email,
+                {
+                  headers: {
+                    authorization: this.state.token,
+                    dealerId: email,
+                  },
+                }
+              )
+              .then((res) => {
+                console.log(res);
+                if (res.data.status === "2000") {
+                  toast.update(id, {
+                    render: res.data.description,
+                    type: "success",
+                    isLoading: false,
+                  });
+                  window.location.reload();
+                } else {
+                  toast.update(id, {
+                    render: res.data.description,
+                    type: "error",
+                    isLoading: false,
+                  });
+                }
+    
+                this.getUsers();
+              })
+              .catch((err) => {
+                console.log(err);
+              });
+          }
+        });
+      }
     //get all users
     getUsers() {
         console.log(this.state.token);
@@ -283,6 +379,7 @@ class ViewMerchants extends React.Component {
                                         <th>Email</th>
                                         <th>States</th>
                                         <th>Role</th>
+                                        <th>Dashboard</th>
                                         <th>Actions</th>
                                     </tr>
                                 </thead>
@@ -302,6 +399,21 @@ class ViewMerchants extends React.Component {
                                             <td>{user?.businessEmail}</td>
                                             <td>{user?.states}</td>
                                             <td>Merchant</td>
+                                            <td>
+                                               <div className="table-actions d-flex align-items-center gap-3 ">
+                                                <div></div>
+                                                <a
+                                                    href="javascript:;"
+                                                    className= {user?.status === "active"? `text-success `:`text-danger`}
+                                                    data-bs-toggle="tooltip"
+                                                    data-bs-placement="bottom"
+                                                    title= {user?.status === "active"? `Deactivate user Dashboard `:`Activate user Dashboard`}
+                                                    onClick={(e) => this.toggleUser2(user?.businessEmail)}
+                                                >
+                                                    <i className="bi bi-toggle-on"></i>
+                                                </a>
+                                                </div>
+                                            </td>
                                             <td>
                                                 <div className="table-actions d-flex align-items-center gap-3 fs-6">
                                                     <a
@@ -325,10 +437,10 @@ class ViewMerchants extends React.Component {
                                                     </a> */}
                                                     <a
                                                         href="javascript:;"
-                                                        className= {user?.status === "active"? `text-success `:`text-danger`}
+                                                        className= {user?.entStatus? `text-success `:`text-danger`}
                                                         data-bs-toggle="tooltip"
                                                         data-bs-placement="bottom"
-                                                        title="Toggle user"
+                                                        title={user?.entStatus? `Deactivate Enterprise user`:`Activate Enterprise user`}
                                                         onClick={(e) => this.toggleUser(user?.businessEmail)}
                                                     >
                                                         <i className="bi bi-toggle-on"></i>

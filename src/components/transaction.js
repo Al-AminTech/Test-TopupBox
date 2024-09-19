@@ -59,6 +59,7 @@ class Transaction extends React.Component {
     });
   }
 
+  
 
   reduceTransactions(transactions) {
     const dataByDate = transactions.reduce((accumulator, transaction) => {
