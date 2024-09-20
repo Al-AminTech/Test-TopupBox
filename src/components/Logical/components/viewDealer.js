@@ -69,7 +69,7 @@ class ViewDealer extends React.Component {
   toggleUser(email) {
     Swal.fire({
       title: 'Are you sure?',
-      text: "You are about to toggle the status of this user on enterprise!",
+      text: "You are about to you are about to activate/deactivate a user on enterprise!",
       icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: '#3085d6',
@@ -117,7 +117,7 @@ class ViewDealer extends React.Component {
   toggleUser2(email) {
     Swal.fire({
       title: 'Are you sure?',
-      text: "You are about to toggle the status of this user dashboard!",
+      text: "You are about to you are about to activate/deactivate a user dashboard!",
       icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: '#3085d6',
