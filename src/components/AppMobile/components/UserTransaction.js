@@ -17,6 +17,10 @@ class WalletHistory extends React.Component {
       users:[],
       searchQuery: "",
       selectedDealer:'mobile@topupcliq.com',
+      successfulWithdrawal:'0',
+      successfulFunding:"0",
+      failedFunding:"0",
+      failedWithdrawal:'0',
       fundingHistory: [],
       token: cookie.load("token"),
       networks: [
@@ -82,6 +86,10 @@ class WalletHistory extends React.Component {
           this.setState({
             transactions: res.data.data,
             fundingHistory: res.data.data,
+            successfulWithdrawal: res.data.summaryData.successfulWithdrawal,
+            successfulFunding: res.data.summaryData.successfulFunding,
+            failedFunding: res.data.summaryData.failedFunding,
+            failedWithdrawal: res.data.summaryData.failedWithdrawal,
           });
         }
         else {
@@ -158,10 +166,14 @@ class WalletHistory extends React.Component {
           .toLowerCase()
           .includes(this.state.searchQuery.toLowerCase())
       : false;
-        
+      const typeMatches = transaction.type
+      ? transaction.type
+          .toLowerCase()
+          .includes(this.state.searchQuery.toLowerCase())
+      : false;
 
       // Return true if both conditions are met
-      return messageMatches|| statusMatches;
+      return messageMatches|| statusMatches || typeMatches;
     });
     return (
       <main className="page-content">
@@ -246,7 +258,7 @@ class WalletHistory extends React.Component {
         <div className="card">
           <div className="card-header py-3">
             <div className="row g-3">
-              <div className="col-lg-3 col-md-6 me-auto">
+              <div className="col-lg-6 col-md-6 me-auto">
                 <div className="ms-auto position-relative">
                   <div className="position-absolute top-50 translate-middle-y search-icon px-3">
                     <i className="bi bi-search"></i>
@@ -254,13 +266,78 @@ class WalletHistory extends React.Component {
                   <input
                     className="form-control ps-5"
                     type="text"
-                    placeholder="Search by Message and status"
+                    placeholder="Search by Message, status or type"
                     value={this.state.searchQuery}
                     onChange={this.handleSearchChange}
                   />
                 </div>
               </div>
-
+              <div className="row row-cols-1 my-3 row-cols-lg-2 row-cols-xl-2 row-cols-xxl-4">
+          <div className="col">
+            <div className="card overflow-hidden radius-10">
+              <div className="card-body">
+                <div className="d-flex align-items-stretch justify-content-between overflow-hidden">
+                  <div className="w-50">
+                    <p>Failed Withdrawal</p>
+                    <h4 className="">{formatter.format(this.state.failedWithdrawal) }</h4>
+                  </div>
+                  <div className="w-50">
+                    <p className="mb-3 float-end text-success"></p>
+                    <div id="chart4"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="col">
+            <div className="card overflow-hidden radius-10">
+              <div className="card-body">
+                <div className="d-flex align-items-stretch justify-content-between overflow-hidden">
+                  <div className="w-50">
+                    <p>Successful Withdrawal</p>
+                    <h4 className="">{formatter.format(this.state.successfulWithdrawal)}</h4>
+                  </div>
+                  <div className="w-50">
+                    <p className="mb-3 float-end text-success"></p>
+                    <div id="chart1"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="col">
+            <div className="card overflow-hidden radius-10">
+              <div className="card-body">
+                <div className="d-flex align-items-stretch justify-content-between overflow-hidden">
+                  <div className="w-50">
+                    <p>Successful Funding</p>
+                    <h4 className="">{formatter.format(this.state.successfulFunding)}</h4>
+                  </div>
+                  <div className="w-50">
+                    <p className="mb-3 float-end text-success"></p>
+                    <div id="chart2"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="col">
+            <div className="card overflow-hidden radius-10">
+              <div className="card-body">
+                <div className="d-flex align-items-stretch justify-content-between overflow-hidden">
+                  <div className="w-50">
+                    <p>Failed Funding</p>
+                    <h4 className="">{formatter.format(this.state.failedFunding)}</h4>
+                  </div>
+                  <div className="w-50">
+                    <p className="mb-3 float-end text-success"></p>
+                    <div id="chart3"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
               {/* <div className="col-lg-2 col-6 col-md-3">
                 <select className="form-select">
                   <option>Show 10</option>
@@ -285,6 +362,7 @@ class WalletHistory extends React.Component {
                     <th>Message</th>
                     <th>Debit amount</th>
                     <th>Credit Amount</th>
+                    <th>Type</th>
                     <th>Transaction date</th>
                     <th>Status</th>
                   </tr>
@@ -313,7 +391,7 @@ class WalletHistory extends React.Component {
                         <td>{transaction?.messageFromParty}</td>
                         <td> {  formatter.format(transaction?.debitAmount)}</td>
                         <td>{formatter.format(transaction?.creditAmount)} </td>
-                        
+                        <td>{transaction?.type} </td>
                         <td>{formattedDate} {formattedTime}</td>
                         <td>{transaction?.status}</td>
                       </tr>

@@ -239,6 +239,7 @@ class Transaction extends React.Component {
               </div>
             </form>
           </div>
+          
         </div>
         <div className="row row-cols-1 my-3 row-cols-lg-2 row-cols-xl-2 row-cols-xxl-4">
           <div className="col">
@@ -305,7 +306,7 @@ class Transaction extends React.Component {
               </div>
             </div>
           </div>
-                        </div>
+        </div>
         <div className="card">
           <div className="card-header py-3">
             <div className="row g-3">
