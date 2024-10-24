@@ -362,6 +362,7 @@ class SideBar extends React.Component {
                   Wallet History
                 </a>
               </li>
+
               {/* <li>
                 <a href="/mobile/withdrawals">
                   <i className="bi bi-circle"></i>
@@ -378,6 +379,12 @@ class SideBar extends React.Component {
                 <a href="/mobile/daily-limit">
                   <i className="bi bi-circle"></i>
                   Daily Limit
+                </a>
+              </li>
+              <li>
+                <a href="/mobile/get-network">
+                  <i className="bi bi-circle"></i>
+                 SME merchant
                 </a>
               </li>
             </ul>

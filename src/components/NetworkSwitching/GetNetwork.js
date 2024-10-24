@@ -149,7 +149,7 @@ function GetNetwork() {
                             data-bs-toggle="tooltip"
                             data-bs-placement="bottom"
                              title= {user?.status === "false"?`Activate user Dashboard`: `Deactivate user Dashboard `}
-                             onClick={(e) => toggleSme(user?.emailAddress,user?.status=='false'?'true': user?.status)}
+                             onClick={(e) => toggleSme(user?.emailAddress,user?.status=='false'?'active': 'inactive')}
                             >
                               <i className="bi bi-toggle-on"></i>
                           </a>
