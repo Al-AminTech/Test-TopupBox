@@ -7,6 +7,7 @@ import Users from "./components/users";
 import Withdrawals from "./components/withdrawals";
 import WhiteLabelRequests from "./components/whitelabelRequests";
 import WalletHistory from "./components/UserTransaction";
+import GetNetwork from "../NetworkSwitching/GetNetwork";
 
 class Mobile extends React.Component {
     constructor() {
@@ -55,6 +56,12 @@ class Mobile extends React.Component {
                         path="/mobile/wallet-history"
                         key={4}
                         render={(routerProps) => <WalletHistory></WalletHistory>}
+                    />
+                    <Route
+                        exact
+                        path="/mobile/get-network"
+                        key={23}
+                        render={(routerProps) => <GetNetwork></GetNetwork>}
                     />
                 </Switch>
             </div>

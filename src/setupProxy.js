@@ -31,7 +31,7 @@ module.exports = function (app) {
 
   app.use(
     createProxyMiddleware('/cliq', {
-      target: 'https://api.topupcliq.com/services', // API endpoint 1
+      target: 'https://sandbox.api.topupcliq.com/services', // API endpoint 1
       changeOrigin: true,
       pathRewrite: {
         '^/cliq': '',
