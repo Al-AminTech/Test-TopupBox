@@ -415,6 +415,12 @@ class SideBar extends React.Component {
                   Transactions
                 </a>
               </li>
+              <li>
+                <a href="/ussd/manage-commission">
+                  <i className="bi bi-circle"></i>
+                  Manage Commission
+                </a>
+              </li>
             </ul>
           </li>
           <li>

@@ -13,6 +13,7 @@ import Vas from "./VAS/vas";
 import CreateUser from "./CreateUser";
 import Users from "./users";
 import Sme from "./SME";
+import SetUnicard from "./SME/SetUnicard";
 
 class Dashboard extends React.Component {
   constructor(props) {
@@ -97,6 +98,11 @@ class Dashboard extends React.Component {
             path="/ussd/transactions"
             key={130}
             render={(routerProps) => <Sme {...this.props}></Sme>}
+          />
+          <Route
+            path="/ussd/manage-commission"
+            key={190}
+            render={(routerProps) => <SetUnicard {...this.props}></SetUnicard>}
           />
         </Switch>
       </div >
