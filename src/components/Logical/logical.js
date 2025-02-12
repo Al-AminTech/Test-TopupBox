@@ -8,6 +8,7 @@ import ViewDealer from "./components/viewDealer";
 import VouchersB from "./components/vouchers_B";
 import ViewMerchants from "../viewMerchants";
 import InviteMerchant from "./components/inviteMerchant";
+import WalletHistory from "./components/walletHistory";
 
 class Logical extends React.Component {
   constructor(props) {
@@ -62,6 +63,12 @@ class Logical extends React.Component {
             path="/logical/purchase-history"
             key={5}
             render={(routerProps) => <VouchersB {...this.props}></VouchersB>}
+          />
+           <Route
+            exact
+            path="/logical/wallet-history"
+            key={509}
+            render={(routerProps) => <WalletHistory {...this.props}></WalletHistory>}
           />
         </Switch>
       </div>
