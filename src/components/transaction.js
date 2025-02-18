@@ -210,14 +210,14 @@ class Transaction extends React.Component {
               <div className="row">
                 
                 <div className="col-3">
-                  <label className="form-label">Dealer:</label>
+                  <label className="form-label">Merchant:</label>
                   <select
                     className="form-select "
                     aria-label="Default select example"
                     value={this.state.dealerId}
                     onChange={this.handleSelectChange}
                   >
-                    <option selected="">Select Dealer</option>
+                    <option selected="">Select Merchant</option>
                      {
                        this.state.dealers.map((dealer, index) => (
                         <option value={dealer.businessEmail}>{dealer.businessName}</option>

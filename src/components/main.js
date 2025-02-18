@@ -70,7 +70,7 @@ class Main extends React.Component {
   //get all users
   getUsers() {
     axios
-    .get(WEB_BASE_URL + "/admin/get-logical-dealer",  {
+    .get(`${UNIFIED_BASE_URL}/manage/get-dealer`,  {
         headers: {
           authorization: this.state.token,
         },
@@ -78,7 +78,7 @@ class Main extends React.Component {
       .then((res) => {
         console.log(res.data);
         this.setState({
-       users: res.data.data.data,
+       users: res.data.data,
         });
       })
       .catch((err) => {

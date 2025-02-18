@@ -168,6 +168,18 @@ class SideBar extends React.Component {
           </li>
           <li>
             <a
+              href="/dailysummary"
+              className=""
+            >
+              <div className="parent-icon">
+                <i className="bi bi-bar-chart-fill"></i>
+              </div>
+              <div className="menu-title">Daily summary</div>
+            </a>
+            <ul className="submenu"></ul>
+          </li>
+          <li>
+            <a
               href="void(0)"
               onClick={(e) => {
                 e.preventDefault();

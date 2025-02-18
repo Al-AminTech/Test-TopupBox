@@ -3,7 +3,7 @@ import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import axios from "axios";
 import cookie from "react-cookies";
-import { ENTERPRISE_URL, WEB_BASE_URL } from "../../webbase";
+import { ENTERPRISE_URL, WEB_BASE_URL,UNIFIED_BASE_URL } from "../../webbase";
 import SetCommissionModal from "./setCommissionModal";
 
 const DealerCommissions = () => {
@@ -85,7 +85,7 @@ const DealerCommissions = () => {
 
   const getDealers = () => {
     axios
-      .get(WEB_BASE_URL + "/admin/get-logical-dealer", {
+      .get(`${UNIFIED_BASE_URL}/manage/get-dealer`, {
         headers: {
           authorization: token,
         },
@@ -93,8 +93,8 @@ const DealerCommissions = () => {
       .then((res) => {
         console.log(res.data);
         if (res.data.status === "2000") {
-          setUsers(res.data.data.data);
-          setSelectedDealer1(res.data.data.data[0].dealerId);
+          setUsers(res.data.data);
+          setSelectedDealer1(res.data.data[0].dealerId);
         } else {
           toast.error(res.data.description);
         }

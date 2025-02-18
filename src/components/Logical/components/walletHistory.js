@@ -85,7 +85,7 @@ class WalletHistory extends React.Component {
                   </a>
                 </li>
                 <li className="breadcrumb-item active" aria-current="page">
-                  View Upload History
+                  Wallet History
                 </li>
               </ol>
             </nav>

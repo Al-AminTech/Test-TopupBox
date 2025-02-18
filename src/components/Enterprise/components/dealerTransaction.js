@@ -228,7 +228,7 @@ class DealerTransaction extends React.Component {
 
     getDealers() {
         axios
-            .get(WEB_BASE_URL + "/admin/get-logical-dealer", {
+            .get(`${UNIFIED_BASE_URL}/manage/get-dealer`, {
                 headers: {
                     authorization: this.state.token,
                 },
@@ -237,8 +237,8 @@ class DealerTransaction extends React.Component {
                 console.log(res.data);
                 if (res.data.status === "2000") {
                     this.setState({
-                        users: res.data.data.data,
-                        selectedDealer: res.data.data.data[0].dealerId
+                        users: res.data.data,
+                        selectedDealer: res.data.data[0].dealerId
                     });
 
                     // this.getTransactions();

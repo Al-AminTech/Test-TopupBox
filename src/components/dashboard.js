@@ -14,6 +14,7 @@ import CreateUser from "./CreateUser";
 import Users from "./users";
 import Sme from "./SME";
 import SetUnicard from "./SME/SetUnicard";
+import DailySummary from "./DailySummary";
 
 class Dashboard extends React.Component {
   constructor(props) {
@@ -103,6 +104,11 @@ class Dashboard extends React.Component {
             path="/ussd/manage-commission"
             key={190}
             render={(routerProps) => <SetUnicard {...this.props}></SetUnicard>}
+          />
+          <Route
+            path="/dailysummary"
+            key={999}
+            render={(routerProps) => <DailySummary {...this.props}></DailySummary>}
           />
         </Switch>
       </div >

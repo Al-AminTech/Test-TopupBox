@@ -88,7 +88,7 @@ class Switche extends React.Component {
 
   getDealers() {
     axios
-      .get(WEB_BASE_URL + "/admin/get-logical-dealer", {
+      .get(`${UNIFIED_BASE_URL}/manage/get-dealer`, {
         headers: {
           authorization: this.state.token,
         },
@@ -97,8 +97,8 @@ class Switche extends React.Component {
         console.log(res.data);
         if (res.data.status === "2000") {
           this.setState({
-            users: res.data.data.data,
-            selectedDealer1: res.data.data.data[0].dealerId
+            users: res.data.data,
+            selectedDealer1: res.data.data[0].dealerId
           });
         } else {
           toast.error(res.data.description);
