@@ -3,7 +3,7 @@ import React from "react";
 import axios from "axios";
 import cookie from "react-cookies";
 import { ToastContainer, toast } from "react-toastify";
-import { UNIFIED_BASE_URL, WEB_BASE_URL } from "../../webbase";
+import { UNIFIED_BASE_URL } from "../../webbase";
 
 class WalletHistory extends React.Component {
   constructor(props) {

@@ -99,6 +99,7 @@ const DailySummary = () => {
   const pageSize = 50;
   const totalPages = Math.ceil(vouchers.length / pageSize);
   const transactionsToDisplay = vouchers.slice(0, pageSize);
+  
 
   return (
     <main className="page-content">
@@ -167,7 +168,10 @@ const DailySummary = () => {
               </div>
              <div className=" col-3">
                 <label>Select Dealer</label>
-                <select className="form-control" value={dealer} onChange={(e) =>setDealer(e.target.value)}>
+                <select className="form-control" value={dealer} onChange={(e) =>{
+                  setDealer(e.target.value)
+                  setMerchant()
+                  } }>
                     <option value={""}> select Dealer</option>
                     {getDealer.map((e) =>{
                         return <option id={e.id} value={e.dealerId}>{e.businessName}</option>
@@ -175,12 +179,12 @@ const DailySummary = () => {
                 </select>
              </div>
              {dealer &&
-                <div className=" col-3">
+                <div className=" mt-3 col-3">
                 <label>Select Merchant</label>
                 <select className="form-control" value={merchant} onChange={(e) =>setMerchant(e.target.value)}>
                     <option value={""}> select Merchant</option>
                     {getMerchant.map((e) =>{
-                        return <option id={e.id} value={e.merchantId}>{e.businessName}</option>
+                        return <option id={e.id} value={e.merchantId}>{e.businessEmail}</option>
                     })}
                 </select>
              </div>
