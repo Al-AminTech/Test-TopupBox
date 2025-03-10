@@ -213,7 +213,7 @@ const DailySummary = () => {
                 {transactionsToDisplay.length !== 0 ? (
                   transactionsToDisplay.map((e, index) => (
                     <tr key={index}>
-                      <td>{e?.faceValue}</td>
+                      <td>{formatter.format(e?.faceValue)}</td>
                       <td>{formatter.format(e?.discountedAmount)}</td>
                       <td>{formatter.format(e?.amountDebited)}</td>
                       <td>{e?.network}</td>
