@@ -8,7 +8,7 @@ import Withdrawals from "./components/withdrawals";
 import WhiteLabelRequests from "./components/whitelabelRequests";
 import WalletHistory from "./components/UserTransaction";
 import GetNetwork from "../NetworkSwitching/GetNetwork";
-
+import WebappRequest from "./components/webappRequest";
 class Mobile extends React.Component {
     constructor() {
         super();
@@ -62,6 +62,12 @@ class Mobile extends React.Component {
                         path="/mobile/get-network"
                         key={23}
                         render={(routerProps) => <GetNetwork></GetNetwork>}
+                    />
+                     <Route
+                        exact
+                        path="/mobile/mobile-app-requests"
+                        key={236}
+                        render={(routerProps) => <WebappRequest></WebappRequest>}
                     />
                 </Switch>
             </div>
