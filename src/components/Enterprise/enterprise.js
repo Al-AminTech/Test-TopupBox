@@ -6,7 +6,7 @@ import Switche from "./components/switchRatio";
 import Transactions from "./components/transactions";
 import DealerCommissions from "./components/dealerCommissions";
 import DealerTransaction from "./components/dealerTransaction";
-
+import GetMerchantKYC from "./components/getMerchantKYC";
 class Enterprise extends React.Component {
     constructor() {
         super();
@@ -42,6 +42,12 @@ class Enterprise extends React.Component {
                         path="/enterprise/dealercommissons"
                         key={42}
                         render={(routerProps) => <DealerCommissions></DealerCommissions>}
+                    />
+                    <Route
+                        exact
+                        path="/enterprise/get-merchant-kyc"
+                        key={42}
+                        render={(routerProps) => <GetMerchantKYC></GetMerchantKYC>}
                     />
                     {/* <Route
                         exact
