@@ -101,6 +101,7 @@ const KYCUpdateModal = ({ show, onHide, emailAddress, onUpdate }) => {
                                 >
                                     Cancel
                                 </button>
+                                
                                 <button
                                     type="submit"
                                     className="btn btn-primary"
