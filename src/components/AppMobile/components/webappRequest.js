@@ -1,17 +1,5 @@
 import React, { useState } from "react";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableRow,
-  Paper,
-  Typography,
-  Box,
-  TableSortLabel,
-  Chip,
-} from "@mui/material";
+
 
 const WebappRequest = () => {
   const [orderBy, setOrderBy] = useState("dateCreated");
@@ -91,81 +79,7 @@ const WebappRequest = () => {
   });
 
   return (
-    <Box sx={{ p: 3 }}>
-      <Typography variant="h5" gutterBottom>
-        Webapp Requests
-      </Typography>
-      <TableContainer component={Paper}>
-        <Table>
-          <TableHead>
-            <TableRow>
-              <TableCell>
-                <TableSortLabel
-                  active={orderBy === "id"}
-                  direction={orderBy === "id" ? order : "asc"}
-                  onClick={() => handleRequestSort("id")}
-                >
-                  ID
-                </TableSortLabel>
-              </TableCell>
-              <TableCell>Business Name</TableCell>
-              <TableCell>App Name</TableCell>
-              <TableCell>Email</TableCell>
-              <TableCell>Status</TableCell>
-              <TableCell>
-                <TableSortLabel
-                  active={orderBy === "dateCreated"}
-                  direction={orderBy === "dateCreated" ? order : "asc"}
-                  onClick={() => handleRequestSort("dateCreated")}
-                >
-                  Date Created
-                </TableSortLabel>
-              </TableCell>
-              <TableCell>Support Contact</TableCell>
-              <TableCell>Actions</TableCell>
-            </TableRow>
-          </TableHead>
-          <TableBody>
-            {sortedData.map((webapp) => (
-              <TableRow key={webapp.id}>
-                <TableCell>{webapp.id}</TableCell>
-                <TableCell>{webapp.businessName}</TableCell>
-                <TableCell>{webapp.appName || "Not set"}</TableCell>
-                <TableCell>{webapp.emailAddress}</TableCell>
-                <TableCell>
-                  <Chip
-                    label={webapp.status}
-                    color={webapp.status === "Pending" ? "warning" : "success"}
-                    size="small"
-                  />
-                </TableCell>
-                <TableCell>{formatDate(webapp.dateCreated)}</TableCell>
-                <TableCell>
-                  {webapp.supportEmail && (
-                    <div>Email: {webapp.supportEmail}</div>
-                  )}
-                  {webapp.supportPhoneNumber && (
-                    <div>Phone: {webapp.supportPhoneNumber}</div>
-                  )}
-                </TableCell>
-                <TableCell>
-                  {webapp.imageUrl && (
-                    <a
-                      href={webapp.imageUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      style={{ textDecoration: "none" }}
-                    >
-                      View Image
-                    </a>
-                  )}
-                </TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      </TableContainer>
-    </Box>
+    <div></div>
   );
 };
 
