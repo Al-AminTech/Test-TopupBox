@@ -4,6 +4,7 @@ import cookie from "react-cookies";
 import { UNIFIED_BASE_URL } from "../../webbase";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import KYCUpdateModal from "./kycUpdateModal";
 
 const GetMerchantKYC = () => {
     const [merchantKYCs, setMerchantKYCs] = useState([]);
@@ -13,6 +14,7 @@ const GetMerchantKYC = () => {
         email: "",
         businessName: "",
     });
+    const [selectedEmail, setSelectedEmail] = useState("");
 
     useEffect(() => {
         fetchMerchantKYCs();
@@ -67,6 +69,10 @@ const GetMerchantKYC = () => {
             ...prev,
             [name]: value
         }));
+    };
+
+    const handleUpdateClick = (email) => {
+        setSelectedEmail(email);
     };
 
     const filteredMerchantKYCs = merchantKYCs.filter(kyc => {
@@ -162,7 +168,7 @@ const GetMerchantKYC = () => {
                                     <th>NIN</th>
                                     <th>Status</th>
                                     <th>Date Created</th>
-                                    <th>File</th>
+                                    <th>Actions</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -191,7 +197,14 @@ const GetMerchantKYC = () => {
                                                         <i className="bi bi-file-earmark-text"></i>
                                                     </a>
                                                 )}
-                                            
+                                                <button
+                                                    className="btn btn-sm btn-primary"
+                                                    onClick={() => handleUpdateClick(kyc.emailAddress)}
+                                                    data-bs-toggle="modal"
+                                                    data-bs-target="#kycUpdateModal"
+                                                >
+                                                    Update Status
+                                                </button>
                                             </div>
                                         </td>
                                     </tr>
@@ -208,6 +221,11 @@ const GetMerchantKYC = () => {
                     </div>
                 </div>
             </div>
+
+            <KYCUpdateModal
+                emailAddress={selectedEmail}
+                onUpdate={fetchMerchantKYCs}
+            />
         </div>
     );
 };
