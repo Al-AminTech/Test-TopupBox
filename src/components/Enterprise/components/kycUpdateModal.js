@@ -33,9 +33,8 @@ const KYCUpdateModal = ({ show, onHide, emailAddress, onUpdate }) => {
             );
 
             if (response.data.status === "2000") {
-                toast.success(`Successfully ${status.toLowerCase()}ed KYC request`);
-                onUpdate(); // Refresh the parent component
-                onHide(); // Close the modal
+                toast.success(`Successfully ${status.toLowerCase()} KYC request`);
+                window.location.reload();
             } else {
                 toast.error(response.data.description || "Failed to update KYC status");
             }
@@ -89,8 +88,8 @@ const KYCUpdateModal = ({ show, onHide, emailAddress, onUpdate }) => {
                                     required
                                 >
                                     <option value="">Select Status</option>
-                                    <option value="approve">Approved</option>
-                                    <option value="reject">Rejected</option>
+                                    <option value="approved">Approved</option>
+                                    <option value="rejected">Rejected</option>
                                 </select>
                             </div>
                             <div className="text-end">
