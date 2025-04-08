@@ -89,8 +89,8 @@ const KYCUpdateModal = ({ show, onHide, emailAddress, onUpdate }) => {
                                     required
                                 >
                                     <option value="">Select Status</option>
-                                    <option value="approve">Approve</option>
-                                    <option value="reject">Reject</option>
+                                    <option value="approve">Approved</option>
+                                    <option value="reject">Rejected</option>
                                 </select>
                             </div>
                             <div className="text-end">
