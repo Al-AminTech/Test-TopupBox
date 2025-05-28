@@ -51,7 +51,7 @@ class Enterprise extends React.Component {
                     />
                     {/* <Route
                         exact
-                        path="/enterprise/switch-ratio"
+                        path="switch-ratio"
                         key={43}
                         render={(routerProps) => <Ratio></Ratio>}
                     /> */}

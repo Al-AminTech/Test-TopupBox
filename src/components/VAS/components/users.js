@@ -36,8 +36,8 @@ class Users extends React.Component {
     //event.preventDefault();
     const id = toast.loading("Please wait...");
     const data = {
-      "amount": amount,
-      "beneficiaryUsername": user
+      amount: amount,
+      beneficiaryUsername: user,
     };
     console.log(data);
     fetch(WEB_BASE_URL + "/admin/direct-funding", {
@@ -74,11 +74,16 @@ class Users extends React.Component {
   //get all users
   getUsers() {
     axios
-      .get(VAS_BASE_URL + "/bills/get-all-users?dealerId="+this.state.selectedDealer, {
-        headers: {
-          authorization: this.state.token,
-        },
-      })
+      .get(
+        VAS_BASE_URL +
+          "/bills/get-all-users?dealerId=" +
+          this.state.selectedDealer,
+        {
+          headers: {
+            authorization: this.state.token,
+          },
+        }
+      )
       .then((res) => {
         console.log(res.data);
         this.setState({
@@ -92,39 +97,42 @@ class Users extends React.Component {
 
   getDealers() {
     axios
-    .post(UNIFIED_BASE_URL + "/onboarding/all-merchants", {},{
-            headers: {
-                authorization: this.state.token,
-            },
-        })
-        .then((res) => {
-            console.log(res.data);
-            if (res.data.status === "2000") {
-                this.setState({
-                    users2: res.data.data.data,
-                   
-                });
+      .post(
+        // UNIFIED_BASE_URL + "/onboarding/all-merchants",
+        {},
+        {
+          headers: {
+            authorization: this.state.token,
+          },
+        }
+      )
+      .then((res) => {
+        console.log(res.data);
+        if (res.data.status === "2000") {
+          this.setState({
+            users2: res.data.data.data,
+          });
 
-                // this.getTransactions();
-            } else {
-                toast.error(res.data.description);
-            }
-        })
-        .catch((err) => {
-            console.log(err);
-        });
-}
+          // this.getTransactions();
+        } else {
+          toast.error(res.data.description);
+        }
+      })
+      .catch((err) => {
+        console.log(err);
+      });
+  }
   //set state for formRole
-  onChangeRole(event) { }
+  onChangeRole(event) {}
 
   componentDidMount() {
     this.getUsers();
-    this.getDealers()
+    this.getDealers();
   }
   componentDidUpdate(prevProps, prevState) {
     // Check if merchantEmail has changed
-    if (prevState.selectedDealer !== this.state.selectedDealer  ) {
-        this.getUsers();
+    if (prevState.selectedDealer !== this.state.selectedDealer) {
+      this.getUsers();
     }
   }
   render() {
@@ -156,7 +164,6 @@ class Users extends React.Component {
               </ol>
             </nav>
           </div>
-
         </div>
         <div className="card">
           <div className="card-body">
@@ -173,7 +180,6 @@ class Users extends React.Component {
                 />
               </form>
               <div className="row">
-              
                 {/* <div className="col-4">
                   <button
                     style={{ marginTop: 29 }}
@@ -187,25 +193,23 @@ class Users extends React.Component {
                 </div> */}
               </div>
             </div>
-            <div className="col-lg-3 col-6 mt-4 col-md-3">
-                                <select
-                                    className="form-select"
-                                    value={this.state.selectedDealer}
-                                    onChange={(event) => {
-                                        this.setState({
-                                            selectedDealer: event.target.value,
-                                        });
-                                        
-                                    }}
-                                >
-                                    {
-                                        this.state.users2.map((user, index) => (
-                                            <option key={index} value={user?.businessEmail}>{user?.businessName}</option>
-                                        ))
-                                    }
-                                </select>
-                          
-                </div>
+            {/* <div className="col-lg-3 col-6 mt-4 col-md-3">
+              <select
+                className="form-select"
+                value={this.state.selectedDealer}
+                onChange={(event) => {
+                  this.setState({
+                    selectedDealer: event.target.value,
+                  });
+                }}
+              >
+                {this.state.users2.map((user, index) => (
+                  <option key={index} value={user?.businessEmail}>
+                    {user?.businessName}
+                  </option>
+                ))}
+              </select>
+            </div> */}
             <div className="table-responsive mt-3">
               <table className="table align-middle">
                 <thead className="table-secondary">

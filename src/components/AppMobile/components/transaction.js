@@ -14,32 +14,39 @@ class Transaction extends React.Component {
       startDate: new Date(),
       endDate: new Date(),
       transactions: [],
-      users:[],
-      selectedDealer:'mobile@topupcliq.com',
+      users: [],
+      selectedDealer: "mobile@topupbox.com",
+      selectedProduct: "",
       fundingHistory: [],
       token: cookie.load("token"),
-      vtuFailed: 0,
-      vtuSuccessfull:0,
-      vasFailed:0,
-      vasSuccessfull:0,
+      vtuFailedSum: 0,
+      vtuFailedCount: 0,
+      vtuSuccessSum: 0,
+      vtuSuccessCount: 0,
+      vasFailedSum: 0,
+      vasFailedCount: 0,
+      vasSuccessSum: 0,
+      vasSuccessCount: 0,
+      currentPage: 1,
+      pageSize: 15,
       networks: [
         {
           id: 1,
-          name: "MTN"
+          name: "MTN",
         },
         {
           id: 2,
-          name: "9Mobile"
+          name: "9Mobile",
         },
         {
           id: 3,
-          name: "Glo"
+          name: "Glo",
         },
         {
           id: 4,
-          name: "Airtel"
+          name: "Airtel",
         },
-      ]
+      ],
     };
     //binding this to event-handler functions
     this.setStartDate = this.setStartDate.bind(this);
@@ -58,17 +65,29 @@ class Transaction extends React.Component {
     let yy = datew.getFullYear();
     let mm = datew.getMonth();
     let dd = datew.getDate();
-    let shortDate = `${yy}/${mm < 10 ? 0 : ""}${mm + 1}/${dd < 10 ? 0 : ""
-      }${dd}`;
+    let shortDate = `${yy}/${mm < 10 ? 0 : ""}${mm + 1}/${
+      dd < 10 ? 0 : ""
+    }${dd}`;
     return shortDate;
   }
   //write a funtion to get the transactions
   getTransactions() {
-    let datee = this.makeShortDate(this.state.endDate);
-    let yesterday = "";
-    yesterday = this.makeShortDate(this.state.startDate)
+    let startDate = this.state.startDate.toISOString().split("T")[0]; 
+    let endDate = this.state.endDate.toISOString().split("T")[0]; 
+
+    
+    let url = `${CLIQ_BASE_URL}/api/v3/w3/mobile-custom-report?startDate=${startDate}&endDate=${endDate}&merchantEmail=${this.state.selectedDealer}`;
+
+  
+    if (this.state.selectedProduct) {
+      url += `&product=${this.state.selectedProduct}`;
+    }
+    if (this.state.statusCode) {
+      url += `&statusCode=${this.state.statusCode}`;
+    }
+
     axios
-      .get(CLIQ_BASE_URL + "/api/v3/w3/mobile-custom-report?startDate="+ datee.split('/').join('-') +"&endDate=" +   yesterday.split('/').join('-')  +  "&merchantEmail="+ this.state.selectedDealer+ "&statusCode=2000", {
+      .get(url, {
         headers: {
           authorization: this.state.token,
         },
@@ -77,18 +96,19 @@ class Transaction extends React.Component {
         //check if data isnt null
         if (res.data.data !== null) {
           this.setState({
-            vasFailed:  res.data.summaryData.vasTransLog.failedSum,
-            vtuFailed:res.data.summaryData.vtuTransLog.failedSum,
-            vasSuccess:  res.data.summaryData.vasTransLog.successfulSum,
-            vtuSuccess:res.data.summaryData.vtuTransLog.successfulSum,
+            vasFailedSum: res.data.summaryData.vasTransLog.failedSum,
+            vasFailedCount: res.data.summaryData.vasTransLog.failedCount,
+            vasSuccessSum: res.data.summaryData.vasTransLog.successfulSum,
+            vasSuccessCount: res.data.summaryData.vasTransLog.successfulCount,
+            vtuFailedSum: res.data.summaryData.vtuTransLog.failedSum,
+            vtuFailedCount: res.data.summaryData.vtuTransLog.failedCount,
+            vtuSuccessSum: res.data.summaryData.vtuTransLog.successfulSum,
+            vtuSuccessCount: res.data.summaryData.vtuTransLog.successfulCount,
             transactions: res.data.data,
             fundingHistory: res.data.data,
-            
           });
-          console.log(res.data.summaryData.vtuTransLog.successfulSum)
-        }
-        else {
-
+          console.log(res.data.summaryData);
+        } else {
           this.setState({
             transactions: [],
           });
@@ -101,29 +121,27 @@ class Transaction extends React.Component {
 
   getDealers() {
     axios
-        .get(CLIQ_BASE_URL + "/api/v3/w3/topupcliq-get-merchant",{
-          
-            headers: {
-                authorization: this.state.token,
-            },
-        })
-        .then((res) => {
-            console.log(res.data);
-            if (res.data.status === "2000") {
-                this.setState({
-                    users: res.data.data,
-                    
-                });
+      .get(`${CLIQ_BASE_URL}/api/v3/w3/topupcliq-get-merchant`, {
+        headers: {
+          authorization: this.state.token,
+        },
+      })
+      .then((res) => {
+        console.log(res.data);
+        if (res.data.status === "2000") {
+          this.setState({
+            users: res.data.data,
+          });
 
-                // this.getTransactions();
-            } else {
-                toast.error(res.data.description);
-            }
-        })
-        .catch((err) => {
-            console.log(err);
-        });
-}
+          // this.getTransactions();
+        } else {
+          toast.error(res.data.description);
+        }
+      })
+      .catch((err) => {
+        console.log(err);
+      });
+  }
 
   setEndDate(date) {
     this.setState({
@@ -138,7 +156,12 @@ class Transaction extends React.Component {
 
   componentDidUpdate(prevProps, prevState) {
     // Check if merchantEmail has changed
-    if (prevState.selectedDealer !== this.state.selectedDealer ||prevState.startDate !== this.state.startDate ||prevState.endDate !== this.state.endDate ) {
+    if (
+      prevState.selectedDealer !== this.state.selectedDealer ||
+      prevState.startDate !== this.state.startDate ||
+      prevState.endDate !== this.state.endDate ||
+      prevState.selectedProduct !== this.state.selectedProduct
+    ) {
       this.getTransactions();
     }
   }
@@ -165,7 +188,6 @@ class Transaction extends React.Component {
               </ol>
             </nav>
           </div>
-         
         </div>
 
         <div className="card">
@@ -173,7 +195,15 @@ class Transaction extends React.Component {
             <form className="row">
               <div className="row">
                 <div className="col-6">
-                  <p className="form-label">Transaction Date:</p>
+                  <p className="form-label">Start Date:</p>
+                  <DatePicker
+                    selected={this.state.startDate}
+                    onSelect={(date) => this.setStartDate(date)}
+                    onChange={(date) => this.setStartDate(date)}
+                  />
+                </div>
+                <div className="col-6">
+                  <p className="form-label">End Date:</p>
                   <DatePicker
                     selected={this.state.endDate}
                     onSelect={(date) => this.setEndDate(date)}
@@ -181,43 +211,48 @@ class Transaction extends React.Component {
                   />
                 </div>
                 <div className="col-4">
-                  <label className="form-label">Transaction Type</label>
+                  <label className="form-label">Product Type</label>
                   <select
-                    className="form-select "
-                    aria-label="Default select example"
-                    value={this.props.formRole}
-                    onChange={(event) => this.props.onChangeRole(event)}
+                    className="form-select"
+                    value={this.state.selectedProduct}
+                    onChange={(event) => {
+                      this.setState({
+                        selectedProduct: event.target.value
+                      });
+                    }}
                   >
-                    <option selected=""> Select Status</option>
-                    <option value="1">All</option>
-                    <option value="2">Used</option>
-                    <option value="3">Unused</option>
+                    <option value="">All Products</option>
+                    <option value="cable">Cable</option>
+                    <option value="electricity">Electricity</option>
+                    <option value="waec">WAEC</option>
+                    <option value="jamb">JAMB</option>
+                    <option value="internet">Internet</option>
+                    <option value="data">Data</option>
+                    <option value="airtime">Airtime</option>
+                    <option value="sme">SME</option>
                   </select>
                 </div>
               </div>
               <div className="row">
-              <div className="col-lg-3 col-6 mt-4 col-md-3">
-                                <select
-                                    className="form-select"
-                                    value={this.state.selectedDealer}
-                                    onChange={(event) => {
-                                        this.setState({
-                                            selectedDealer: event.target.value,
-                                        });
-                                        
-                                    }}
-                                >
-                                    {
-                                        this.state.users.map((user, index) => (
-                                            <option key={index} value={user?.emailAddress}>{user?.businessName}</option>
-                                        ))
-                                    }
-                                </select>
-                          
+                <div className="col-lg-3 col-6 mt-4 col-md-3">
+                  <select
+                    className="form-select"
+                    value={this.state.selectedDealer}
+                    onChange={(event) => {
+                      this.setState({
+                        selectedDealer: event.target.value,
+                      });
+                    }}
+                  >
+                    {this.state.users.map((user, index) => (
+                      <option key={index} value={user?.emailAddress}>
+                        {user?.businessName}
+                      </option>
+                    ))}
+                  </select>
                 </div>
                 <div className="col-4 mt-4">
-                
-                <CSVLink
+                  <CSVLink
                     data={this.state.transactions}
                     filename={"transaction Report.csv"}
                     target="_blank"
@@ -226,7 +261,7 @@ class Transaction extends React.Component {
                       className="btn btn-primary d-flex"
                       type="button"
                       style={{
-                        width: "100%"
+                        width: "100%",
                       }}
                     >
                       <div>
@@ -239,7 +274,6 @@ class Transaction extends React.Component {
               </div>
             </form>
           </div>
-          
         </div>
         <div className="row row-cols-1 my-3 row-cols-lg-2 row-cols-xl-2 row-cols-xxl-4">
           <div className="col">
@@ -248,7 +282,7 @@ class Transaction extends React.Component {
                 <div className="d-flex align-items-stretch justify-content-between overflow-hidden">
                   <div className="w-50">
                     <p>VTU transaction successful</p>
-                    <h4 className="">{this.state.vtuSuccess}</h4>
+                    <h4 className="">{this.state.vtuSuccessCount} ({formatter.format(this.state.vtuSuccessSum)})</h4>
                   </div>
                   <div className="w-50">
                     <p className="mb-3 float-end text-success"></p>
@@ -264,7 +298,7 @@ class Transaction extends React.Component {
                 <div className="d-flex align-items-stretch justify-content-between overflow-hidden">
                   <div className="w-50">
                     <p>VTU transaction Failed</p>
-                    <h4 className="">{this.state.vtuFailed}</h4>
+                    <h4 className="">{this.state.vtuFailedCount} ({formatter.format(this.state.vtuFailedSum)})</h4>
                   </div>
                   <div className="w-50">
                     <p className="mb-3 float-end text-success"></p>
@@ -280,7 +314,7 @@ class Transaction extends React.Component {
                 <div className="d-flex align-items-stretch justify-content-between overflow-hidden">
                   <div className="w-50">
                     <p>VAS transaction successful</p>
-                    <h4 className="">{this.state.vasSuccess}</h4>
+                    <h4 className="">{this.state.vasSuccessCount} ({formatter.format(this.state.vasSuccessSum)})</h4>
                   </div>
                   <div className="w-50">
                     <p className="mb-3 float-end text-success"></p>
@@ -296,7 +330,7 @@ class Transaction extends React.Component {
                 <div className="d-flex align-items-stretch justify-content-between overflow-hidden">
                   <div className="w-50">
                     <p>VAS transaction Failed</p>
-                    <h4 className="">{this.state.vasFailed}</h4>
+                    <h4 className="">{this.state.vasFailedCount} ({formatter.format(this.state.vasFailedSum)})</h4>
                   </div>
                   <div className="w-50">
                     <p className="mb-3 float-end text-success"></p>
@@ -353,60 +387,114 @@ class Transaction extends React.Component {
                   </tr>
                 </thead>
                 <tbody>
-                  {
-                    this.state.transactions.map((transaction, index) => (
-                      <tr key={index}>
-                        <td>{transaction?.emailAddress}</td>
-                        <td>{transaction?.product}</td>
-                        <td>{transaction?.businessName}</td>
-                        <td>{transaction?.network}</td>
-                        <td> {formatter.format(transaction?.amount)}</td>
-                        <td>{formatter.format(transaction?.amountAfter)} </td>
-                        <td>{transaction?.refundStatus}</td>
-                        <td>{transaction?.beneficiaryPhone}</td>
-                        <td>{transaction?.date.split("T")[0]}</td>
-                      </tr>
-                    ))
-                  }
+                  {this.state.transactions
+                    .slice(
+                      (this.state.currentPage - 1) * this.state.pageSize,
+                      this.state.currentPage * this.state.pageSize
+                    )
+                    .map((transaction, index) => (
+                    <tr key={index}>
+                      <td>{transaction?.emailAddress}</td>
+                      <td>{transaction?.product}</td>
+                      <td>{transaction?.businessName}</td>
+                      <td>{transaction?.network}</td>
+                      <td> {formatter.format(transaction?.amount)}</td>
+                      <td>{formatter.format(transaction?.amountAfter)} </td>
+                      <td>{transaction?.refundStatus}</td>
+                      <td>{transaction?.beneficiaryPhone}</td>
+                      <td>{transaction?.date.split("T")[0]}</td>
+                    </tr>
+                  ))}
                   <tr></tr>
                 </tbody>
               </table>
             </div>
-            {/* <nav class="float-end mt-3">
-              <ul class="pagination">
-                <li class="page-item disabled">
-                  <a class="page-link" href="#">
+            <nav className="float-end mt-3">
+              <ul className="pagination">
+                <li className={`page-item ${this.state.currentPage === 1 ? 'disabled' : ''}`}>
+                  <a
+                    className="page-link"
+                    href="#"
+                    onClick={() => this.setState({ currentPage: Math.max(1, this.state.currentPage - 1) })}
+                  >
                     Previous
                   </a>
                 </li>
-                <li class="page-item active">
-                  <a class="page-link" href="#">
-                    1
-                  </a>
-                </li>
-                <li class="page-item">
-                  <a class="page-link" href="#">
-                    2
-                  </a>
-                </li>
-                <li class="page-item">
-                  <a class="page-link" href="#">
-                    3
-                  </a>
-                </li>
-                <li class="page-item">
-                  <a class="page-link" href="#">
+                {(() => {
+                  const totalPages = Math.ceil(this.state.transactions.length / this.state.pageSize);
+                  const { currentPage } = this.state;
+                  if (totalPages <= 2) {
+                    // Show all pages if only 1 or 2 pages
+                    return Array.from({ length: totalPages }, (_, i) => i + 1).map(pageNum => (
+                      <li
+                        key={pageNum}
+                        className={`page-item ${pageNum === currentPage ? 'active' : ''}`}
+                      >
+                        <a
+                          className="page-link"
+                          href="#"
+                          onClick={() => this.setState({ currentPage: pageNum })}
+                        >
+                          {pageNum}
+                        </a>
+                      </li>
+                    ));
+                  } else {
+                    // More than 2 pages: show current, ellipsis, and last page if not on last
+                    return [
+                      <li key={currentPage} className="page-item active">
+                        <a className="page-link" href="#">
+                          {currentPage}
+                        </a>
+                      </li>,
+                      currentPage < totalPages && (
+                        <li key="ellipsis" className="page-item disabled">
+                          <span className="page-link">...</span>
+                        </li>
+                      ),
+                      currentPage < totalPages && (
+                        <li key="last" className="page-item">
+                          <a
+                            className="page-link"
+                            href="#"
+                            onClick={() => this.setState({ currentPage: totalPages })}
+                          >
+                            {totalPages}
+                          </a>
+                        </li>
+                      )
+                    ];
+                  }
+                })()}
+                <li
+                  className={`page-item ${
+                    this.state.currentPage >= Math.ceil(this.state.transactions.length / this.state.pageSize)
+                      ? 'disabled'
+                      : ''
+                  }`}
+                >
+                  <a
+                    className="page-link"
+                    href="#"
+                    onClick={() =>
+                      this.setState({
+                        currentPage: Math.min(
+                          Math.ceil(this.state.transactions.length / this.state.pageSize),
+                          this.state.currentPage + 1
+                        ),
+                      })
+                    }
+                  >
                     Next
                   </a>
                 </li>
               </ul>
-            </nav> */}
+            </nav>
           </div>
         </div>
       </main>
     );
   }
-
 }
 
 export default Transaction;

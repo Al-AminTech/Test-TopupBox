@@ -17,7 +17,10 @@ class ViewMerchants extends React.Component {
             selectedDealer: "topupbox",
             activeCount:0,
             inactiveCount:0,
-            email:''
+            email:'',
+            currentPage: 1,
+            itemsPerPage: 15,
+            searchTerm: ''
         };
         console.log(this.state.token);
         this.onInviteUser = this.onInviteUser.bind(this);
@@ -25,6 +28,7 @@ class ViewMerchants extends React.Component {
         this.onChangeRole = this.onChangeRole.bind(this);
         this.reInvite = this.reInvite.bind(this);
         this.getDealers = this.getDealers.bind(this);
+        this.handleSearch = this.handleSearch.bind(this);
     }
 
     onInviteUser(event) {
@@ -257,6 +261,14 @@ class ViewMerchants extends React.Component {
     }
     //set state for formRole
     onChangeRole(event) { }
+    
+    // Handle search input change
+    handleSearch(event) {
+        this.setState({
+            searchTerm: event.target.value,
+            currentPage: 1 // Reset to first page when searching
+        });
+    }
 
     componentDidMount() {
         this.getUsers();
@@ -366,7 +378,9 @@ class ViewMerchants extends React.Component {
                                 <input
                                     className="form-control ps-5"
                                     type="text"
-                                    placeholder="search"
+                                    placeholder="search by name"
+                                    value={this.state.searchTerm}
+                                    onChange={this.handleSearch}
                                 />
                             </form>
                         </div>
@@ -384,9 +398,17 @@ class ViewMerchants extends React.Component {
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    {this.state.users.map((user, index) => (
+                                    {this.state.users
+                                        .filter(user => 
+                                            user.businessName && user.businessName.toLowerCase().includes(this.state.searchTerm.toLowerCase())
+                                        )
+                                        .slice(
+                                            (this.state.currentPage - 1) * this.state.itemsPerPage,
+                                            this.state.currentPage * this.state.itemsPerPage
+                                        )
+                                        .map((user, index) => (
                                         <tr key={index}>
-                                            <td>{index + 1}</td>
+                                            <td>{index + 1 + ((this.state.currentPage - 1) * this.state.itemsPerPage)}</td>
                                             <td>
                                                 <div className="d-flex align-items-center gap-3 cursor-pointer">
                                                    
@@ -407,7 +429,7 @@ class ViewMerchants extends React.Component {
                                                     className= {user?.status === "active"? `text-success `:`text-danger`}
                                                     data-bs-toggle="tooltip"
                                                     data-bs-placement="bottom"
-                                                    title= {user?.status === "active"? `Deactivate user Dashboard `:`Activate user Dashboard`}
+                                                    title= {user?.status === "active"? `Deactivate Merchant Dashboard `:`Activate Merchant Dashboard`}
                                                     onClick={(e) => this.toggleUser2(user?.businessEmail)}
                                                 >
                                                     <i className="bi bi-toggle-on"></i>
@@ -451,6 +473,41 @@ class ViewMerchants extends React.Component {
                                     ))}
                                 </tbody>
                             </table>
+                            <div className="d-flex justify-content-end mt-3">
+                                <nav>
+                                    <ul className="pagination">
+                                        <li className={`page-item ${this.state.currentPage === 1 ? 'disabled' : ''}`}>
+                                            <button 
+                                                className="page-link" 
+                                                onClick={() => this.setState({ currentPage: this.state.currentPage - 1 })}
+                                            >
+                                                Previous
+                                            </button>
+                                        </li>
+                                        {Array.from(
+                                            { length: Math.ceil(this.state.users.length / this.state.itemsPerPage) },
+                                            (_, i) => (
+                                                <li key={i} className={`page-item ${this.state.currentPage === i + 1 ? 'active' : ''}`}>
+                                                    <button 
+                                                        className="page-link" 
+                                                        onClick={() => this.setState({ currentPage: i + 1 })}
+                                                    >
+                                                        {i + 1}
+                                                    </button>
+                                                </li>
+                                            )
+                                        )}
+                                        <li className={`page-item ${this.state.currentPage === Math.ceil(this.state.users.length / this.state.itemsPerPage) ? 'disabled' : ''}`}>
+                                            <button 
+                                                className="page-link" 
+                                                onClick={() => this.setState({ currentPage: this.state.currentPage + 1 })}
+                                            >
+                                                Next
+                                            </button>
+                                        </li>
+                                    </ul>
+                                </nav>
+                            </div>
                             <Modal
                                 title="Edit User"
                                 id="editModal"

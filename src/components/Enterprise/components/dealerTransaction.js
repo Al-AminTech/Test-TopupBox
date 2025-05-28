@@ -8,6 +8,7 @@ import { WEB_BASE_URL, UNIFIED_BASE_URL } from "../../webbase";
 import cookie from "react-cookies";
 import { CSVLink } from "react-csv";
 import Multiselect from 'multiselect-react-dropdown';
+import Select from "react-select";
 
 class DealerTransaction extends React.Component {
     constructor() {
@@ -144,7 +145,7 @@ class DealerTransaction extends React.Component {
                  "?startDate=" +
                  this.state.fromDate.split('/').join('-') +
                 "&endDate=" +
-                this.state.toDate.split('/').join('-') + "&offSet=0&page=1000&network=&msisdn=&dealerEmail="+ this.state.selectedDealer +"&customerRef=&beneficiaryPhone=", {
+                this.state.toDate.split('/').join('-') + "&offSet=0&page=600&network=&msisdn=&dealerEmail="+ this.state.selectedDealer +"&customerRef=&beneficiaryPhone=", {
                 headers: {
                     authorization: this.state.token,
                 },
@@ -251,17 +252,48 @@ class DealerTransaction extends React.Component {
             });
     }
 
+    getDealerSummaryReport = () => {
+        axios
+            .get(UNIFIED_BASE_URL + "/services/dealer/dealer-summarry-report" + 
+                "?startDate=" + this.state.fromDate.split('/').join('-') +
+                "&endDate=" + this.state.toDate.split('/').join('-') + 
+                "&delearEmail=" + this.state.selectedDealer, {
+                headers: {
+                    authorization: this.state.token,
+                },
+            })
+            .then((res) => {
+                if (res.data && res.data.summary) {
+                    this.setState({
+                        totalCountSuccessful: res.data.summary.totalCountSuccessful,
+                        totalTransactionFailed: res.data.summary.totalTransactionFailed,
+                        totalTransactionCount: res.data.summary.totalTransactionCount,
+                        totalTransactionSuccessful: res.data.summary.totalTransactionSuccessful,
+                        totalCountFailed: res.data.summary.totalCountFailed,
+                    });
+                } else {
+                    toast.error("Error fetching summary data");
+                }
+            })
+            .catch((err) => {
+                console.log(err);
+                toast.error("Error fetching summary data");
+            });
+    };
+
     componentDidMount() {
-        this.getDealers()
-        this.getDailyTransactions()
+        this.getDealers();
+        this.getDailyTransactions();
+        this.getDealerSummaryReport();
     }
 
     componentDidUpdate(prevProps, prevState) {
         // Check if merchantEmail has changed
-        if (prevState.selectedDealer !== this.state.selectedDealer ||prevState.fromDate !== this.state.fromDate ||prevState.toDate !== this.state.toDate ) {
-          this.getDailyTransactions();
+        if (prevState.selectedDealer !== this.state.selectedDealer || prevState.fromDate !== this.state.fromDate || prevState.toDate !== this.state.toDate) {
+            this.getDailyTransactions();
+            this.getDealerSummaryReport();
         }
-      }
+    }
 
     render() {
         var formatter = new Intl.NumberFormat("en-US", {
@@ -521,21 +553,13 @@ class DealerTransaction extends React.Component {
                                 </select>
                             </div> */}
                             <div className="col-lg-3 col-6 col-md-3">
-                                <select
+                                <Select
                                     className="form-select"
-                                    value={this.state.selectedDealer}
-                                    onChange={(event) => {
-                                        this.setState({
-                                            selectedDealer: event.target.value,
-                                        });
-                                    }}
-                                >
-                                    {
-                                        this.state.users.map((user, index) => (
-                                            <option key={index} value={user?.businessEmail}>{user?.dealerId}</option>
-                                        ))
-                                    }
-                                </select>
+                                    value={this.state.users.find(user => user.status === "active") ? { value: this.state.users.find(user => user.status === "active").businessEmail, label: this.state.users.find(user => user.status === "active").dealerId } : null}
+                                    onChange={option => this.setState({ selectedDealer: option ? option.value : "" })}
+                                    options={this.state.users.map(user => ({ value: user.businessEmail, label: user.dealerId }))}
+                                    isSearchable
+                                />
                             </div>
                             
                         </div>
@@ -659,29 +683,64 @@ class DealerTransaction extends React.Component {
                         </div>
                         <nav class="float-end mt-3">
                             <ul class="pagination">
+                                {totalPages > 1 && (
+                                    <li class="page-item">
+                                        <a class="page-link" href="#" onClick={(e) => {
+                                            e.preventDefault();
+                                            if (this.state.currentPage > 1) {
+                                                this.setState({ currentPage: this.state.currentPage - 1 });
+                                            }
+                                        }}>
+                                            Previous
+                                        </a>
+                                    </li>
+                                )}
                                 {Array.from(Array(totalPages), (e, i) => {
                                     let pageNumber = i + 1;
-                                    return (
-                                        <li class={"page-item " + this.state.currentPage == pageNumber && "active"}>
-                                            <a class="page-link" href="/2"
-                                                style={{
-                                                    backgroundColor: this.state.currentPage == pageNumber ? "#0d6efd" : "",
-                                                    color: this.state.currentPage == pageNumber ? "#fff" : ""
-                                                }}
-                                                onClick={
-                                                    (e) => {
+                                    // Show first page, last page, current page and one page before and after current
+                                    if (
+                                        pageNumber === 1 ||
+                                        pageNumber === totalPages ||
+                                        pageNumber === this.state.currentPage ||
+                                        pageNumber === this.state.currentPage - 1 ||
+                                        pageNumber === this.state.currentPage + 1
+                                    ) {
+                                        return (
+                                            <li class={"page-item " + (this.state.currentPage === pageNumber ? "active" : "")}>
+                                                <a class="page-link" href="#"
+                                                    style={{
+                                                        backgroundColor: this.state.currentPage === pageNumber ? "#0d6efd" : "",
+                                                        color: this.state.currentPage === pageNumber ? "#fff" : ""
+                                                    }}
+                                                    onClick={(e) => {
                                                         e.preventDefault();
-                                                        this.setState({
-                                                            currentPage: pageNumber
-                                                        })
-                                                    }
-                                                }
-                                            >
-                                                {pageNumber}
-                                            </a>
-                                        </li>
-                                    );
+                                                        this.setState({ currentPage: pageNumber });
+                                                    }}
+                                                >
+                                                    {pageNumber}
+                                                </a>
+                                            </li>
+                                        );
+                                    } else if (
+                                        (pageNumber === this.state.currentPage - 2 && pageNumber > 2) ||
+                                        (pageNumber === this.state.currentPage + 2 && pageNumber < totalPages - 1)
+                                    ) {
+                                        return <li class="page-item"><span class="page-link">...</span></li>;
+                                    }
+                                    return null;
                                 })}
+                                {totalPages > 1 && (
+                                    <li class="page-item">
+                                        <a class="page-link" href="#" onClick={(e) => {
+                                            e.preventDefault();
+                                            if (this.state.currentPage < totalPages) {
+                                                this.setState({ currentPage: this.state.currentPage + 1 });
+                                            }
+                                        }}>
+                                            Next
+                                        </a>
+                                    </li>
+                                )}
                             </ul>
                         </nav>
                     </div>

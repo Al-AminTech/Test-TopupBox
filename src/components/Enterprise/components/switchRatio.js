@@ -1,11 +1,10 @@
 import React from "react";
-import Modal from "../../modal";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import axios from "axios";
 import cookie from "react-cookies";
-import Switch from "react-switch";
-import { ENTERPRISE_URL, UNIFIED_BASE_URL, WEB_BASE_URL } from "../../webbase";
+import Select from "react-select";
+import { ENTERPRISE_URL, UNIFIED_BASE_URL } from "../../webbase";
 class Switche extends React.Component {
   constructor() {
     super();
@@ -13,22 +12,24 @@ class Switche extends React.Component {
       userEmail: cookie.load("useAdmin"),
       token: cookie.load("tokenAdmin"),
       ratios: [],
-      checked: false,
       users: [],
-      selectedDealer1: "",
-      selectedDealer2: "",
-      dealer2Ratio: 1,
-      dealer1Ratio: 1,
+      merchants: [],
+      selectedDealer: "",
+      selectedMerchant: "",
+      ratio: "1",
       network: [
-        { id: 1, name: "MTN" },
-        { id: 2, name: "Airtel" },
-        { id: 3, name: "Glo" },
-        { id: 4, name: "9mobile" },
+        { value: "mtn", label: "MTN" },
+        { value: "airtel", label: "Airtel" },
+        { value: "glo", label: "Glo" },
+        { value: "9mobile", label: "9mobile" },
       ],
-
+      selectedNetwork: { value: "mtn", label: "MTN" },
+      isLoading: false,
+      dealerSelected: false
     };
     this.getRatios = this.getRatios.bind(this);
     this.getDealers = this.getDealers.bind(this);
+    this.getMerchants = this.getMerchants.bind(this);
     this.onSubmit = this.onSubmit.bind(this);
   }
 
@@ -36,21 +37,23 @@ class Switche extends React.Component {
 
   onSubmit = (event) => {
     event.preventDefault();
+    this.setState({ isLoading: true });
+    
     const data = {
-      dealerId: this.state.selectedDealer1 + "," + this.state.selectedDealer2,
-      telconame: this.state.selectedNetwork,
-      merchantId: this.state.merchantId,
-      dealer1Ratio: this.state.dealer1Ratio,
+      dealerId: this.state.selectedDealer,
+      telconame: this.state.selectedNetwork.value,
+      merchantId: this.state.selectedMerchant,
+      ratio: this.state.ratio,
     }
 
     axios
-      .post(ENTERPRISE_URL + "/manage/switch-or-ratio-dealer", data, {
+      .post(`${UNIFIED_BASE_URL}/manage/switch-or-ratio-dealer`, data, {
         headers: {
           authorization: this.state.token,
         },
       })
       .then((res) => {
-        console.log(res.data);
+        this.setState({ isLoading: false });
         if (res.data.status === "2000") {
           toast.success(res.data.description);
           this.getRatios();
@@ -59,6 +62,8 @@ class Switche extends React.Component {
         }
       })
       .catch((err) => {
+        this.setState({ isLoading: false });
+        toast.error("An error occurred. Please try again.");
         console.log(err);
       });
   };
@@ -87,6 +92,7 @@ class Switche extends React.Component {
   }
 
   getDealers() {
+    this.setState({ isLoading: true });
     axios
       .get(`${UNIFIED_BASE_URL}/manage/get-dealer`, {
         headers: {
@@ -94,21 +100,105 @@ class Switche extends React.Component {
         },
       })
       .then((res) => {
-        console.log(res.data);
         if (res.data.status === "2000") {
+          const dealers = res.data.data.map(dealer => ({
+            value: dealer.dealerId,
+            label: dealer.dealerId
+          }));
+          
           this.setState({
-            users: res.data.data,
-            selectedDealer1: res.data.data[0].dealerId
+            users: dealers,
+            isLoading: false
           });
+          
+          // Remove auto-selection of first dealer
+          // We want the user to explicitly select a dealer
         } else {
+          this.setState({ isLoading: false });
           toast.error(res.data.description);
         }
       })
       .catch((err) => {
+        this.setState({ isLoading: false });
+        toast.error("Failed to fetch dealers");
         console.log(err);
       });
   }
 
+  // getMerchants(dealer) {
+  //   this.setState({ isLoading: true, merchants: [] });
+    
+  //   axios
+  //     .get(`${UNIFIED_BASE_URL}/onboarding/stp-users?dealerId=${dealer}`, {
+  //       headers: {
+  //         authorization: this.state.token,
+  //       },
+  //     })
+  //     .then((res) => {
+  //       if (res.data.status === "200") {
+  //         const merchants = res.data.map(merchant => ({
+  //           value: merchant.businessEmail, // Use businessEmail as the value for API payload
+  //           label: merchant.businessName || `${merchant.firstName || ''} ${merchant.lastName || ''}`.trim() // Display businessName if available, fallback to firstName lastName
+  //         }));
+          
+  //         this.setState({
+  //           merchants: merchants,
+  //           isLoading: false
+  //         });
+          
+  //         if (merchants.length > 0) {
+  //           this.setState({ selectedMerchant: merchants[0].value });
+  //         }
+  //       } else {
+  //         this.setState({ isLoading: false });
+  //         toast.error(res.data.description);
+  //       }
+  //     })
+  //     .catch((err) => {
+  //       this.setState({ isLoading: false });
+  //       toast.error("Failed to fetch merchants");
+  //       console.log(err);
+  //     });
+  // }
+  getMerchants(dealer) {
+    this.setState({ isLoading: true, merchants: [] });
+    
+    axios
+      .get(`${UNIFIED_BASE_URL}/onboarding/stp-users?dealerId=${dealer}`, {
+        headers: {
+          authorization: this.state.token,
+        },
+      })
+      .then((res) => {
+        // Check for API-level success status ("2000")
+        if (res.data.status === "2000") {
+          // Access merchants array from response data
+          const merchants = res.data.data.merchants.map(merchant => ({
+            value: merchant.businessEmail,
+            label: merchant.businessName || 
+                   [merchant.firstName, merchant.lastName].filter(Boolean).join(' ') || 
+                   merchant.businessEmail
+          }));
+          
+          this.setState({
+            merchants: merchants,
+            isLoading: false
+          });
+          
+          if (merchants.length > 0) {
+            this.setState({ selectedMerchant: merchants[0].value });
+          }
+        } else {
+          this.setState({ isLoading: false });
+          toast.error(res.data.description || "Failed to load merchants");
+        }
+      })
+      .catch((err) => {
+        this.setState({ isLoading: false });
+        toast.error("Failed to fetch merchants");
+        console.log(err);
+      });
+  }
   componentDidMount() {
     this.getRatios();
     this.getDealers();
@@ -149,150 +239,103 @@ class Switche extends React.Component {
         <div className="card">
           <div className="card-body">
             <form className="row">
-              <div className="row">
-
-                <div className="col-lg-3 col-6 col-md-3">
+              <div className="row mb-3">
+                <div className="col-lg-4 col-md-4">
                   <label className="form-label">Dealer</label>
-                  <select
-                    className="form-select"
-                    value={this.state.selectedDealer1}
-                    onChange={(event) => {
-                      this.setState({
-                        selectedDealer1: event.target.value,
+                  <Select
+                    className="basic-single"
+                    classNamePrefix="select"
+                    isLoading={this.state.isLoading}
+                    isSearchable={true}
+                    name="dealer"
+                    options={this.state.users}
+                    onChange={(selectedOption) => {
+                      this.setState({ 
+                        selectedDealer: selectedOption.value,
+                        dealerSelected: true,
+                        selectedMerchant: "",
+                        merchants: [] 
                       });
+                      this.getMerchants(selectedOption.value);
                     }}
-                  >
-                    {
-                      this.state.users.map((user, index) => (
-                        <option key={index} value={user?.dealerId}>{user?.dealerId}</option>
-                      ))
-                    }
-                  </select>
+                  />
                 </div>
 
-                <div className="col-lg-3 col-6 col-md-3">
-                  <label className="form-label">Dealer2</label>
-                  <select
-                    className="form-select"
-                    value={this.state.selectedDealer2}
-                    defaultValue={null}
-                    onChange={(event) => {
-                      this.setState({
-                        selectedDealer2: event.target.value,
-                      });
-                    }}
-                  >
-                    <option value={"None"}>None</option>
-                    {
-                      this.state.users.map((user, index) => (
-                        <option key={index} value={user?.dealerId}>{user?.dealerId}</option>
-                      ))
-                    }
-                  </select>
-                </div>
+                {this.state.dealerSelected && (
+               <div className="col-lg-4 col-md-4">
+               <label className="form-label">Merchant</label>
+               {this.state.isLoading ? (
+                 <div className="form-control">Loading merchants...</div>
+               ) : this.state.merchants.length === 0 ? (
+                 <div className="text-danger">No merchants found for this dealer</div>
+               ) : (
+                 <Select
+                   className="basic-single"
+                   classNamePrefix="select"
+                   isSearchable={true}
+                   name="merchant"
+                   options={this.state.merchants}
+                   onChange={(selectedOption) => {
+                     this.setState({ selectedMerchant: selectedOption.value });
+                   }}
+                 />
+               )}
+             </div>
+                )}
 
-                <div className="col-3">
+                <div className="col-lg-4 col-md-4">
                   <label className="form-label">Network</label>
-                  <select
-                    className="form-select "
-                    aria-label="Default select example"
-                    value={this.state.selectedNetwork}
-                    onChange={(event) => {
-                      this.setState({
-                        selectedNetwork: event.target.value
-                      })
-                    }}
-                  >
-                    {
-                      this.state.network.map((network, index) => (
-                        <option key={index} value={network.id}>{network.name}</option>
-                      ))
-                    }
-                  </select>
-                </div>
-
-                <div className="col-3">
-                  <label className="form-label">Merchant ID</label>
-                  <input
-                    type="text"
-                    className="form-control"
-                    placeholder="Merchant ID"
-                    value={this.state.merchantId}
-                    onChange={(event) => {
-                      this.setState({
-                        merchantId: event.target.value
-                      })
+                  <Select
+                    className="basic-single"
+                    classNamePrefix="select"
+                    defaultValue={this.state.network[0]}
+                    isSearchable={true}
+                    name="network"
+                    options={this.state.network}
+                    onChange={(selectedOption) => {
+                      this.setState({ selectedNetwork: selectedOption });
                     }}
                   />
                 </div>
               </div>
+              
               <div className="row">
-                <div className="col-3 mt-3">
-                  <label className="form-label">Dealer 1 Ratio:</label>
+                <div className="col-lg-4 col-md-4">
+                  <label className="form-label">Ratio</label>
                   <input
                     type="text"
                     className="form-control"
-                    placeholder="Merchant ID"
-                    value={this.state.dealer1Ratio}
+                    placeholder="Enter ratio"
+                    value={this.state.ratio}
                     onChange={(event) => {
                       this.setState({
-                        dealer1Ratio: event.target.value
+                        ratio: event.target.value
                       })
                     }}
                   />
                 </div>
-                <div className="col-3 mt-3">
-                  <label className="form-label">Dealer 2 Ratio:</label>
-                  <input
-                    type="text"
-                    className="form-control"
-                    placeholder="Merchant ID"
-                    value={this.state.dealer2Ratio}
-                    onChange={(event) => {
-                      this.setState({
-                        dealer2Ratio: event.target.value
-                      })
-                    }}
-                  />
-                </div>
-                <div className="col-3"
-                  style={{
-                    marginTop: "2.7rem"
-                  }}>
+                
+                <div className="col-lg-4 col-md-4 d-flex align-items-end">
                   <button
-                    className="btn btn-primary d-flex"
+                    className="btn btn-primary w-100"
                     type="button"
-                    style={{
-                      width: "100%"
-                    }}
+                    disabled={this.state.isLoading}
                     onClick={(event) => {
                       event.preventDefault();
-                      this.onSubmit(event)
+                      this.onSubmit(event);
                     }}
                   >
-                    <div className="mx-1">
-                      Effect Ratio</div>
+                    {this.state.isLoading ? "Processing..." : "Effect Ratio"}
                   </button>
-
                 </div>
-
               </div>
             </form>
           </div>
-        </div >
+        </div>
 
-        <div className="card">
+        <div className="card mt-4">
           <div className="card-header py-3">
-            <div className="row g-3">
-
-              <div className="col-lg-2 col-6 col-md-3">
-                <select className="form-select">
-                  <option>Show 10</option>
-                  <option>Show 30</option>
-                  <option>Show 50</option>
-                </select>
-              </div>
-            </div>
+            <h5 className="mb-0">Dealer Ratio History</h5>
           </div>
           <div class="card-body">
             <div class="table-responsive">
@@ -304,23 +347,23 @@ class Switche extends React.Component {
                 <thead>
                   <tr>
                     <th>ID</th>
-                    <th>Dealer 1</th>
-                    <th>Dealer 2</th>
+                    <th>Dealer</th>
                     <th>Network</th>
                     <th>Merchant ID</th>
-                    <th>Transaction date</th>
+                    <th>Ratio</th>
+                    <th>Transaction Date</th>
                   </tr>
                 </thead>
                 <tbody>
                   {
                     this.state.ratios.map((user, index) => {
                       return (
-                        <tr>
+                        <tr key={index}>
                           <td>{index + 1}</td>
-                          <td>{user.dealerId.split(",")[0]}</td>
-                          <td>{user.dealerId.split(",")[1] ? user.dealerId.split(",")[1] : "None"}</td>
+                          <td>{user.dealerId}</td>
                           <td>{user.telcoName}</td>
                           <td>{user.merchantId}</td>
+                          <td>{user.ratio || "1"}</td>
                           <td>{user?.transaction_date}</td>
                         </tr>
                       );

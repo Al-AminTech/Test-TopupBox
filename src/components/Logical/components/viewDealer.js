@@ -13,12 +13,17 @@ class ViewDealer extends React.Component {
       userEmail: cookie.load("useAdmin"),
       token: cookie.load("tokenAdmin"),
       users: [],
+      searchTerm: '', // Add search term to state
+      currentPage: 1,
+      itemsPerPage: 15,
     };
     console.log(this.state.token);
     this.onInviteUser = this.onInviteUser.bind(this);
     this.getUsers = this.getUsers.bind(this);
     this.onChangeRole = this.onChangeRole.bind(this);
     this.reInvite = this.reInvite.bind(this);
+    this.handleSearch = this.handleSearch.bind(this);
+    this.handlePageChange = this.handlePageChange.bind(this);
   }
 
   onInviteUser(event) {
@@ -192,7 +197,30 @@ class ViewDealer extends React.Component {
     this.getUsers();
   }
 
+  handleSearch(event) {
+    this.setState({ 
+      searchTerm: event.target.value,
+      currentPage: 1 // Reset to first page when searching
+    });
+  }
+
+  handlePageChange(pageNumber) {
+    this.setState({ currentPage: pageNumber });
+  }
+
   render() {
+    // Filter users based on search term
+    const filteredUsers = this.state.users.filter(user => 
+      user.businessName?.toLowerCase().includes(this.state.searchTerm.toLowerCase())
+    );
+    
+    // Pagination logic
+    const { currentPage, itemsPerPage } = this.state;
+    const indexOfLastItem = currentPage * itemsPerPage;
+    const indexOfFirstItem = indexOfLastItem - itemsPerPage;
+    const currentItems = filteredUsers.slice(indexOfFirstItem, indexOfLastItem);
+    const totalPages = Math.ceil(filteredUsers.length / itemsPerPage);
+
     return (
       <main className="page-content">
         <ToastContainer
@@ -235,6 +263,8 @@ class ViewDealer extends React.Component {
                   className="form-control ps-5"
                   type="text"
                   placeholder="search"
+                  value={this.state.searchTerm}
+                  onChange={this.handleSearch}
                 />
               </form>
             </div>
@@ -252,9 +282,9 @@ class ViewDealer extends React.Component {
                   </tr>
                 </thead>
                 <tbody>
-                  {this.state.users.map((user, index) => (
+                  {currentItems.map((user, index) => (
                     <tr key={index}>
-                      <td>{index + 1}</td>
+                      <td>{indexOfFirstItem + index + 1}</td>
                       <td>
                         <div className="d-flex align-items-center gap-3 cursor-pointer">
                          
@@ -318,7 +348,7 @@ class ViewDealer extends React.Component {
                             className= {user?.enterprise? `text-success`:`text-danger`}
                             data-bs-toggle="tooltip"
                             data-bs-placement="bottom"
-                             title={user?.enterprise? `Deactivate Enterprise user`:`Activate Enterprise user`}
+                             title={user?.enterprise? `Deactivate Enterprise Merchant`:`Activate Enterprise Merchant`}
                              onClick={(e) => this.toggleUser(user?.dealerId)}
                           >
                               <i className="bi bi-toggle-on"></i>
@@ -329,6 +359,54 @@ class ViewDealer extends React.Component {
                   ))}
                 </tbody>
               </table>
+              
+              {/* Pagination Controls */}
+              {totalPages > 1 && (
+                <nav aria-label="Page navigation">
+                  <ul className="pagination justify-content-end mt-3">
+                    <li className={`page-item ${currentPage === 1 ? 'disabled' : ''}`}>
+                      <a 
+                        className="page-link" 
+                        href="javascript:;" 
+                        onClick={() => this.handlePageChange(currentPage - 1)}
+                        aria-disabled={currentPage === 1}
+                      >
+                        Previous
+                      </a>
+                    </li>
+                    
+                    {[...Array(totalPages)].map((_, index) => {
+                      const pageNumber = index + 1;
+                      return (
+                        <li 
+                          key={pageNumber} 
+                          className={`page-item ${currentPage === pageNumber ? 'active' : ''}`}
+                        >
+                          <a 
+                            className="page-link" 
+                            href="javascript:;" 
+                            onClick={() => this.handlePageChange(pageNumber)}
+                          >
+                            {pageNumber}
+                          </a>
+                        </li>
+                      );
+                    })}
+                    
+                    <li className={`page-item ${currentPage === totalPages ? 'disabled' : ''}`}>
+                      <a 
+                        className="page-link" 
+                        href="javascript:;" 
+                        onClick={() => this.handlePageChange(currentPage + 1)}
+                        aria-disabled={currentPage === totalPages}
+                      >
+                        Next
+                      </a>
+                    </li>
+                  </ul>
+                </nav>
+              )}
+              
               <Modal
                 title="Edit User"
                 id="editModal"

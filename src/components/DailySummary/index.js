@@ -6,16 +6,27 @@ import { ToastContainer, toast } from "react-toastify";
 import DatePicker from "react-datepicker";
 import { UNIFIED_BASE_URL } from "../webbase";
 import { CSVLink } from "react-csv";
+
 const DailySummary = () => {
   const [walletBalance] = useState(cookie.load("walletBalance"));
   const [token] = useState(cookie.load("token"));
   const [vouchers, setVouchers] = useState([]);
-  const [startDate, setStartDate] = useState(new Date());
-  const [endDate, setEndDate] = useState(new Date());
-  const [getDealer, setGetDealer] = useState([])
-  const [getMerchant, setGetMerchant] = useState([])
-    const [dealer, setDealer] = useState('')
-    const [merchant, setMerchant] = useState('')
+  const [currentPage, setCurrentPage] = useState(1);
+
+  const getYesterday = () => {
+    const yesterday = new Date();
+    yesterday.setDate(yesterday.getDate() - 1);
+    return yesterday;
+  };
+
+  const [startDate, setStartDate] = useState(getYesterday());
+  const [endDate, setEndDate] = useState(getYesterday());
+
+  const [getDealer, setGetDealer] = useState([]);
+  const [getMerchant, setGetMerchant] = useState([]);
+  const [dealer, setDealer] = useState("");
+  const [merchant, setMerchant] = useState("");
+
   function makeShortDate(date) {
     const yy = date.getFullYear();
     const mm = date.getMonth() + 1;
@@ -30,8 +41,9 @@ const DailySummary = () => {
     const queryParams = new URLSearchParams();
     if (datee) queryParams.append("startDate", datee);
     if (yesterday) queryParams.append("endDate", yesterday);
-    if(dealer && merchant)queryParams.append("merchantId", merchant);
-    if(dealer) queryParams.append("dealerId", dealer); //
+    if (dealer && merchant) queryParams.append("merchantId", merchant);
+    if (dealer) queryParams.append("dealerId", dealer);
+
     try {
       const res = await axios.get(
         `${UNIFIED_BASE_URL}${api}?${queryParams.toString()}`,
@@ -40,6 +52,7 @@ const DailySummary = () => {
 
       if (res.data.status !== "4000") {
         setVouchers(res.data.data);
+        setCurrentPage(1); // Reset to first page when new data is loaded
       }
     } catch (err) {
       toast.error("Error fetching transactions");
@@ -49,57 +62,68 @@ const DailySummary = () => {
 
   useEffect(() => {
     getDailyTransactions();
-  }, [startDate,endDate, dealer,merchant]);
+  }, [startDate, endDate, dealer, merchant]);
 
-  useEffect(() =>{
+  useEffect(() => {
     const fetchDealerData = async () => {
-        try {
-          const res = await axios.get(
-            `${UNIFIED_BASE_URL}/manage/get-dealer`,
-            { headers: { authorization: token } }
-          );
-    
-          if (res.data.status !== "4000") {
-            setGetDealer(res.data.data);
-          }
-        } catch (err) {
-          toast.error("Error fetching transactions");
-          console.error(err);
-        }
-      };
-    
-      fetchDealerData();
-  },[token])
+      try {
+        const res = await axios.get(`${UNIFIED_BASE_URL}/manage/get-dealer`, {
+          headers: { authorization: token },
+        });
 
-  useEffect(() =>{
-    const fetchDealerData = async () => {
-        try {
-          const res = await axios.get(
-            `${UNIFIED_BASE_URL}/onboarding/stp-users?dealerId=` + dealer,
-            { headers: { authorization: token } }
-          );
-    
-          if (res.data.status !== "4000") {
-            setGetMerchant(res.data.data.merchants);
-          }
-        } catch (err) {
-          toast.error("Error fetching transactions");
-          console.error(err);
+        if (res.data.status !== "4000") {
+          setGetDealer(res.data.data);
         }
-      };
-    
-      fetchDealerData();
-  },[token, dealer])
+      } catch (err) {
+        toast.error("Error fetching dealers");
+        console.error(err);
+      }
+    };
+
+    fetchDealerData();
+  }, [token]);
+
+  useEffect(() => {
+    const fetchMerchantData = async () => {
+      try {
+        const res = await axios.get(
+          `${UNIFIED_BASE_URL}/onboarding/stp-users?dealerId=${dealer}`,
+          { headers: { authorization: token } }
+        );
+
+        if (res.data.status !== "4000") {
+          setGetMerchant(res.data.data.merchants);
+        }
+      } catch (err) {
+        toast.error("Error fetching merchants");
+        console.error(err);
+      }
+    };
+
+    if (dealer) {
+      fetchMerchantData();
+    }
+  }, [token, dealer]);
 
   const formatter = new Intl.NumberFormat("en-US", {
     style: "currency",
     currency: "NGN",
   });
 
-  const pageSize = 50;
+  // Pagination settings
+  const pageSize = 15; // Changed from 50 to 15 items per page
   const totalPages = Math.ceil(vouchers.length / pageSize);
-  const transactionsToDisplay = vouchers.slice(0, pageSize);
   
+  // Calculate the current page's data slice
+  const transactionsToDisplay = vouchers.slice(
+    (currentPage - 1) * pageSize,
+    currentPage * pageSize
+  );
+
+  // Handle page change
+  const handlePageChange = (page) => {
+    setCurrentPage(page);
+  };
 
   return (
     <main className="page-content">
@@ -109,9 +133,7 @@ const DailySummary = () => {
         <nav aria-label="breadcrumb">
           <ol className="breadcrumb mb-0 p-0">
             <li className="breadcrumb-item">
-              <a href="#">
-                <i className="bx bx-home-alt"></i>
-              </a>
+              <a href="#"><i className="bx bx-home-alt"></i></a>
             </li>
             <li className="breadcrumb-item active" aria-current="page">
               Daily Summary
@@ -122,73 +144,92 @@ const DailySummary = () => {
 
       <div className="card">
         <div className="card-body">
-          <form className="row">
-            <div className="row">
-              <div className="col-2">
-                <span className="">Start Date:</span>
-                <DatePicker
-                  selected={startDate}
-                  onChange={(date) => {
-                    setStartDate(date);
-                    // getDailyTransactions();
-                  }}
-                  maxDate={new Date()}
-                />
+          <form>
+            <div className="row g-3 align-items-end">
+              {/* Date Pickers */}
+              <div className="col-12 col-md-2">
+                <div className="form-group">
+                  <label>Start Date:</label>
+                  <DatePicker
+                    className="form-control"
+                    selected={startDate}
+                    onChange={setStartDate}
+                    maxDate={new Date()}
+                  />
+                </div>
               </div>
-              <div className="col-2">
-                <label className="">End Date:</label>
-                <DatePicker
-                  selected={endDate}
-                  onChange={(date) => {
-                    setEndDate(date);
-                    // getDailyTransactions();
-                  }}
-                  maxDate={new Date()}
-                />
+              <div className="col-12 col-md-2">
+                <div className="form-group">
+                  <label>End Date:</label>
+                  <DatePicker
+                    className="form-control"
+                    selected={endDate}
+                    onChange={setEndDate}
+                    maxDate={new Date()}
+                  />
+                </div>
               </div>
-              <div className=" mt-4 col-3">
-              <CSVLink
-                 data={vouchers}
-                 filename={"Dailysummary.csv"}
-                  target="_blank"
+
+              {/* Dealer Select */}
+              <div className="col-12 col-md-3">
+                <div className="form-group">
+                  <label>Select Dealer</label>
+                  <select
+                    className="form-control"
+                    value={dealer}
+                    onChange={(e) => {
+                      setDealer(e.target.value);
+                      setMerchant("");
+                    }}
                   >
-                                        <button
-                                            className="btn btn-primary d-flex"
-                                            type="button"
-                                            style={{
-                                                width: "100%"
-                                            }}
-                                        >
-                                            <div>
-                                                <i class="bi bi-cloud-arrow-down-fill"></i>
-                                            </div>
-                                            <div className="mx-1">Export report as CSV</div>
-                                        </button>
-            </CSVLink>
+                    <option value="">Select Dealer</option>
+                    {getDealer.map((e) => (
+                      <option key={e.id} value={e.dealerId}>
+                        {e.businessName}
+                      </option>
+                    ))}
+                  </select>
+                </div>
               </div>
-             <div className=" col-3">
-                <label>Select Dealer</label>
-                <select className="form-control" value={dealer} onChange={(e) =>{
-                  setDealer(e.target.value)
-                  setMerchant()
-                  } }>
-                    <option value={""}> select Dealer</option>
-                    {getDealer.map((e) =>{
-                        return <option id={e.id} value={e.dealerId}>{e.businessName}</option>
-                    })}
-                </select>
-             </div>
-             {dealer &&
-                <div className=" mt-3 col-3">
-                <label>Select Merchant</label>
-                <select className="form-control" value={merchant} onChange={(e) =>setMerchant(e.target.value)}>
-                    <option value={""}> select Merchant</option>
-                    {getMerchant.map((e) =>{
-                        return <option id={e.id} value={e.merchantId}>{e.businessEmail}</option>
-                    })}
-                </select>
-             </div>
-             }
+
+              {/* Merchant Select */}
+              {dealer && (
+                <div className="col-12 col-md-3">
+                  <div className="form-group">
+                    <label>Select Merchant</label>
+                    <select
+                      className="form-control"
+                      value={merchant}
+                      onChange={(e) => setMerchant(e.target.value)}
+                    >
+                      <option value="">Select Merchant</option>
+                      {getMerchant.map((e) => (
+                        <option key={e.id} value={e.merchantId}>
+                          {e.businessEmail}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+              )}
+
+              {/* CSV Export Button */}
+              <div className="col-12 col-md-2 ms-auto">
+                <CSVLink
+                  data={vouchers}
+                  filename={"Dailysummary.csv"}
+                  target="_blank"
+                  className="w-100"
+                >
+                  <button
+                    className="btn btn-primary w-100 d-flex align-items-center justify-content-center"
+                    type="button"
+                  >
+                    <i className="bi bi-cloud-arrow-down-fill me-2"></i>
+                    Export CSV
+                  </button>
+                </CSVLink>
+              </div>
             </div>
           </form>
         </div>
@@ -234,6 +275,60 @@ const DailySummary = () => {
               </tbody>
             </table>
           </div>
+          
+          {/* Pagination Controls */}
+          {vouchers.length > 0 && (
+            <nav className="float-end mt-3">
+              <ul className="pagination">
+                {/* Previous Button */}
+                <li className={`page-item ${currentPage === 1 ? 'disabled' : ''}`}>
+                  <a 
+                    className="page-link" 
+                    href="#"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      if (currentPage > 1) handlePageChange(currentPage - 1);
+                    }}
+                  >
+                    Previous
+                  </a>
+                </li>
+                
+                {/* Page Numbers */}
+                {Array.from({ length: totalPages }, (_, i) => i + 1).map(page => (
+                  <li 
+                    key={page} 
+                    className={`page-item ${currentPage === page ? 'active' : ''}`}
+                  >
+                    <a 
+                      className="page-link" 
+                      href="#"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handlePageChange(page);
+                      }}
+                    >
+                      {page}
+                    </a>
+                  </li>
+                ))}
+                
+                {/* Next Button */}
+                <li className={`page-item ${currentPage === totalPages ? 'disabled' : ''}`}>
+                  <a 
+                    className="page-link" 
+                    href="#"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      if (currentPage < totalPages) handlePageChange(currentPage + 1);
+                    }}
+                  >
+                    Next
+                  </a>
+                </li>
+              </ul>
+            </nav>
+          )}
         </div>
       </div>
     </main>

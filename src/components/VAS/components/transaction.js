@@ -3,16 +3,20 @@ import axios from "axios";
 import DatePicker from "react-datepicker";
 import cookie from "react-cookies";
 import "react-datepicker/dist/react-datepicker.css";
-import { VAS_BASE_URL, UNIFIED_BASE_URL } from "../../webbase";
+import { VAS_BASE_URL, UNIFIED_BASE_URL, CLIQ_BASE_URL } from "../../webbase";
 import { ToastContainer, toast } from "react-toastify";
+import Select from "react-select";
 const Transaction = () => {
   const [startDate, setStartDate] = useState(new Date());
   const [endDate, setEndDate] = useState(new Date());
   const [transactions, setTransactions] = useState([]);
   const [marchantList, setMarchantList] = useState([]);
   const [merchantEmail, setMerchantEmail] = useState("topupbox");
-  const [getDealer, setGetDealer] = useState([])
-  const [dealer, setDealer] = useState('')
+  const [getDealer, setGetDealer] = useState([]);
+  const [dealer, setDealer] = useState('');
+  const [product, setProduct] = useState('electricity');
+  const [currentPage, setCurrentPage] = useState(1);
+  const [itemsPerPage] = useState(15);
   const token = cookie.load("token");
 
   const makeShortDate = (date) => {
@@ -24,7 +28,7 @@ const Transaction = () => {
   };
 
   const getTransactions = () => {
-    const url = `${VAS_BASE_URL}/bills/custom-report?endDate=${makeShortDate(endDate).split('/').join('-')}&startDate=${makeShortDate(startDate).split('/').join('-')}&merchantEmail=${merchantEmail}&product&statusCode=200`;
+    const url = `${CLIQ_BASE_URL}/api/v3/w3/mobile-custom-report?endDate=${makeShortDate(endDate).split('/').join('-')}&startDate=${makeShortDate(startDate).split('/').join('-')}&merchantEmail=${merchantEmail}&product=${product}`;
 
     axios
       .get(url, {
@@ -106,7 +110,15 @@ const Transaction = () => {
 
   useEffect(() => {
     getTransactions();
-  }, [merchantEmail, startDate, endDate]);
+  }, [merchantEmail, startDate, endDate, product]);
+
+  // Get current transactions for pagination
+  const indexOfLastItem = currentPage * itemsPerPage;
+  const indexOfFirstItem = indexOfLastItem - itemsPerPage;
+  const currentTransactions = transactions.slice(indexOfFirstItem, indexOfLastItem);
+
+  // Change page
+  const paginate = (pageNumber) => setCurrentPage(pageNumber);
 
   return (
     <main className="page-content">
@@ -143,40 +155,39 @@ const Transaction = () => {
               </div>
             </div>
             <div className=" col-3">
-                
-                <select className="form-select" value={dealer} onChange={(e) =>{
-                  setDealer(e.target.value)
-                  setMerchantEmail()
-                  } }>
-                    <option value={""}> select Dealer</option>
-                    {getDealer.map((e) =>{
-                        return <option id={e.id} value={e.dealerId}>{e.businessName}</option>
-                    })}
-                </select>
+                <Select
+                  classNamePrefix="react-select"
+                  options={getDealer.map((e) => ({ value: e.dealerId, label: e.businessName, id: e.id }))}
+                  value={getDealer.find((e) => e.dealerId === dealer) ? { value: dealer, label: getDealer.find((e) => e.dealerId === dealer)?.businessName } : null}
+                  onChange={(selected) => {
+                    setDealer(selected ? selected.value : "");
+                    setMerchantEmail("");
+                  }}
+                  placeholder="Select Dealer"
+                  isClearable
+                />
              </div>
              {dealer && 
               <div className="col-3">
-              <select
-                className="form-select"
-                required
-                aria-label="Select merchant"
-                onChange={handleSelectChange}
-              >
-                <option value="">Select merchant</option>
-                {marchantList.map((e) => (
-                  <option value={e.businessEmail} key={e.id}>
-                    {e.businessEmail}
-                  </option>
-                ))}
-              </select>
+                <Select
+                  classNamePrefix="react-select"
+                  options={marchantList.map((e) => ({ value: e.businessEmail, label: e.businessEmail, id: e.id }))}
+                  value={marchantList.find((e) => e.businessEmail === merchantEmail) ? { value: merchantEmail, label: merchantEmail } : null}
+                  onChange={(selected) => setMerchantEmail(selected ? selected.value : "")}
+                  placeholder="Select merchant"
+                  isClearable
+                />
             </div>
              }
            
             <div className="col-lg-2 col-6 col-md-3">
-              <select className="form-select">
-                <option>Show 10</option>
-                <option>Show 30</option>
-                <option>Show 50</option>
+              <select className="form-select" value={product} onChange={(e) => setProduct(e.target.value)}>
+                {/* <option value="">All Products</option> */}
+                <option value="cable">Cable</option>
+                <option value="electricity">Electricity</option>
+                <option value="waec">WAEC</option>
+                <option value="jamb">JAMB</option>
+                <option value="internet">Internet</option>
               </select>
             </div>
           </div>
@@ -208,27 +219,56 @@ const Transaction = () => {
             >
               <thead>
                 <tr>
-                  <th>ID</th>
-                  <th>User</th>
-                  <th>Type</th>
-                  <th>Transaction date</th>
+                  <th>Customer Ref</th>
+                  <th>Business Name</th>
+                  <th>Product</th>
                   <th>Amount</th>
+                  <th>Status</th>
+                  <th>Date</th>
                 </tr>
               </thead>
               <tbody>
-                {transactions.map((transaction, index) => (
+                {currentTransactions.map((transaction, index) => (
                   <tr key={index}>
-                    <td>{transaction?.id}</td>
-                    <td>{transaction?.narration?.split("/")[3]}</td>
+                    <td>{transaction?.customerRef || 'N/A'}</td>
+                    <td>{transaction?.businessName || 'N/A'}</td>
+                    <td>{transaction?.product || 'N/A'}</td>
+                    <td>NGN {transaction?.amount || 0}</td>
                     <td>
-                      {transaction?.transType === "C" ? "Credit" : "Debit"}
+                      <span className={`badge ${transaction?.status === 'successfull' ? 'bg-success' : 'bg-danger'}`}>
+                        {transaction?.status || 'N/A'}
+                      </span>
                     </td>
-                    <td>{transaction?.createdDate.split("T")[0]}</td>
-                    <td>NGN {transaction?.amount}</td>
+                    <td>{transaction?.date ? new Date(transaction.date).toLocaleDateString() : 'N/A'}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
+          </div>
+          
+          {/* Pagination */}
+          <div className="d-flex justify-content-end mt-4">
+            <nav>
+              <ul className="pagination">
+                <li className={`page-item ${currentPage === 1 ? 'disabled' : ''}`}>
+                  <button className="page-link" onClick={() => paginate(currentPage - 1)}>
+                    Previous
+                  </button>
+                </li>
+                {Array.from({ length: Math.ceil(transactions.length / itemsPerPage) }, (_, i) => (
+                  <li key={i} className={`page-item ${currentPage === i + 1 ? 'active' : ''}`}>
+                    <button className="page-link" onClick={() => paginate(i + 1)}>
+                      {i + 1}
+                    </button>
+                  </li>
+                ))}
+                <li className={`page-item ${currentPage === Math.ceil(transactions.length / itemsPerPage) ? 'disabled' : ''}`}>
+                  <button className="page-link" onClick={() => paginate(currentPage + 1)}>
+                    Next
+                  </button>
+                </li>
+              </ul>
+            </nav>
           </div>
         </div>
       </div>

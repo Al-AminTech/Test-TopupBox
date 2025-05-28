@@ -107,18 +107,27 @@ class SideBar extends React.Component {
   componentDidMount() {
     //GET SIDEBAR FROM cookie
     if (cookie.load("sidebar") === undefined) {
-
+      let refreshInterval = setInterval(this.refreshToken, 240000); // 4 minutes
       let IntervalId = setInterval(this.checkCookies, 10000);
       this.refreshToken();
       this.setState({
         sidebar: cookie.load("sidebar"),
         interval: IntervalId,
+        refreshInterval: refreshInterval,
       });
     } else {
       console.log(cookie.load("sidebar"));
     }
   }
 
+  componentWillUnmount() {
+    if (this.state.interval) {
+      clearInterval(this.state.interval);
+    }
+    if (this.state.refreshInterval) {
+      clearInterval(this.state.refreshInterval);
+    }
+  }
   render() {
     return (
       <aside className="sidebar-wrapper bg-white" data-simplebar="true">
@@ -162,7 +171,7 @@ class SideBar extends React.Component {
               <div className="parent-icon">
                 <i className="bi bi-bar-chart-fill"></i>
               </div>
-              <div className="menu-title">Reports</div>
+              <div className="menu-title"> Unicard Reports</div>
             </a>
             <ul className="submenu"></ul>
           </li>

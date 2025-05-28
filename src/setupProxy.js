@@ -4,7 +4,7 @@ module.exports = function (app) {
   app.use(
     "/api",
     createProxyMiddleware({
-      target: "https://sandbox.dashapi.topupbox.com/services",
+      target: "https://dashapi.topupbox.com/services",
       changeOrigin: true,
       pathRewrite: {
         '^/api': '',
@@ -31,7 +31,7 @@ module.exports = function (app) {
 
   app.use(
     createProxyMiddleware('/cliq', {
-      target: 'https://sandbox.api.topupcliq.com/services', // API endpoint 1
+      target: 'https://api.topupcliq.com/services', 
       changeOrigin: true,
       pathRewrite: {
         '^/cliq': '',
