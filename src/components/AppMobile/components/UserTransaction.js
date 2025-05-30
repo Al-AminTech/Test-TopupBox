@@ -23,6 +23,8 @@ class WalletHistory extends React.Component {
       failedWithdrawal:'0',
       fundingHistory: [],
       token: cookie.load("token"),
+      currentPage: 1,
+      pageSize: 15,
       networks: [
         {
           id: 1,
@@ -369,67 +371,122 @@ class WalletHistory extends React.Component {
                 </thead>
                 <tbody>
                   {
-                    filteredTransactions.map((transaction, index) =>{ 
-                      const transactionDate = new Date(transaction?.transactionDate);
-                      const formattedDate = transactionDate.toLocaleDateString("en-US", {
-                        year: "numeric",
-                        month: "long",
-                        day: "numeric",
-                      });
+                    filteredTransactions
+                      .slice(
+                        (this.state.currentPage - 1) * this.state.pageSize,
+                        this.state.currentPage * this.state.pageSize
+                      )
+                      .map((transaction, index) =>{ 
+                        const transactionDate = new Date(transaction?.transactionDate);
+                        const formattedDate = transactionDate.toLocaleDateString("en-US", {
+                          year: "numeric",
+                          month: "long",
+                          day: "numeric",
+                        });
 
-                      const formattedTime = transactionDate.toLocaleTimeString("en-US", {
-                        hour: "2-digit",
-                        minute: "2-digit",
-                        second: "2-digit",
-                      });
-                      return(
-                      
-                      <tr key={index}>
-                        <td>{transaction?.emailAddress}</td>
-                        <td>{formatter.format(transaction?.fees) }</td>
-                        <td>{transaction?.businessName}</td>
-                        <td>{transaction?.messageFromParty}</td>
-                        <td> {  formatter.format(transaction?.debitAmount)}</td>
-                        <td>{formatter.format(transaction?.creditAmount)} </td>
-                        <td>{transaction?.type} </td>
-                        <td>{formattedDate} {formattedTime}</td>
-                        <td>{transaction?.status}</td>
-                      </tr>
-                    )})
+                        const formattedTime = transactionDate.toLocaleTimeString("en-US", {
+                          hour: "2-digit",
+                          minute: "2-digit",
+                          second: "2-digit",
+                        });
+                        return(
+                        
+                        <tr key={index}>
+                          <td>{transaction?.emailAddress}</td>
+                          <td>{formatter.format(transaction?.fees) }</td>
+                          <td>{transaction?.businessName}</td>
+                          <td>{transaction?.messageFromParty}</td>
+                          <td> {  formatter.format(transaction?.debitAmount)}</td>
+                          <td>{formatter.format(transaction?.creditAmount)} </td>
+                          <td>{transaction?.type} </td>
+                          <td>{formattedDate} {formattedTime}</td>
+                          <td>{transaction?.status}</td>
+                        </tr>
+                      )})
                   }
                   <tr></tr>
                 </tbody>
               </table>
             </div>
-            {/* <nav class="float-end mt-3">
-              <ul class="pagination">
-                <li class="page-item disabled">
-                  <a class="page-link" href="#">
+            <nav className="float-end mt-3">
+              <ul className="pagination">
+                <li className={`page-item ${this.state.currentPage === 1 ? 'disabled' : ''}`}>
+                  <a
+                    className="page-link"
+                    href="#"
+                    onClick={() => this.setState({ currentPage: Math.max(1, this.state.currentPage - 1) })}
+                  >
                     Previous
                   </a>
                 </li>
-                <li class="page-item active">
-                  <a class="page-link" href="#">
-                    1
-                  </a>
-                </li>
-                <li class="page-item">
-                  <a class="page-link" href="#">
-                    2
-                  </a>
-                </li>
-                <li class="page-item">
-                  <a class="page-link" href="#">
-                    3
-                  </a>
-                </li>
-                <li class="page-item">
-                  <a class="page-link" href="#">
+                {(() => {
+                  const totalPages = Math.ceil(filteredTransactions.length / this.state.pageSize);
+                  const { currentPage } = this.state;
+                  if (totalPages <= 2) {
+                    return Array.from({ length: totalPages }, (_, i) => i + 1).map(pageNum => (
+                      <li
+                        key={pageNum}
+                        className={`page-item ${pageNum === currentPage ? 'active' : ''}`}
+                      >
+                        <a
+                          className="page-link"
+                          href="#"
+                          onClick={() => this.setState({ currentPage: pageNum })}
+                        >
+                          {pageNum}
+                        </a>
+                      </li>
+                    ));
+                  } else {
+                    return [
+                      <li key={currentPage} className="page-item active">
+                        <a className="page-link" href="#">
+                          {currentPage}
+                        </a>
+                      </li>,
+                      currentPage < totalPages && (
+                        <li key="ellipsis" className="page-item disabled">
+                          <span className="page-link">...</span>
+                        </li>
+                      ),
+                      currentPage < totalPages && (
+                        <li key="last" className="page-item">
+                          <a
+                            className="page-link"
+                            href="#"
+                            onClick={() => this.setState({ currentPage: totalPages })}
+                          >
+                            {totalPages}
+                          </a>
+                        </li>
+                      )
+                    ];
+                  }
+                })()}
+                <li
+                  className={`page-item ${
+                    this.state.currentPage >= Math.ceil(filteredTransactions.length / this.state.pageSize)
+                      ? 'disabled'
+                      : ''
+                  }`}
+                >
+                  <a
+                    className="page-link"
+                    href="#"
+                    onClick={() =>
+                      this.setState({
+                        currentPage: Math.min(
+                          Math.ceil(filteredTransactions.length / this.state.pageSize),
+                          this.state.currentPage + 1
+                        ),
+                      })
+                    }
+                  >
                     Next
                   </a>
                 </li>
               </ul>
-            </nav> */}
+            </nav>
           </div>
         </div>
       </main>

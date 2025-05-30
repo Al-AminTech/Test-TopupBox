@@ -417,7 +417,7 @@ function DailyLimit() {
         <div className=' my-4  row'>
             <div className=' card p-2 col-6'>
             <h1>Daily limit </h1>
-              <p>Daily Unit- {transaction?.dailyUnits}</p>
+              <p>Daily Unit Logical- {transaction?.dailyUnits}</p>
               <p>Onetime limit-{formatter.format(transaction?.oneTimeLimit)} </p>
               <p>Onetime limit BVN- {formatter.format(transaction?.oneTimeLimitBvn)}</p>
               <p>Daily Limit-{formatter.format(transaction?.dailyLimit)} </p>
