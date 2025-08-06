@@ -269,41 +269,87 @@ class Users extends React.Component {
   };
 
   // Handle role change API
-  onInviteUser = (event) => {
-    event.preventDefault();
+  // onInviteUser = (event) => {
+  //   event.preventDefault();
 
-    const { email, formRole, transactionPin, token } = this.state;
+  //   const { email, formRole, transactionPin, token } = this.state;
 
-    if (!email || !formRole || !transactionPin) {
-      toast.error("All fields are required!");
-      return;
-    }
+  //   if (!email || !formRole || !transactionPin) {
+  //     toast.error("All fields are required!");
+  //     return;
+  //   }
     
-    axios
-      .post(
-          WEB_BASE_URL + "/admin/change-role",
-        {
-          emailAddress: email,
-          newRole: formRole,
-          transactionPin: transactionPin,
+  //   axios
+  //     .post(
+  //         WEB_BASE_URL + "/admin/change-role",
+  //       {
+  //         emailAddress: email,
+  //         newRole: formRole,
+  //         transactionPin: transactionPin,
+  //       },
+  //       {
+  //         headers: {
+  //           Authorization: token,
+  //           'Content-Type': 'application/json'
+  //         },
+  //       }
+  //     )
+  //     .then((res) => {
+  //       toast.success("User Role Changed Successfully!");
+  //       this.getUsers();
+  //       this.setState({ formRole: '', transactionPin: '' }); 
+  //     })
+  //     .catch((err) => {
+  //       console.error(err);
+  //       toast.error("Failed to change role!");
+  //     });
+  // };
+onInviteUser = (event) => {
+  event.preventDefault();
+
+  const { email, formRole, transactionPin, token } = this.state;
+
+  if (!email || !formRole || !transactionPin) {
+    toast.error("All fields are required!");
+    return;
+  }
+
+  axios
+    .post(
+      WEB_BASE_URL + "/admin/change-role",
+      {
+        emailAddress: email,
+        newRole: formRole,
+        transactionPin: transactionPin,
+      },
+      {
+        headers: {
+          Authorization: token,
+          'Content-Type': 'application/json',
         },
-        {
-          headers: {
-            Authorization: token,
-            'Content-Type': 'application/json'
-          },
-        }
-      )
-      .then((res) => {
+      }
+    )
+    .then((res) => {
+      // Check if API returns a custom error code inside the response
+      if (res.data?.code === 4000) {
+        toast.error(res?.data?.message || "An error occurred");
+      } else if (res.status === 200) {
         toast.success("User Role Changed Successfully!");
         this.getUsers();
-        this.setState({ formRole: '', transactionPin: '' }); 
-      })
-      .catch((err) => {
-        console.error(err);
-        toast.error("Failed to change role!");
-      });
-  };
+        this.setState({ formRole: '', transactionPin: '' });
+      } else {
+        toast.error("Unexpected response from server.");
+      }
+    })
+    .catch((err) => {
+      console.error(err);
+      // Optional: try to extract error message
+      const message =
+        err?.response?.data?.message ||
+        "Failed to change role!";
+      toast.error(message);
+    });
+};
 
   onChangeRole = (event) => {
     this.setState({ formRole: event.target.value });
