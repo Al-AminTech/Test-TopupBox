@@ -164,27 +164,51 @@ class Switche extends React.Component {
     this.setState({ isLoading: true, merchants: [] });
     
     axios
-      .get(`${UNIFIED_BASE_URL}/onboarding/stp-users?dealerId=${dealer}`, {
+      .get(`${UNIFIED_BASE_URL}/onboarding/get-merchant-by-dealerId?dealerId=${dealer}`, {
         headers: {
           authorization: this.state.token,
         },
       })
       .then((res) => {
         // Check for API-level success status ("2000")
+        // if (res.data.status === "2000") {
+        //   // Access merchants array from response data
+        //   const merchants = res.data.data.merchants.map(merchant => ({
+        //     value: merchant.businessEmail,
+        //     label: merchant.businessName || 
+        //            [merchant.firstName, merchant.lastName].filter(Boolean).join(' ') || 
+        //            merchant.businessEmail
+        //   }));
+          
+        //   this.setState({
+        //     merchants: merchants,
+        //     isLoading: false
+        //   });
+          
+        //   if (merchants.length > 0) {
+        //     this.setState({ selectedMerchant: merchants[0].value });
+        //   }
+        // } else {
+        //   this.setState({ isLoading: false });
+        //   toast.error(res.data.description || "Failed to load merchants");
+        // }
         if (res.data.status === "2000") {
-          // Access merchants array from response data
-          const merchants = res.data.data.merchants.map(merchant => ({
+          const merchantArray = Array.isArray(res.data.data.merchants)
+            ? res.data.data.merchants
+            : res.data.data; // fallback if API returns an array directly
+        
+          const merchants = (merchantArray || []).map(merchant => ({
             value: merchant.businessEmail,
             label: merchant.businessName || 
                    [merchant.firstName, merchant.lastName].filter(Boolean).join(' ') || 
                    merchant.businessEmail
           }));
-          
+        
           this.setState({
-            merchants: merchants,
+            merchants,
             isLoading: false
           });
-          
+        
           if (merchants.length > 0) {
             this.setState({ selectedMerchant: merchants[0].value });
           }
@@ -192,6 +216,7 @@ class Switche extends React.Component {
           this.setState({ isLoading: false });
           toast.error(res.data.description || "Failed to load merchants");
         }
+        
       })
       .catch((err) => {
         this.setState({ isLoading: false });
