@@ -84,48 +84,13 @@ class AuthPage extends React.Component {
           },
         }
       )
-      // .then((res) => {
-      //   if (res.data.status == 2000) {
-      //     toast.update(id, {
-      //       render: "Successfully Verified",
-      //       type: "success",
-      //       isLoading: false,
-      //     });
-      //     if (
-      //       this.state.comingFrom === "verifyEmail" ||
-      //       this.state.comingFrom === "complete-Signup"
-      //     ) {
-      //       this.props.history.push("/successPage", {
-      //         secret: this.state.secret,
-      //         token: this.state.token,
-      //         if2FA: false,
-      //         comingFrom: "verifyEmail",
-      //       });
-      //     } else {
-      //       this.saveCookies(this.state.token, this.state.user, this.state.userRole);
-      //     }
-      //   } else {
-      //     this.saveCookies(this.state.token, this.state.user, this.state.userRole);
-      //     console.log({
-      //       token: this.state.token,
-      //       totp: this.state.authCode,
-      //     });
-      //     toast.update(id, {
-      //       render: "" + res.data.description,
-      //       type: "error",
-      //       isLoading: false,
-      //     });
-      //   }
-      // })
-
       .then((res) => {
-        if (res.data.status === 2000) {
+        if (res.data.status == 2000) {
           toast.update(id, {
             render: "Successfully Verified",
             type: "success",
             isLoading: false,
           });
-      
           if (
             this.state.comingFrom === "verifyEmail" ||
             this.state.comingFrom === "complete-Signup"
@@ -140,14 +105,49 @@ class AuthPage extends React.Component {
             this.saveCookies(this.state.token, this.state.user, this.state.userRole);
           }
         } else {
-          // Don't log in if OTP failed
+          this.saveCookies(this.state.token, this.state.user, this.state.userRole);
+          console.log({
+            token: this.state.token,
+            totp: this.state.authCode,
+          });
           toast.update(id, {
-            render: res.data.description || "Invalid OTP",
+            render: "" + res.data.description,
             type: "error",
             isLoading: false,
           });
         }
       })
+
+      // .then((res) => {
+      //   if (res.data.status === 2000) {
+      //     toast.update(id, {
+      //       render: "Successfully Verified",
+      //       type: "success",
+      //       isLoading: false,
+      //     });
+      
+      //     if (
+      //       this.state.comingFrom === "verifyEmail" ||
+      //       this.state.comingFrom === "complete-Signup"
+      //     ) {
+      //       this.props.history.push("/successPage", {
+      //         secret: this.state.secret,
+      //         token: this.state.token,
+      //         if2FA: false,
+      //         comingFrom: "verifyEmail",
+      //       });
+      //     } else {
+      //       this.saveCookies(this.state.token, this.state.user, this.state.userRole);
+      //     }
+      //   } else {
+      //     // Don't log in if OTP failed
+      //     toast.update(id, {
+      //       render: res.data.description || "Invalid OTP",
+      //       type: "error",
+      //       isLoading: false,
+      //     });
+      //   }
+      // })
       
       .catch((err) => {
         console.log({
